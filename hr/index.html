@@ -2509,6 +2509,19 @@ button.kpi:hover{transform:translateY(-2px);border-color:#CDBFFF;box-shadow:0 14
 .rq-show{display:flex;flex-direction:column;gap:12px;align-items:stretch}
 .rq-poster{width:100%;max-width:340px;align-self:center;border-radius:20px;box-shadow:0 18px 40px -20px rgba(27,31,75,.6)}
 .rq-poster:not([src]){display:none}
+.cb{display:flex;flex-direction:column;gap:12px}
+.cb-hero{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:18px;background:#1B1F4B;color:#fff}
+.cb-hero.ok{background:linear-gradient(135deg,#1B1F4B,#00796F)}.cb-hero .eyebrow{color:#C9C3F5}
+.cb-hero b{font:800 32px/1.1 Montserrat,Inter,sans-serif;letter-spacing:-.01em}.cb-hero span:last-child{font-size:13px;opacity:.8}
+.cb-chk{display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.cb-chk span{display:flex;gap:8px;align-items:flex-start;line-height:1.4}.cb-chk span::before{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font:800 11px/1 Inter,sans-serif;color:#fff;content:"✓";background:#00A898}
+.cb-chk span.n::before{content:"!";background:#E07A1F}
+.cb-banks,.cb-skip{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:14px;background:#F6F8FE}
+.cb-bank{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.cb-bank span,.cb-sk span{display:flex;flex-direction:column;min-width:0}.cb-bank small,.cb-sk small{color:var(--haze);font-size:11.5px;line-height:1.35}
+.cb-bank i{height:8px;border-radius:99px;background:linear-gradient(90deg,#7A3EFF var(--w),rgba(122,62,255,.12) var(--w))}
+.cb-skip{background:#FFF4EA}.cb-sk{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.cb-steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.45;color:#1F2937}
 </style>
 
 </head>
@@ -7061,8 +7074,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ].map(function (x) { return '<div class="tile"><span class="eyebrow">' + h(x[0]) + '</span><b style="font-size:20px">' + h(x[1]) + '</b><span class="muted">' + h(x[2]) + '</span></div>'; }).join('');
     var act = '';
     if (d.status === 'Draf') act = '<button class="btn small" data-act="payConfirm">Confirm payroll</button><button class="btn ghost small" data-act="payRun">Recalculate</button>';
-    else if (d.status === 'Disahkan') act = '<button class="btn small" data-act="payFiles">Generate payslips & submission files</button><button class="btn green small" data-act="payPaid">Mark paid</button><button class="btn ghost small" data-act="payReopen">Reopen</button>';
-    else act = '<button class="btn ghost small" data-act="payFiles">Regenerate slips & files</button>';
+    else if (d.status === 'Disahkan') act = '<button class="btn small" data-act="payCimb">CIMB bulk payment file</button><button class="btn ghost small" data-act="payFiles">Generate payslips & submission files</button><button class="btn green small" data-act="payPaid">Mark paid</button><button class="btn ghost small" data-act="payReopen">Reopen</button>';
+    else act = '<button class="btn ghost small" data-act="payCimb">CIMB bulk payment file</button><button class="btn ghost small" data-act="payFiles">Regenerate slips & files</button>';
     var notes = [];
     if (d.missing && d.missing.length) notes.push('Not in Staff Salary (not processed): ' + d.missing.join(', '));
     if (d.draf && d.draf.length) notes.push('Earlier months still Draft (PCB YTD incomplete): ' + d.draf.join(', '));
@@ -7566,7 +7579,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         toast(r.slip + ' slip dan ' + r.files.length + ' files generated.');
       }).catch(function (e) { busy(el, false); fail(e); });
     },
-    payDl: function (el) { var f = S.data.payFiles.files[Number(el.dataset.i)]; downloadB64(f.nama, f.b64, 'text/csv'); },
+    payDl: function (el) { var f = S.data.payFiles.files[Number(el.dataset.i)]; downloadB64(f.nama, f.b64, f.mime || 'text/csv'); },
+    payCimb: function (el) {
+      busy(el, true, 'Preparing…');
+      call('payrollCimb', { bulan: S.payMonth }).then(function (r) { busy(el, false); S.data.cimb = r; cimbModal(r); }).catch(function (e) { busy(el, false); fail(e); });
+    },
+    cimbDl: function () { var f = S.data.cimb && S.data.cimb.file; if (f) { extFlow(); downloadB64(f.nama, f.b64, f.mime); toast('CIMB file saved. Open it in Excel, then follow the 4 steps.'); } },
     paySlip: function (el) { showPayslip(S.payMonth, el.dataset.id, false); },
     mySlip: function (el) { showPayslip(el.dataset.v, S.me.id, true); },
     joinPick: function (el) {
@@ -9007,6 +9025,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
   });
 
+
+  /* ======================= Fail bayaran pukal CIMB (1.4.0) =======================
+     Satu fail untuk semua staf: angka kawalan untuk dipadankan dengan skrin CIMB sebelum Abu luluskan. */
+  function cimbModal(r) {
+    var k = r.kawalan, okAll = !k.dikecualikan && Math.abs(k.bezaRm) < 0.005;
+    var banks = r.bank.map(function (b) {
+      var w = k.rm ? Math.max(4, Math.round(b.rm / k.rm * 100)) : 0;
+      return '<div class="cb-bank"><span>' + h(b.bank) + '<small>' + b.staf + ' staff</small></span><i style="--w:' + w + '%"></i><b>' + rm(b.rm) + '</b></div>';
+    }).join('');
+    var skip = r.skip.length ? '<div class="cb-skip"><span class="eyebrow">Not in the file · fix in NARA Payroll › Gaji Staf, or pay manually</span>' + r.skip.map(function (s) {
+      return '<div class="cb-sk"><span><b>' + h(titleCase(s.nama)) + '</b><small>' + h(s.id) + ' · ' + h(s.sebab) + '</small></span><b>' + rm(s.rm) + '</b></div>';
+    }).join('') + '</div>' : '';
+    modal('CIMB bulk payment · ' + h(S.payMonth), '<div class="cb">' +
+      '<div class="cb-hero' + (okAll ? ' ok' : '') + '"><span class="eyebrow">Amount to approve in CIMB</span><b>' + rm(k.rm) + '</b><span>' + k.staf + ' payments · reference ' + h(r.rujukan) + '</span></div>' +
+      '<div class="cb-chk"><span class="' + (Math.abs(k.bezaRm) < 0.005 ? 'y' : 'n') + '">' + (Math.abs(k.bezaRm) < 0.005 ? 'Matches payroll net pay ' + rm(k.payrollRm) : rm(k.bezaRm) + ' of ' + rm(k.payrollRm) + ' is not in the file') + '</span>' +
+      '<span class="' + (r.orgKod ? 'y' : 'n') + '">' + (r.orgKod ? 'Organisation Code is set' : 'Organisation Code not received yet: add it in NARA Payroll › Parameter') + '</span>' +
+      (r.status === 'Dibayar' ? '<span class="n">This month is already marked Paid. Do not upload it again.</span>' : '') + '</div>' +
+      (banks ? '<div class="cb-banks"><span class="eyebrow">By bank</span>' + banks + '</div>' : '') + skip +
+      '<button class="btn block" data-act="cimbDl"' + (k.staf ? '' : ' disabled') + '>Download CIMB file (' + k.staf + ')</button>' +
+      '<ol class="cb-steps"><li><b>CIMB BizConverter</b> › Get Template. Paste the <i>Bulk Payments</i> sheet into <i>Bulk Payments - Without Email</i> (rows from A2).</li>' +
+      '<li>Payment Date = pay day. Set a 6-digit PIN, generate the TXT.</li>' +
+      '<li><b>BizChannel@CIMB</b> › Bulk Payments › Payroll · File Format TXT · Non Encrypted · Pay From · same PIN · Submit.</li>' +
+      '<li>Before you approve, the total and count in CIMB must equal <b>' + rm(k.rm) + '</b> and <b>' + k.staf + '</b>. Then tap Mark paid here.</li></ol>' +
+      '<p class="hint">The file holds account and IC numbers: keep it off WhatsApp and shared folders, and delete the download after upload.</p></div>');
+  }
   /* ======================= Mula ======================= */
   function boot() {
     if (!FRAME_OK) {
