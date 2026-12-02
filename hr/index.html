@@ -2499,6 +2499,16 @@ button.kpi:hover{transform:translateY(-2px);border-color:#CDBFFF;box-shadow:0 14
 .au-leg i.t{width:14px;height:0;border-top:2px dashed #1B1F4B;opacity:.55}
 @media (max-width:420px){.kd-pick{grid-template-columns:minmax(0,1fr)}.au-big{font-size:26px}}
 .kd-ch i{font-style:normal;overflow:hidden;text-overflow:ellipsis}
+.rq-ban{display:flex;gap:10px;align-items:flex-start;margin:4px 0 12px;padding:12px 14px;border-radius:14px;background:#EDE9FF;color:#1B1F4B;font-size:13px;line-height:1.4}
+.rq-ban svg{flex:none;width:22px;height:22px;color:#7A3EFF}.rq-ban b{display:block;font-size:14px}
+.rq-off{display:flex;flex-direction:column;gap:10px}.rq-off p{margin:0;font-size:14.5px;line-height:1.5}
+.rq-badge{align-self:flex-start;padding:6px 14px;border-radius:999px;font:800 13px/1 Montserrat,sans-serif;color:#fff;background:#00A898}.rq-badge.a{background:#7A3EFF}
+.rq-can{margin:0;padding:12px 14px 12px 30px;border-radius:14px;background:#F6F8FE;font-size:13.5px;line-height:1.6;color:#1F2937}
+.rq-card .qr-row{flex-wrap:wrap}.rq-card .qr-row .grow{min-width:150px}
+.rq-who{margin-top:3px;color:#5B2ED1!important}
+.rq-show{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.rq-poster{width:100%;max-width:340px;align-self:center;border-radius:20px;box-shadow:0 18px 40px -20px rgba(27,31,75,.6)}
+.rq-poster:not([src]){display:none}
 </style>
 
 </head>
@@ -2597,7 +2607,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function isHR() { return S.me && (S.me.role === 'HR' || S.me.role === 'Admin'); }
 
   var AUTH_ACTIONS = { loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, pushRegister: 1, pushTest: 1, pkLogin: 1, pkRegister: 1 };
-  var WRITE_ACTIONS = { pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1 };
+  var WRITE_ACTIONS = { pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1 };
   // Tindakan payroll boleh ambil beberapa minit (slip PDF setiap staf): had masa klien dipanjangkan
   // Log masuk: had 20 s (bukan 45 s), rangkaian tergantung (cth. tukar Wi-Fi → 4G) dicuba semula sekali secara automatik
   var SHORT_ACTIONS = { loginEmail: 20000, logout: 15000, ping: 15000, pkLogin: 20000, pkLoginOptions: 15000 };
@@ -2944,7 +2954,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     clearInterval(S.otpTimer);
     var em = LS.get('nara_email') || '';
     $('app').innerHTML = '<div class="auth">' + LOGIN_HERO +
-      '<form class="auth-card" data-form="loginEmail" autocomplete="on"><h1>Welcome back</h1><p class="muted">Sign in to your NARA HR account.</p>' +
+      '<form class="auth-card" data-form="loginEmail" autocomplete="on"><h1>Welcome back</h1><p class="muted">Sign in to your NARA HR account.</p>' + roleBanner() +
       (pkOk() && pkOnHere() ? '<button type="button" class="btn block pk-btn" data-act="pkSignIn">' + svg(PK_ICON) + '<span>Sign in with ' + pkTitle() + '</span></button><div class="auth-or"><span>or use your password</span></div>' : '') +
       '<label>Email<input name="email" type="email" value="' + h(em) + '" autocomplete="username" inputmode="email" required placeholder="name@email.com"></label>' +
       '<label>Password<span class="pw-wrap"><input name="password" type="password" autocomplete="current-password" required placeholder="Your password"><button type="button" class="pw-eye" data-act="pwEye" aria-label="Show password">Show</button></span></label>' +
@@ -3385,7 +3395,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     setTimeout(phSheet, 250);
     return true;
   }
-  window.addEventListener('hashchange', function () { var jk = joinKeyFromHash(); if (jk) { renderJoin(jk); return; } if (S.token && S.me && S.me.privasi) deepLink(); });
+  window.addEventListener('hashchange', function () { var jk = joinKeyFromHash(); if (jk) { renderJoin(jk); return; } if (roleTake()) { if (!S.token) renderLogin(); return; } if (S.token && S.me && S.me.privasi) deepLink(); });
   function setBell() {
     var b = $('bell'); if (!b) return;
     var unread = ((S.data.today && S.data.today.notis) || []).filter(function (n) { return n.wajib; }).length;
@@ -6061,7 +6071,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<div class="qr-row"><span class="grow"><b>Staff ID</b><small>Created automatically per branch (e.g. SAGGN_016). Leave “ID Staf” empty when adding staff in Daftar Staf too.</small></span></div></section>' +
       '<section class="card"><div class="card-h"><h3>New sign-ups</h3><span class="chip">' + d.baharu.length + ' · 30 days</span></div>' +
       (d.baharu.length ? '<div class="qr-mix">' + d.jenis.filter(function (t) { return cnt[t.k]; }).map(function (t) { return '<span><b>' + cnt[t.k] + '</b> ' + h(t.l) + '</span>'; }).join('') + '</div>' : '') +
-      '<div class="qr-list">' + list + '</div></section>');
+      '<div class="qr-list">' + list + '</div></section>' + (S.me && S.me.role === 'Admin' ? '<div id="rq-admin"><section class="card">' + SKEL + '</section></div>' : ''));
+    if (S.me && S.me.role === 'Admin') rqLoad();
     qrPoster(d.url).then(function (b) {
       S.qrBlob = b; var im = $('qr-img'); if (!im) return;
       if (S.qrObj) URL.revokeObjectURL(S.qrObj);
@@ -8857,6 +8868,145 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
   });
 
+  /* ======================= QR Akses (1.3.0): aktifkan Admin / Branch Manager dengan imbasan =======================
+     /hr/#role=<kod> → log masuk atau cipta akaun seperti biasa → sahkan → peranan diaktifkan. Kod dibuang dari bar alamat serta-merta. */
+  function roleTake() {
+    var m = /^#role=([a-f0-9]{20})$/.exec(location.hash || '');
+    if (!m) return false;
+    S.roleK = m[1]; ssSet('nara_rolek', m[1]);
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* abaikan */ }
+    roleWatch();
+    return true;
+  }
+  function rolePending() { if (!S.roleK) S.roleK = ssGet('nara_rolek') || null; return S.roleK; }
+  function roleDrop() { S.roleK = null; clearInterval(S.roleT); S.roleT = null; try { sessionStorage.removeItem('nara_rolek'); } catch (e) { /* abaikan */ } var b = $('rq-ban'); if (b) b.remove(); }
+  /** Sepanduk di skrin log masuk bila QR Akses diimbas. */
+  function roleBanner() {
+    if (!rolePending()) return '';
+    return '<div class="rq-ban" id="rq-ban">' + svg('M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z') + '<span><b>Access QR scanned</b>Sign in, or create your account, to activate it.</span></div>';
+  }
+  /** Tunggu sehingga staf log masuk dan melepasi notis privasi, kemudian tawarkan pengaktifan (satu mekanisme untuk semua laluan log masuk). */
+  function roleWatch() {
+    if (S.roleT || !rolePending()) return;
+    var n = 0;
+    S.roleT = setInterval(function () {
+      if (!rolePending() || ++n > 600) { clearInterval(S.roleT); S.roleT = null; return; }
+      var md = $('modal');
+      if (S.token && S.me && S.me.privasi && !S.me.tukarPin && md && md.hidden && document.querySelector('.nav')) { clearInterval(S.roleT); S.roleT = null; roleOffer(); }
+    }, 1500);
+  }
+  function roleOffer() {
+    var k = rolePending(); if (!k) return;
+    call('roleInfo', { k: k }).then(function (d) {
+      S.roleI = d;
+      var adm = d.role === 'Admin', dt = parseYmdL(d.tamat);
+      modal('Activate ' + d.label + ' access', '<div class="rq-off"><span class="rq-badge ' + (adm ? 'a' : 'm') + '">' + h(d.label) + '</span>' +
+        '<p>You scanned an access QR from Sofwah management. Activating it changes your NARA HR role from <b>' + h(roleName(S.me.role)) + '</b> to <b>' + h(d.label) + '</b>.</p>' +
+        '<ul class="rq-can">' + (adm
+          ? '<li>Every branch, HQ and Central Kitchen</li><li>Payroll, staff records and access settings</li><li>Handle staff data with care: it is confidential</li>'
+          : '<li>Your branch roster, Auto schedule and coverage</li><li>Approve leave, claims and shift swaps</li><li>No access to salaries or payroll</li>') + '</ul>' +
+        '<p class="hint">Valid until ' + dt.getDate() + ' ' + MON[dt.getMonth()] + '. Your Admin is notified when you activate.</p>' +
+        '<button class="btn block" data-act="rqClaim">Activate ' + h(d.label) + ' access</button><button class="btn ghost block" data-act="rqSkip">Not now</button></div>');
+    }).catch(function (e) { roleDrop(); fail(e); });
+  }
+  function roleName(r) { return r === 'Manager' ? 'Branch Manager' : r; }
+
+  /* ---------- Admin: cipta, tunjuk dan batalkan QR Akses (Team › QR join) ---------- */
+  function rqLoad() { call('roleAdmin').then(function (d) { S.rq = d; rqRender(); }).catch(function (e) { var b = $('rq-admin'); if (b) b.innerHTML = '<section class="card">' + errBox(e) + '</section>'; }); }
+  function rqRender() {
+    var b = $('rq-admin'), d = S.rq; if (!b || !d) return;
+    b.innerHTML = '<section class="card qr-set rq-card"><div class="card-h"><h3>Access QR</h3><span class="chip violet">Admin only</span></div>' +
+      '<p class="hint" style="margin:0 0 4px">Let your team try NARA HR as Admin or Branch Manager. They scan, sign in with their own account, and the role switches on. Each QR works for ' + d.hari + ' days.</p>' +
+      d.qr.map(function (q) {
+        var dt = q.tamat ? parseYmdL(q.tamat) : null, st = q.aktif ? 'Active until ' + dt.getDate() + ' ' + MON[dt.getMonth()] + ' · ' + q.guna.length + ' of ' + q.max + ' used' : q.luput ? 'Expired or fully used · ' + q.guna.length + ' of ' + q.max + ' used' : 'Not created · up to ' + q.max + ' people';
+        return '<div class="qr-row"><span class="grow"><b>' + h(q.label) + '</b><small>' + st + '</small>' +
+          (q.guna.length ? '<small class="rq-who">' + q.guna.map(function (u) { return h(titleCase(u.nama)) + (u.cawangan ? ' (' + h(u.cawangan) + ')' : ''); }).join(', ') + '</small>' : '') + '</span>' +
+          (q.aktif ? '<button class="btn small" data-act="rqShow" data-v="' + q.role + '">Show QR</button><button class="btn ghost small" data-act="rqSet" data-v="' + q.role + '" data-m="batal">Revoke</button>'
+            : '<button class="btn small" data-act="rqSet" data-v="' + q.role + '" data-m="buat">Create QR</button>') + '</div>';
+      }).join('') +
+      '<p class="hint" style="margin:8px 0 2px">Admin can see salaries, IC and bank details of every staff member, so share the Admin QR only with people you trust. To end a simulation, set each person back in HR › Access.</p></section>';
+  }
+  function rqPoster(q) {
+    var W = 1080, H = 1500, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var c = cv.getContext('2d'), adm = q.role === 'Admin';
+    var fonts = document.fonts && document.fonts.load ? Promise.all(['800 72px Montserrat', '600 30px Inter'].map(function (f) { return document.fonts.load(f).catch(function () { }); })) : Promise.resolve();
+    return Promise.all([loadImg(cssUrl('--nara-stack')), loadImg(cssUrl('--nara-mark')), fonts]).then(function (im) {
+      var g = c.createLinearGradient(0, 0, W * 0.7, H); g.addColorStop(0, adm ? '#3A2A8C' : '#143A5C'); g.addColorStop(0.5, '#1B1F4B'); g.addColorStop(1, adm ? '#5B2ED1' : '#00796F');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      if (im[0]) { var sw = 260, sh = sw * 1422.29 / 2070.66; c.drawImage(im[0], (W - sw) / 2, 70, sw, sh); }
+      c.textAlign = 'center';
+      c.fillStyle = adm ? '#E9C46A' : '#6FF0E2'; c.font = '700 28px Inter, sans-serif'; c.fillText('ACCESS QR · SIMULATION', W / 2, 330);
+      c.fillStyle = '#fff'; c.font = '800 72px Montserrat, Inter, sans-serif'; c.fillText(q.label, W / 2, 420);
+      c.fillStyle = '#C9C3F5'; c.font = '500 30px Inter, sans-serif'; c.fillText('Scan to try NARA HR as ' + q.label, W / 2, 474);
+      var qr = qrcode(0, 'H'); qr.addData(q.url); qr.make();
+      var n = qr.getModuleCount(), box = 640, bx = (W - box) / 2, by = 540, cell = Math.floor((box - 80) / n), qs = cell * n, qx = bx + (box - qs) / 2, qy = by + (box - qs) / 2;
+      c.fillStyle = '#fff'; rrect(c, bx, by, box, box, 48); c.fill();
+      c.fillStyle = '#1B1F4B';
+      for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (qr.isDark(r, k)) c.fillRect(qx + k * cell, qy + r * cell, cell + 0.5, cell + 0.5);
+      var lb = Math.round(qs * 0.2), lx = (W - lb) / 2, ly = qy + (qs - lb) / 2;
+      c.fillStyle = '#fff'; rrect(c, lx - 8, ly - 8, lb + 16, lb + 16, 22); c.fill();
+      if (im[1]) { var mw = lb * 0.9, mh = mw * 743 / 1000; c.drawImage(im[1], (W - mw) / 2, ly + (lb - mh) / 2, mw, mh); }
+      var dt = parseYmdL(q.tamat);
+      c.fillStyle = '#fff'; c.font = '700 32px Montserrat, Inter, sans-serif'; c.fillText('1 Scan   ·   2 Sign in   ·   3 Activate', W / 2, 1270);
+      c.fillStyle = 'rgba(255,255,255,.75)'; c.font = '500 26px Inter, sans-serif';
+      c.fillText('Valid until ' + dt.getDate() + ' ' + MON[dt.getMonth()] + ' ' + dt.getFullYear() + '  ·  up to ' + q.max + ' people  ·  existing staff only', W / 2, 1326);
+      c.fillStyle = 'rgba(255,255,255,.55)'; c.font = '500 24px Inter, sans-serif'; c.fillText(adm ? 'Confidential. Do not forward. Admin sees payroll and staff records.' : 'For Sofwah Branch Managers. Do not forward.', W / 2, 1376);
+      c.fillText('nara.sofwah.my/hr', W / 2, 1440);
+      return new Promise(function (ok) { cv.toBlob(function (b) { ok(b); }, 'image/png'); });
+    });
+  }
+  Object.assign(ACT, {
+    rqClaim: function (el) {
+      var k = rolePending(); if (!k) { closeModal(); return; }
+      busy(el, true, 'Activating');
+      call('roleClaim', { k: k }).then(function (r) {
+        roleDrop(); closeModal();
+        if (r.kekal) { toast('You already have ' + roleName(r.label) + ' access. Nothing changed.'); return; }
+        return call('me').then(function (me) {
+          swrClear(); S.me = me; LS.set('nara_me', JSON.stringify(me)); S.data = {}; S.urus = null; S.tab = homeTab(); renderShell();
+          toast('You are now ' + r.label + ' on NARA HR.');
+        });
+      }).catch(function (e) { busy(el, false); fail(e); });
+    },
+    rqSkip: function () { roleDrop(); closeModal(); },
+    rqSet: function (el) {
+      var role = el.dataset.v, batal = el.dataset.m === 'batal', lab = role === 'Manager' ? 'Branch Manager' : role;
+      if (batal ? !window.confirm('Revoke the ' + lab + ' QR? It stops working straight away. People who already activated keep their role until you change it in HR › Access.')
+        : role === 'Admin' && !window.confirm('Create an Admin QR?\n\nAnyone on staff who scans it becomes Admin and can see salaries, IC and bank details of every staff member. Share it only with people you trust.')) return;
+      busy(el, true);
+      call('roleSet', batal ? { role: role, batal: true } : { role: role, buat: true }).then(function (d) {
+        S.rq = d; rqRender(); toast(batal ? lab + ' QR revoked.' : lab + ' QR ready. Tap Show QR.');
+      }).catch(function (e) { busy(el, false); fail(e); });
+    },
+    rqShow: function (el) {
+      var q = (S.rq.qr || []).filter(function (x) { return x.role === el.dataset.v; })[0]; if (!q || !q.url) return;
+      S.rqQ = q; S.rqBlob = null;
+      modal(q.label + ' access QR', '<div class="rq-show"><img id="rq-img" class="rq-poster" alt="' + h(q.label) + ' access QR"><div class="qr-ph" id="rq-ph"><span class="spinner"></span> Preparing QR…</div>' +
+        '<div class="qr-act"><button class="btn" data-act="rqSave">' + svg('M12 4v11M7 10l5 5 5-5M5 20h14') + '<span>Download</span></button><button class="btn ghost" data-act="rqShare">' + svg('M12 15V3M8 7l4-4 4 4M5 12v8h14v-8') + '<span>Share</span></button><button class="btn ghost" data-act="rqCopy">' + svg('M8 8h11v13H8zM5 16V3h11') + '<span>Link</span></button></div>' +
+        '<p class="hint">Send it only to the people who should have ' + h(q.label) + ' access. You get a notification each time it is used.</p></div>');
+      rqPoster(q).then(function (b) {
+        S.rqBlob = b; var im = $('rq-img'); if (!im) return;
+        if (S.rqObj) URL.revokeObjectURL(S.rqObj);
+        S.rqObj = URL.createObjectURL(b); im.src = S.rqObj; var ph = $('rq-ph'); if (ph) ph.remove();
+      }).catch(function () { var ph = $('rq-ph'); if (ph) ph.textContent = 'Could not draw the QR on this device. Use Link instead.'; });
+    },
+    rqSave: function () {
+      if (!S.rqBlob) return; extFlow();
+      var a = document.createElement('a'); a.href = S.rqObj; a.download = 'NARA-HR-Access-QR-' + S.rqQ.label.replace(/\s+/g, '-') + '.png'; document.body.appendChild(a); a.click(); a.remove();
+      toast('QR saved.');
+    },
+    rqShare: function () {
+      if (!S.rqBlob) return;
+      var f = typeof File === 'function' ? new File([S.rqBlob], 'NARA-HR-Access-QR.png', { type: 'image/png' }) : null;
+      if (f && navigator.canShare && navigator.canShare({ files: [f] })) { extFlow(); navigator.share({ files: [f], title: 'NARA HR ' + S.rqQ.label + ' access' }).catch(function () { }); }
+      else ACT.rqSave();
+    },
+    rqCopy: function () {
+      var u = S.rqQ && S.rqQ.url; if (!u) return;
+      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast('Access link copied.'); }).catch(function () { toast(u); });
+    }
+  });
+
   /* ======================= Mula ======================= */
   function boot() {
     if (!FRAME_OK) {
@@ -8866,6 +9016,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     var jk = joinKeyFromHash(); // QR "Join the Sofwah team": borang staf baharu (tanpa log masuk)
     if (jk) { renderJoin(jk); return; }
+    if (!roleTake() && rolePending()) roleWatch(); // QR Akses: Admin / Branch Manager
     if (navigator.onLine === false) setOffline(true);
     var tok = LS.get('nara_token');
     // Sesi pintar: telefon sendiri kekal log masuk bila app dibuka semula (kecuali tidak digunakan 30 hari);
