@@ -2523,6 +2523,98 @@ button.kpi:hover{transform:translateY(-2px);border-color:#CDBFFF;box-shadow:0 14
 .cb-skip{background:#FFF4EA}.cb-sk{display:flex;justify-content:space-between;gap:10px;font-size:13px}
 .cb-steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.45;color:#1F2937}
 .lv-ok{display:flex;gap:6px;align-items:center;font-size:12.5px;color:#00796F;font-weight:600}.lv-ok svg{width:15px;height:15px;flex:none}
+
+/* ======================= Kalendar HR bulanan (1.5.0) ======================= */
+.dash>.hc-wrap,.shell.ws .dash>.hc-wrap{grid-column:1/-1;min-width:0}
+.hc{--c-cuti:#2D9CFF;--c-sakit:#E5484D;--c-kecemasan:#F08C00;--c-keluarga:#D6409F;--c-khas:#8E4EC6;--c-tanpagaji:#6B7280;--c-ganti:#12A594;
+  --c-cu:#3E63DD;--c-ops:#F5D90A;--c-staf:#00A99A;--c-hj:#E54666;--c-gaji:#30A46C;padding-bottom:14px}
+.hc-top{flex-wrap:wrap;row-gap:10px}
+.hc-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hc-nav .btn.small{min-width:38px;padding:7px 12px;font-size:13px}
+.hc-cw{font:inherit;font-size:13px;padding:7px 10px;border-radius:10px;border:1px solid var(--line,#E4E7EE);background:var(--paper,#fff);color:inherit;max-width:170px}
+.hc-sums{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.hc-sums::-webkit-scrollbar{display:none}
+.hc-sum{flex:0 0 auto;display:flex;align-items:baseline;gap:6px;padding:8px 12px;border-radius:12px;background:var(--cloud,#F6F8FE);font-size:12.5px;color:var(--ink-2,#4B5563);border-left:3px solid var(--k,#999)}
+.hc-sum b{font-size:18px;color:var(--ink,#111);font-variant-numeric:tabular-nums}
+.hc-sum small{font-size:11px;opacity:.75}
+.hc-sum.hc-cuti{--k:var(--c-cuti)}.hc-sum.hc-pend{--k:var(--c-kecemasan)}.hc-sum.hc-cu{--k:var(--c-cu)}.hc-sum.hc-staf{--k:var(--c-staf)}.hc-sum.hc-hj{--k:var(--c-hj)}
+.hc-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;margin-top:10px;align-items:start}
+.hc.narrow .hc-body{grid-template-columns:minmax(0,1fr)}
+.hc-cal{min-width:0;border:1px solid var(--line,#E4E7EE);border-radius:14px;overflow:hidden;background:var(--paper,#fff)}
+.hc-head{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--cloud,#F6F8FE);border-bottom:1px solid var(--line,#E4E7EE)}
+.hc-head span{padding:8px 4px;text-align:center;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3,#6B7280)}
+.hc-head span.wkend{color:var(--teal-ink,#00796F)}
+.hc-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:0;row-gap:2px;position:relative;border-bottom:1px solid var(--line,#E4E7EE);min-height:92px}
+.hc-wk:last-child{border-bottom:0}
+.hc.narrow .hc-wk{min-height:56px}
+.hc-day{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:5px 6px;border-right:1px solid var(--line,#E4E7EE);min-width:0;position:relative;z-index:0}
+.hc-day:nth-child(7){border-right:0}
+.hc-day:hover{background:var(--cloud,#F6F8FE)}
+.hc-day:focus-visible{outline:2px solid var(--violet,#00A99A);outline-offset:-2px}
+.hc-day.wkend{background:color-mix(in srgb,var(--teal,#00C8B5) 5%,transparent)}
+.hc-day.ops{background:color-mix(in srgb,var(--c-ops) 16%,transparent)}
+.hc-day.hol{background:color-mix(in srgb,var(--c-cu) 10%,transparent)}
+.hc-day.hol.closed{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c-cu) 12%,transparent) 0 6px,color-mix(in srgb,var(--c-cu) 5%,transparent) 6px 12px)}
+.hc-day.out{opacity:.4}
+.hc-n{font-size:12.5px;font-weight:600;line-height:20px;min-width:22px;height:22px;display:grid;place-items:center;border-radius:50%;font-variant-numeric:tabular-nums}
+.hc-day.today .hc-n{background:var(--violet,#00A99A);color:#fff}
+.hc-day.sel{box-shadow:inset 0 0 0 2px var(--violet,#00A99A)}
+.hc-hol{font-size:10.5px;font-weight:600;color:var(--c-cu);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;right:6px;top:7px;left:32px;text-align:right}
+.hc-bar{--k:var(--c-cuti);position:relative;z-index:1;pointer-events:none;margin:0 3px;border-radius:6px;background:color-mix(in srgb,var(--k) 16%,var(--paper,#fff));border-left:3px solid var(--k);color:color-mix(in srgb,var(--k) 70%,#000);display:flex;align-items:center;gap:4px;padding:0 6px;font-size:11.5px;font-weight:600;min-width:0;overflow:hidden}
+.hc-bar em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-bar svg{width:12px;height:12px;flex:0 0 auto}
+.hc-bar.cl{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0;border-left-style:dashed}
+.hc-bar.cr{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0}
+.hc-bar.pend{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--k) 18%,var(--paper,#fff)) 0 5px,var(--paper,#fff) 5px 10px);border-left-style:dashed}
+.hc.narrow .hc-bar{margin:0 2px;padding:0;border-left:0;border-radius:4px;background:var(--k)}
+.hc.narrow .hc-bar.pend{background:repeating-linear-gradient(135deg,var(--k) 0 3px,color-mix(in srgb,var(--k) 30%,var(--paper,#fff)) 3px 6px)}
+.g-sakit{--k:var(--c-sakit)}.g-kecemasan{--k:var(--c-kecemasan)}.g-keluarga{--k:var(--c-keluarga)}.g-khas{--k:var(--c-khas)}.g-tanpagaji{--k:var(--c-tanpagaji)}.g-ganti{--k:var(--c-ganti)}
+.hc-bar.k-staf,.hc-it.k-staf{--k:var(--c-staf)}.hc-bar.k-hj,.hc-it.k-hj{--k:var(--c-hj)}.hc-bar.k-gaji,.hc-it.k-gaji{--k:var(--c-gaji)}
+.hc-bar.k-staf.g-berhenti,.hc-it.k-staf.g-berhenti{--k:#6B7280}.hc-bar.k-staf.g-kontrak,.hc-it.k-staf.g-kontrak{--k:#B45309}
+.hc-more{font-size:11px;font-weight:600;color:var(--ink-3,#6B7280);padding:0 7px;z-index:1;pointer-events:none;align-self:center}
+.hc-agenda{min-width:0;border:1px solid var(--line,#E4E7EE);border-radius:14px;padding:12px;background:var(--paper,#fff);max-height:560px;overflow:auto}
+.hc-ag-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid var(--line,#E4E7EE)}
+.hc-ag-h b{font-size:14px}.hc-ag-h span{font-size:12px;color:var(--ink-3,#6B7280)}
+.hc-it{--k:var(--c-cuti);display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:10px;border-left:3px solid var(--k);margin:6px 0;background:color-mix(in srgb,var(--k) 6%,transparent)}
+.hc-it.pend{border-left-style:dashed}
+.hc-it .av{width:32px;height:32px;font-size:11px;flex:0 0 auto}
+.hc-it .grow{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.hc-it b{font-size:13.5px;line-height:1.25}.hc-it small{font-size:12px;color:var(--ink-3,#6B7280);line-height:1.35}
+.hc-it .chip{flex:0 0 auto;font-size:11px;padding:5px 8px}
+.hc-it button.chip{cursor:pointer}
+.hc-it.k-cu{--k:var(--c-cu)}.hc-it.k-ops{--k:#B8A200}
+.hc-sq{width:12px;height:12px;border-radius:4px;background:var(--k);flex:0 0 auto;margin:0 10px}
+.hc-empty{font-size:13px;color:var(--ink-3,#6B7280);padding:14px 4px;text-align:center}
+.hc-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.hc-lg{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--line,#E4E7EE);color:var(--ink-2,#4B5563)}
+.hc-lg i{width:10px;height:10px;border-radius:3px;background:var(--k)}
+.hc-lg.off{opacity:.45;text-decoration:line-through}
+.hc-lg:focus-visible{outline:2px solid var(--violet,#00A99A)}
+.hc-lg.hc-cuti{--k:var(--c-cuti)}.hc-lg.hc-pend{--k:var(--c-kecemasan)}.hc-lg.hc-cu{--k:var(--c-cu)}.hc-lg.hc-ops{--k:var(--c-ops)}.hc-lg.hc-staf{--k:var(--c-staf)}.hc-lg.hc-hj{--k:var(--c-hj)}.hc-lg.hc-gaji{--k:var(--c-gaji)}
+.hc.narrow .hc-head span{padding:6px 0;font-size:11px}
+.hc.narrow .hc-day{padding:3px 2px;align-items:center}
+.hc.narrow .hc-n{font-size:12px}
+.hc.narrow .hc-agenda{max-height:none;padding:10px}
+.hc.narrow .hc-cw{max-width:140px}
+
+/* Log summary kehadiran (1.5.0, gaya QuickHR) */
+.modal.wide .modal-card{max-width:920px}
+.als{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:14px;align-items:start}
+.als-list{display:flex;flex-direction:column;gap:8px;min-width:0}
+.als-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;padding:8px;border-radius:14px;border:1px solid var(--line);background:var(--paper)}
+.als-card.on{border-color:var(--violet);background:var(--violet-soft)}
+.als-card:focus-visible{outline:2px solid var(--violet)}
+.als-card img,.als-nophoto{width:72px;height:72px;border-radius:10px;object-fit:cover;flex:0 0 auto;background:var(--cloud)}
+.als-nophoto{display:grid;place-items:center;font-size:11px;color:var(--haze);text-align:center}
+.als-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.als-tx b{font-size:13.5px;display:flex;align-items:center;gap:6px}
+.als-tx small{font-size:12px;color:var(--ink-2);line-height:1.35}
+.als-dot{width:8px;height:8px;border-radius:50%;background:var(--violet);display:inline-block}
+.als-card.man .als-dot{background:var(--ember)}
+.als-map{display:flex;flex-direction:column;gap:8px;min-width:0}
+.als-map iframe{width:100%;height:340px;border:0;border-radius:14px;background:var(--cloud)}
+.als-map .btn{align-self:flex-start}
+@media (max-width:720px){.als{grid-template-columns:minmax(0,1fr)}.als-map{order:-1}.als-map iframe{height:220px}}
 </style>
 
 </head>
@@ -2897,6 +2989,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       r.onerror = function () { reject(new Error('Couldn’t read the file.')); };
       r.readAsDataURL(file);
     });
+  }
+  /** 1.5.0: rekod manual / pembetulan kehadiran wajib ada gambar bukti + lokasi peranti yang merekod. */
+  function proofField() {
+    return '<label>Photo proof <span class="muted">(required)</span><input type="file" name="buktiFoto" accept="image/*" capture="environment" required></label>' +
+      '<p class="hint">Your location is saved with this record, same as a clock in.</p>';
+  }
+  function withProof(f, d) {
+    var file = f.elements.buktiFoto && f.elements.buktiFoto.files && f.elements.buktiFoto.files[0];
+    delete d.buktiFoto;
+    if (!file) return Promise.reject(new Error('Photo proof is required.'));
+    return Promise.all([shrinkImage(file, 1024, 0.7), locQuickPos().catch(function () { throw new Error('Location is required. Turn on location for this app and try again.'); })])
+      .then(function (r) { d.bukti = r[0]; d.lat = r[1].lat; d.lng = r[1].lng; d.acc = Math.round(r[1].acc || 0); return d; });
   }
   function shrinkImage(file, maxW, q) {
     if (file.type === 'application/pdf') {
@@ -4661,10 +4765,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var brt = '<section class="card brt dk-only"><div class="card-h"><div><span class="eyebrow">Live by branch</span><h3>Branches today</h3></div><span class="chip">' + brIn + ' of ' + brSc + ' in · next week ' + brReady + '/' + d.cawangan.length + ' ready</span></div>' +
         '<div class="brt-wrap"><table class="brt-t"><thead><tr><th>Branch</th><th>Rostered</th><th>In</th><th>Late</th><th>Not in</th><th>Leave</th><th>Issues</th><th>Next week</th></tr></thead><tbody>' + tr + '</tbody></table></div></section>';
       var appr = '<section class="card dk-appr dk-only" id="dk-appr"><div class="card-h"><div><span class="eyebrow">Waiting for you</span><h3>Approvals</h3></div><span class="chip' + (pendAll ? ' orange' : '') + '">' + pendAll + '</span></div><div class="dka-list">' + SKEL + '</div></section>';
-      var html = locCard(d.amaran || []) + '<div class="dash">' + kpis + gaugeCard + '<div class="tiles dash-tiles">' + tiles + '</div>' +
+      var html = locCard(d.amaran || []) + '<div class="dash">' + kpis + gaugeCard + '<div class="tiles dash-tiles">' + tiles + '</div>' + (isHR() ? '<div id="hr-cal" class="hc-wrap"></div>' : '') +
         '<section class="card br-card"><div class="card-h"><h3>Branches today</h3><span class="br-tot"><b>' + brIn + '</b>/' + brSc + ' in</span></div><div class="br-list">' + rows + '</div>' + brFoot + '</section>' +
         brt + appr + hraCard() + '</div>';
       box.innerHTML = html;
+      hcMount();
       if (isDesk()) dkAppr();
       if (box.id === 'hub-dash') {
         S.dashHtml = html;
@@ -6729,7 +6834,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         line('Distance', r.jarak !== '' && r.jarak !== null && r.jarak !== undefined ? h(r.jarak) + ' m' : '-') +
         (r.catatan ? line('Notes', h(r.catatan)) : '') + '</div>' +
         (Number(r.ot) > 0 ? '<div class="att-ot"><span>Overtime<br><small>counted ' + h(r.ot) + ' h</small></span><input type="number" step="0.5" min="0" max="8" value="' + h(r.otLulus !== '' ? r.otLulus : r.ot) + '" id="ot-' + r.row + '"><button class="btn small dark" data-act="ot" data-row="' + r.row + '">Approve</button></div>' : '') +
-        '<div class="row" style="margin-top:12px">' + (r.selfie ? '<button class="btn ghost small grow" data-act="selfie" data-row="' + r.row + '" data-nama="' + h(r.nama) + '">Selfie</button>' : '') +
+        '<div class="row" style="margin-top:12px">' + (r.selfie ? '<button class="btn ghost small grow" data-act="selfie" data-row="' + r.row + '" data-nama="' + h(r.nama) + '">Photo & location</button>' : '') +
         (isHR() ? '<button class="btn ghost small grow" data-act="fixAtt" data-row="' + r.row + '" data-nama="' + h(r.nama) + '" data-m="' + h(r.masuk) + '" data-k="' + h(r.keluar) + '">Correct</button>' : '') + '</div>';
     }
     modal(titleCase(r.nama), html);
@@ -7528,7 +7633,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           '<label>Date<input type="date" name="tarikh" required value="' + h(S.date || ymd(today())) + '" max="' + ymd(today()) + '"></label>' +
           '<div class="two"><label>Time in<input type="time" name="masuk" required></label><label>Time out<input type="time" name="keluar"></label></div>' +
           '<div class="two"><label>Clock in, session 2 (split)<input type="time" name="masuk2"></label><label>Out, session 2<input type="time" name="keluar2"></label></div>' +
-          '<label>Reason<input name="sebab" required placeholder="contoh: telefon rosak, disahkan pengurus melalui WhatsApp"></label>' +
+          '<label>Reason<input name="sebab" required placeholder="contoh: telefon rosak, disahkan pengurus melalui WhatsApp"></label>' + proofField() +
           '<button class="btn block" type="submit">Save record</button></form>');
       };
       if (S.staffPick) go(); else call('staffPicker').then(function (p) { S.staffPick = p; go(); }).catch(fail);
@@ -7681,14 +7786,35 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       busy(el, true);
       call('selfie', { row: Number(el.dataset.row) }).then(function (r) {
         busy(el, false);
-        var img = function (lab, src) { return '<div><span class="muted">' + lab + '</span><br>' + (src ? '<img src="' + h(src) + '" alt="' + lab + '" style="max-width:100%;border-radius:12px">' : '<span class="empty">No photo</span>') + '</div>'; };
-        modal('Selfie · ' + el.dataset.nama, '<div class="two">' + img('Masuk', r.masuk) + img('Keluar', r.keluar) + '</div>');
+        var log = r.log || [];
+        var mapUrl = function (x) { return 'https://maps.google.com/maps?q=' + x.lat + ',' + x.lng + '&z=17&output=embed'; };
+        var cards = log.map(function (x, i) {
+          return '<button type="button" class="als-card' + (i === 0 ? ' on' : '') + (x.manual ? ' man' : '') + '" data-act="lgPick" data-i="' + i + '">' +
+            (x.src ? '<img src="' + h(x.src) + '" alt="' + h(x.lab) + '" loading="lazy">' : '<span class="als-nophoto">No photo</span>') +
+            '<span class="als-tx"><b><i class="als-dot"></i>' + h(x.lab) + (x.masa ? ' · ' + h(x.masa) : '') + '</b>' +
+            '<small>' + (x.lat !== '' ? h(x.alamat || (x.lat.toFixed(5) + ', ' + x.lng.toFixed(5))) + (x.acc ? ' (±' + x.acc + ' m)' : '') : 'No location saved (record before 14/12/2026)') + '</small></span></button>';
+        }).join('');
+        var first = log.filter(function (x) { return x.lat !== ''; })[0];
+        S.lgLog = log;
+        modal('Log summary · ' + (r.penuh || el.dataset.nama),
+          '<p class="hint">' + h(r.cawangan || '') + (r.tarikh ? ' · ' + h(fmtDay(new Date(r.tarikh + 'T00:00:00'))) : '') + (r.kaedah ? ' · ' + h(r.kaedah) : '') + (r.jarak !== '' ? ' · ' + h(String(r.jarak)) + ' m from branch' : '') + '</p>' +
+          '<div class="als">' + '<div class="als-list">' + (cards || '<div class="empty">No photo or location for this record.</div>') + '</div>' +
+          '<div class="als-map">' + (first ? '<iframe id="als-map" title="Location map" src="' + h(mapUrl(first)) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>' +
+            '<a id="als-open" class="btn ghost small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + first.lat + ',' + first.lng + '">Open in Google Maps</a>' : '<div class="empty">No location to show.</div>') + '</div></div>', 'wide');
       }).catch(function (e) { busy(el, false); fail(e); });
+    },
+    lgPick: function (el) {
+      var x = (S.lgLog || [])[Number(el.dataset.i)]; if (!x) return;
+      [].forEach.call(document.querySelectorAll('.als-card.on'), function (c) { c.classList.remove('on'); }); el.classList.add('on');
+      var f = $('als-map'), o = $('als-open');
+      if (x.lat === '') return;
+      if (f) f.src = 'https://maps.google.com/maps?q=' + x.lat + ',' + x.lng + '&z=17&output=embed';
+      if (o) o.href = 'https://www.google.com/maps/search/?api=1&query=' + x.lat + ',' + x.lng;
     },
     fixAtt: function (el) {
       modal('Correct attendance · ' + el.dataset.nama, '<form data-form="fixAtt" data-row="' + el.dataset.row + '">' +
         '<div class="two"><label>Time in<input type="time" name="Masa masuk" value="' + h(el.dataset.m) + '"></label><label>Time out<input type="time" name="Masa keluar" value="' + h(el.dataset.k) + '"></label></div>' +
-        '<label>Reason<input name="sebab" required placeholder="contoh: lupa clock-out, disahkan pengurus"></label>' +
+        '<label>Reason<input name="sebab" required placeholder="contoh: lupa clock-out, disahkan pengurus"></label>' + proofField() +
         '<button class="btn block" type="submit">Save correction</button></form>');
     },
   };
@@ -7891,7 +8017,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         .then(function () { closeModal(); toast('Record saved.'); uRekod(); }).catch(function (e) { busy(btn, false); fail(e); });
     },
     addAtt: function (f, btn) {
-      call('addAttendance', formData(f)).then(function () { closeModal(); toast('Manual record saved.'); uKehadiran(); }).catch(function (e) { busy(btn, false); fail(e); });
+      withProof(f, formData(f)).then(function (d) { return call('addAttendance', d); }).then(function () { closeModal(); toast('Manual record saved.'); uKehadiran(); }).catch(function (e) { busy(btn, false); fail(e); });
     },
     phAnn: function (f, btn) {
       var d = formData(f);
@@ -7904,7 +8030,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     fixAtt: function (f, btn) {
       var d = formData(f);
       d.row = Number(f.dataset.row);
-      call('fixAttendance', d).then(function () { closeModal(); toast('Attendance corrected.'); uKehadiran(); }).catch(function (e) { busy(btn, false); fail(e); });
+      withProof(f, d).then(function (x) { return call('fixAttendance', x); }).then(function () { closeModal(); toast('Attendance corrected.'); uKehadiran(); }).catch(function (e) { busy(btn, false); fail(e); });
     },
     notice: function (f, btn) {
       var d = formData(f); d.telefon = !!(f.elements.telefon && f.elements.telefon.checked);
@@ -9058,6 +9184,153 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<li>Before you approve, the total and count in CIMB must equal <b>' + rm(k.rm) + '</b> and <b>' + k.staf + '</b>. Then tap Mark paid here.</li></ol>' +
       '<p class="hint">The file holds account and IC numbers: keep it off WhatsApp and shared folders, and delete the download after upload.</p></div>');
   }
+  /* ======================= Kalendar HR bulanan (NARA HR 1.5.0) =======================
+     Dashboard HR / Admin: grid bulan (Isnin hingga Ahad), cuti sebagai jalur merentas hari, cuti umum, Kalendar Operasi,
+     tarikh staf, hari jadi dan tarikh gaji. Telefon: jalur jadi garis warna, senarai hari dipilih di bawah grid.
+     Desktop: nama dalam jalur, senarai hari di sebelah kanan. Penapis cawangan dan kategori diingat dalam sesi. */
+  var HC_CAT = [
+    ['cuti', 'Leave'], ['pend', 'Pending'], ['cu', 'Holidays'], ['ops', 'Ops calendar'], ['staf', 'Staff dates'], ['hj', 'Birthdays'], ['gaji', 'Payroll']
+  ];
+  var HC_LV = { tahunan: 'Annual', sakit: 'Sick & hospital', kecemasan: 'Emergency', keluarga: 'Maternity & paternity', khas: 'Compassionate, marriage, umrah', tanpagaji: 'Unpaid', ganti: 'Replacement' };
+  var HC_ST = { ok: 'Approved', mgr: 'Waiting for manager', hr: 'Waiting for HR' };
+  S.hc = S.hc || { bulan: '', cw: 'Semua', off: {}, sel: '', cache: {} };
+  function hcYm(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
+  function hcD(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function hcMount() {
+    var box = $('hr-cal'); if (!box || !isHR()) return;
+    if (!S.hc.bulan) S.hc.bulan = hcYm(today());
+    var c = S.hc.cache[S.hc.bulan];
+    if (c) hcRender(c); else box.innerHTML = '<section class="card hc"><div class="card-h"><div><span class="eyebrow">Calendar</span><h3>' + h(hcTitle(S.hc.bulan)) + '</h3></div></div>' + SKEL + '</section>';
+    if (!c || Date.now() - c.at > 120000) hcLoad(S.hc.bulan);
+  }
+  function hcTitle(ym) { var d = hcD(ym + '-01'); return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()] + ' ' + d.getFullYear(); }
+  function hcLoad(ym) {
+    return call('hrCalendar', { bulan: ym }).then(function (d) {
+      d.at = Date.now(); S.hc.cache[ym] = d;
+      if (S.hc.bulan === ym) hcRender(d);
+      var nx = hcD(ym + '-01'); nx.setMonth(nx.getMonth() + 1); var nk = hcYm(nx);
+      if (!S.hc.cache[nk]) call('hrCalendar', { bulan: nk }).then(function (x) { x.at = Date.now(); S.hc.cache[nk] = x; }).catch(function () { });
+    }).catch(function (e) { var b = $('hr-cal'); if (b && !S.hc.cache[ym]) b.innerHTML = '<section class="card">' + errBox(e) + '</section>'; });
+  }
+  function hcVisible(e) {
+    var o = S.hc.off;
+    if (S.hc.cw !== 'Semua' && e.c && e.c !== S.hc.cw) return false;
+    if (e.k === 'cuti') return e.st === 'ok' ? !o.cuti : !o.pend;
+    return !o[e.k];
+  }
+  function hcRender(d) {
+    var box = $('hr-cal'); if (!box) return;
+    var narrow = box.clientWidth < 720 || window.innerWidth < 760;
+    var ev = d.ev.filter(hcVisible), all = d.ev.filter(function (e) { return S.hc.cw === 'Semua' || !e.c || e.c === S.hc.cw; });
+    var first = hcD(d.mula), last = hcD(d.akhir), start = addDays(first, -((first.getDay() + 6) % 7));
+    var weeks = Math.ceil((((first.getDay() + 6) % 7) + last.getDate()) / 7);
+    if (!S.hc.sel || S.hc.sel.slice(0, 7) !== d.bulan) S.hc.sel = d.hariIni.slice(0, 7) === d.bulan ? d.hariIni : d.mula;
+    // Ringkasan bulan (kiraan unik)
+    var lvStaff = {}, cnt = { pend: 0, cu: 0, percubaan: 0, kontrak: 0, hj: 0, masuk: 0, days: 0 };
+    all.forEach(function (e) {
+      if (e.k === 'cuti') { if (e.st === 'ok') { lvStaff[e.t + e.c] = 1; var a0 = e.a < d.mula ? d.mula : e.a, b0 = e.b > d.akhir ? d.akhir : e.b; cnt.days += Math.round((hcD(b0) - hcD(a0)) / 864e5) + 1; } else cnt.pend++; }
+      else if (e.k === 'cu') cnt.cu++; else if (e.k === 'hj') cnt.hj++;
+      else if (e.k === 'staf') { if (e.g === 'percubaan') cnt.percubaan++; else if (e.g === 'kontrak') cnt.kontrak++; else if (e.g === 'masuk') cnt.masuk++; }
+    });
+    var sum = [
+      ['cuti', Object.keys(lvStaff).length, 'on leave', cnt.days ? cnt.days + ' days this month' : ''], ['pend', cnt.pend, 'pending', ''], ['cu', cnt.cu, 'holidays', ''],
+      ['staf', cnt.percubaan, 'probation ends', ''], ['staf', cnt.kontrak, 'contracts end', ''], ['staf', cnt.masuk, 'new joiners', ''], ['hj', cnt.hj, 'birthdays', '']
+    ].filter(function (x) { return x[1] || x[0] === 'cuti'; }).map(function (x) {
+      return '<span class="hc-sum hc-' + x[0] + '"><b>' + x[1] + '</b>' + h(x[2]) + (x[3] ? '<small>' + h(x[3]) + '</small>' : '') + '</span>';
+    }).join('');
+    // Grid
+    var MAXL = narrow ? 3 : 4, dayCu = {}, dayOps = {};
+    ev.forEach(function (e) { if (e.k === 'cu') dayCu[e.a] = e; });
+    ev.forEach(function (e) { if (e.k === 'ops') for (var t = hcD(e.a); ymd(t) <= e.b; t = addDays(t, 1)) dayOps[ymd(t)] = e; });
+    var bars = ev.filter(function (e) { return e.k !== 'cu' && e.k !== 'ops'; });
+    var prio = { cuti: 0, staf: 1, hj: 2, gaji: 3 };
+    var wk = '';
+    for (var w = 0; w < weeks; w++) {
+      var ws = addDays(start, w * 7), we = addDays(ws, 6), wsY = ymd(ws), weY = ymd(we);
+      var segs = bars.filter(function (e) { return e.a <= weY && e.b >= wsY; }).map(function (e) {
+        var a = e.a < wsY ? wsY : e.a, b = e.b > weY ? weY : e.b;
+        var c0 = Math.round((hcD(a) - ws) / 864e5), c1 = Math.round((hcD(b) - ws) / 864e5);
+        return { e: e, c0: c0, c1: c1, cutL: e.a < wsY, cutR: e.b > weY };
+      }).sort(function (p, q) { return (prio[p.e.k] - prio[q.e.k]) || (p.c0 - q.c0) || ((q.c1 - q.c0) - (p.c1 - p.c0)); });
+      var lanes = [], more = [0, 0, 0, 0, 0, 0, 0], placed = [];
+      segs.forEach(function (sg) {
+        for (var L = 0; L < MAXL; L++) {
+          var free = true; for (var c = sg.c0; c <= sg.c1; c++) if (lanes[L] && lanes[L][c]) { free = false; break; }
+          if (free) { lanes[L] = lanes[L] || []; for (var c2 = sg.c0; c2 <= sg.c1; c2++) lanes[L][c2] = 1; sg.L = L; placed.push(sg); return; }
+        }
+        for (var c3 = sg.c0; c3 <= sg.c1; c3++) more[c3]++;
+      });
+      var nL = Math.max(1, lanes.length), hasMore = more.some(function (x) { return x; });
+      var rows = (narrow ? '22px' : '28px') + ' repeat(' + nL + ',' + (narrow ? '7px' : '22px') + ')' + (hasMore ? (narrow ? ' 14px' : ' 18px') : '') + (narrow ? ' 4px' : ' 6px');
+      var cells = '';
+      for (var i = 0; i < 7; i++) {
+        var dd = addDays(ws, i), dy = ymd(dd), out = dy.slice(0, 7) !== d.bulan, cu = dayCu[dy], op = dayOps[dy];
+        var cls = 'hc-day' + (out ? ' out' : '') + (dy === d.hariIni ? ' today' : '') + (dy === S.hc.sel ? ' sel' : '') + (i === 4 || i === 5 ? ' wkend' : '') + (cu ? ' hol' + (cu.tutup ? ' closed' : '') : '') + (op ? ' ops' : '');
+        cells += '<button type="button" class="' + cls + '" style="grid-column:' + (i + 1) + ';grid-row:1/-1" data-act="hcDay" data-v="' + dy + '" aria-label="' + h(fmtDay(dd)) + '">' +
+          '<span class="hc-n">' + dd.getDate() + '</span>' + (cu && !narrow ? '<span class="hc-hol">' + h(cu.nama) + '</span>' : '') + '</button>';
+      }
+      var bh = placed.map(function (sg) {
+        var e = sg.e, cls = 'hc-bar k-' + e.k + (e.g ? ' g-' + e.g : '') + (e.k === 'cuti' && e.st !== 'ok' ? ' pend' : '') + (sg.cutL ? ' cl' : '') + (sg.cutR ? ' cr' : '');
+        var label = e.k === 'cuti' ? e.t + ' · ' + (e.j || '').replace(/^Cuti /, '') : e.k === 'staf' ? e.t + ' · ' + e.j : e.k === 'hj' ? e.t : e.t;
+        return '<span class="' + cls + '" style="grid-column:' + (sg.c0 + 1) + '/' + (sg.c1 + 2) + ';grid-row:' + (sg.L + 2) + '" title="' + h(label + (e.c ? ' (' + e.c + ')' : '')) + '">' + (narrow ? '' : hcIco(e) + '<em>' + h(label) + '</em>') + '</span>';
+      }).join('');
+      var mh = hasMore ? more.map(function (n, i) { return n ? '<span class="hc-more" style="grid-column:' + (i + 1) + ';grid-row:' + (nL + 2) + '">+' + n + (narrow ? '' : ' more') + '</span>' : ''; }).join('') : '';
+      wk += '<div class="hc-wk" style="grid-template-rows:' + rows + '">' + cells + bh + mh + '</div>';
+    }
+    var head = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(function (x, i) { return '<span' + (i === 4 || i === 5 ? ' class="wkend"' : '') + '>' + (narrow ? x.charAt(0) : x) + '</span>'; }).join('');
+    var legend = HC_CAT.map(function (x) {
+      return '<button type="button" class="hc-lg hc-' + x[0] + (S.hc.off[x[0]] ? ' off' : '') + '" data-act="hcCat" data-v="' + x[0] + '" aria-pressed="' + (!S.hc.off[x[0]]) + '"><i></i>' + h(x[1]) + '</button>';
+    }).join('');
+    var opts = ['Semua'].concat(d.cawangan).map(function (c) { return '<option value="' + h(c) + '"' + (c === S.hc.cw ? ' selected' : '') + '>' + h(c === 'Semua' ? 'All branches' : c) + '</option>'; }).join('');
+    box.innerHTML = '<section class="card hc' + (narrow ? ' narrow' : '') + '"><div class="card-h hc-top"><div><span class="eyebrow">HR calendar</span><h3>' + h(hcTitle(d.bulan)) + '</h3></div>' +
+      '<div class="hc-nav"><button class="btn ghost small" data-act="hcMove" data-v="-1" aria-label="Previous month">‹</button><button class="btn ghost small" data-act="hcMove" data-v="0">Today</button>' +
+      '<button class="btn ghost small" data-act="hcMove" data-v="1" aria-label="Next month">›</button><select class="hc-cw" data-act-change="hcCw" aria-label="Branch">' + opts + '</select></div></div>' +
+      '<div class="hc-sums">' + sum + '</div><div class="hc-body"><div class="hc-cal"><div class="hc-head">' + head + '</div>' + wk + '</div><div class="hc-agenda" id="hc-ag"></div></div>' +
+      '<div class="hc-legend">' + legend + '</div></section>';
+    var sel = box.querySelector('.hc-cw'); if (sel) sel.onchange = function () { S.hc.cw = sel.value; hcRender(S.hc.cache[S.hc.bulan]); };
+    hcAgenda(d);
+  }
+  function hcIco(e) {
+    var p = e.k === 'hj' ? 'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7s-1.5-4-4-4a2 2 0 0 0 0 4h4zm0 0s1.5-4 4-4a2 2 0 0 1 0 4h-4z' :
+      e.k === 'gaji' ? 'M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z' :
+        e.k === 'staf' ? (e.g === 'masuk' ? 'M15 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M8.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M19 8v6M16 11h6' : e.g === 'berhenti' ? 'M15 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M8.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M16 11h6' : 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2') : '';
+    return p ? svg(p) : '';
+  }
+  function hcAgenda(d) {
+    var box = $('hc-ag'); if (!box) return;
+    var day = S.hc.sel, dd = hcD(day);
+    var list = d.ev.filter(hcVisible).filter(function (e) { return e.a <= day && e.b >= day; });
+    var order = { cu: 0, ops: 1, gaji: 2, cuti: 3, staf: 4, hj: 5 };
+    list.sort(function (a, b) { return (order[a.k] - order[b.k]) || (a.t < b.t ? -1 : 1); });
+    var item = function (e) {
+      var range = e.a === e.b ? '' : fmtDay(hcD(e.a)) + ' to ' + fmtDay(hcD(e.b));
+      if (e.k === 'cuti') return '<div class="hc-it k-cuti g-' + e.g + (e.st !== 'ok' ? ' pend' : '') + '">' + avatar(e.t) + '<span class="grow"><b>' + h(e.t) + '</b><small>' + h(e.j) + (e.tp && e.tp !== 'Penuh' ? ' · ' + h(e.tp) : '') + ' · ' + h(e.c) + (range ? ' · ' + h(range) : '') + '</small></span>' +
+        (e.st === 'ok' ? '<span class="chip green">Approved</span>' : '<button class="chip orange" data-act="sideMod" data-v="kelulusan">' + h(HC_ST[e.st]) + '</button>') + '</div>';
+      if (e.k === 'cu') return '<div class="hc-it k-cu"><i class="hc-sq"></i><span class="grow"><b>' + h(e.t) + '</b><small>Company holiday · branches ' + (e.tutup ? 'closed' : 'open') + '</small></span></div>';
+      if (e.k === 'ops') return '<div class="hc-it k-ops"><i class="hc-sq"></i><span class="grow"><b>' + h(e.t) + '</b><small>Ops calendar' + (range ? ' · ' + h(range) : '') + '</small></span></div>';
+      if (e.k === 'gaji') return '<div class="hc-it k-gaji"><i class="hc-sq"></i><span class="grow"><b>' + h(e.t) + '</b><small>Payroll · company policy</small></span></div>';
+      if (e.k === 'hj') return '<div class="hc-it k-hj">' + avatar(e.t) + '<span class="grow"><b>' + h(e.t) + '</b><small>Birthday · ' + h(e.c) + ' · RM100 gift for confirmed staff</small></span></div>';
+      return '<div class="hc-it k-staf g-' + e.g + '">' + avatar(e.t) + '<span class="grow"><b>' + h(e.t) + '</b><small>' + h(e.j) + ' · ' + h(e.c) + '</small></span></div>';
+    };
+    box.innerHTML = '<div class="hc-ag-h"><b>' + h(fmtDay(dd)) + '</b><span>' + (list.length ? list.length + ' item' + (list.length > 1 ? 's' : '') : 'Nothing on this day') + '</span></div>' +
+      (list.length ? list.map(item).join('') : '<div class="hc-empty">No leave, holidays or staff dates.</div>');
+  }
+  Object.assign(ACT, {
+    hcDay: function (el) {
+      S.hc.sel = el.dataset.v;
+      [].forEach.call(document.querySelectorAll('#hr-cal .hc-day.sel'), function (x) { x.classList.remove('sel'); }); el.classList.add('sel');
+      var d = S.hc.cache[S.hc.bulan]; if (d) hcAgenda(d);
+      var ag = $('hc-ag'); if (ag && window.innerWidth < 760) ag.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    },
+    hcMove: function (el) {
+      var v = Number(el.dataset.v), d = v === 0 ? today() : hcD(S.hc.bulan + '-01');
+      if (v) d.setMonth(d.getMonth() + v);
+      S.hc.bulan = hcYm(d); S.hc.sel = v === 0 ? ymd(today()) : '';
+      hcMount();
+    },
+    hcCat: function (el) { var k = el.dataset.v; S.hc.off[k] = !S.hc.off[k]; hcRender(S.hc.cache[S.hc.bulan]); }
+  });
+
   /* ======================= Mula ======================= */
   function boot() {
     if (!FRAME_OK) {
