@@ -2522,6 +2522,7 @@ button.kpi:hover{transform:translateY(-2px);border-color:#CDBFFF;box-shadow:0 14
 .cb-bank i{height:8px;border-radius:99px;background:linear-gradient(90deg,#7A3EFF var(--w),rgba(122,62,255,.12) var(--w))}
 .cb-skip{background:#FFF4EA}.cb-sk{display:flex;justify-content:space-between;gap:10px;font-size:13px}
 .cb-steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.45;color:#1F2937}
+.lv-ok{display:flex;gap:6px;align-items:center;font-size:12.5px;color:#00796F;font-weight:600}.lv-ok svg{width:15px;height:15px;flex:none}
 </style>
 
 </head>
@@ -4035,7 +4036,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return '<div class="li"><div class="grow"><div style="font-weight:600">' + h(tr(l.jenis)) + (l.hari ? ' · ' + h(l.hari) + ' days' : '') + '</div>' +
         '<div class="muted">' + h(l.mula) + (l.tamat && l.tamat !== l.mula ? ' - ' + h(l.tamat) : '') + (l.tempoh && l.tempoh !== 'Penuh' ? ' · ' + h(tr(l.tempoh)) : '') +
         (l.oleh ? ' · ' + h(l.oleh) : '') + '</div>' + (l.semakan ? '<div class="err">' + h(l.semakan) + '</div>' : '') + '</div>' +
-        '<div style="text-align:right"><span class="chip ' + chipFor(l.status) + '">' + h(tr(l.status)) + '</span>' +
+        (l.sokong ? '<div class="muted">Endorsed by ' + h(l.sokong) + '</div>' : '') +
+        '<div style="text-align:right"><span class="chip ' + chipFor(l.status) + '">' + h(l.label || tr(l.status)) + '</span>' +
         (l.boleBatal ? '<br><button class="btn ghost small" style="margin-top:6px" data-act="cancelLeave" data-row="' + l.row + '">Cancel</button>' : '') + '</div></div>';
     }).join('') : '<div class="empty">No requests yet.</div>';
     $('mohon-body').innerHTML = '<div class="narrow"><div class="tiles">' + bal + '</div>' + form +
@@ -4592,7 +4594,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return '<div class="dka-row">' + avatar(c.nama) + '<div class="grow"><b>' + h(titleCase(c.nama)) + '</b><small>' + h(c.cawangan) + ' · ' + h(x.t) + ' · ' + h(x.w) + (c.semakan ? ' · <span class="bad">' + h(c.semakan) + '</span>' : '') + '</small></div>' +
           (x.v ? '<b class="dka-amt">' + x.v + '</b>' : '<span class="chip orange">Leave</span>') +
           (x.paid ? '<button class="btn green small" data-act="decide" data-kind="tuntutan" data-row="' + c.row + '" data-v="Dibayar">Mark paid</button>'
-            : '<button class="btn dark small" data-act="decide" data-kind="' + x.k + '" data-row="' + c.row + '" data-v="Lulus">Approve</button><button class="btn ghost small" data-act="decide" data-kind="' + x.k + '" data-row="' + c.row + '" data-v="Ditolak">Reject</button>') + '</div>';
+            : '<button class="btn dark small" data-act="decide" data-kind="' + x.k + '" data-row="' + c.row + '" data-v="Lulus">' + (x.k === 'cuti' && c.tahap === 1 ? 'Endorse' : 'Approve') + '</button><button class="btn ghost small" data-act="decide" data-kind="' + x.k + '" data-row="' + c.row + '" data-v="Ditolak">Reject</button>') + '</div>';
       }).join('') + (L.length > 6 ? '<button class="link dka-more" data-act="sideMod" data-v="kelulusan">See all ' + L.length + ' in Approvals</button>' : '<button class="link dka-more" data-act="sideMod" data-v="kelulusan">Open Approvals</button>');
     }).catch(function (e) { if (box) box.innerHTML = errBox(e); });
   }
@@ -6095,14 +6097,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function uKelulusan() {
     call('approvals').then(function (d) {
-      var cuti = d.cuti.map(function (c) {
+      var lvCard = function (c, wait) {
+        var t1 = c.tahap === 1, act = !wait || c.boleh;
         return '<div class="card"><div class="between"><div><div style="font-weight:700">' + h(c.nama) + ' · ' + h(c.cawangan) + '</div><div class="muted">' + h(c.jenis) + ' · ' + h(c.mula) +
-          (c.tamat !== c.mula ? ' - ' + h(c.tamat) : '') + (c.hari ? ' · ' + h(c.hari) + ' days' : '') + (c.tempoh && c.tempoh !== 'Penuh' ? ' · ' + h(c.tempoh) : '') + '</div></div><span class="chip orange">Leave</span></div>' +
+          (c.tamat !== c.mula ? ' - ' + h(c.tamat) : '') + (c.hari ? ' · ' + h(c.hari) + ' days' : '') + (c.tempoh && c.tempoh !== 'Penuh' ? ' · ' + h(c.tempoh) : '') + '</div></div>' +
+          '<span class="chip ' + (t1 ? 'orange' : 'violet') + '">' + (t1 ? 'Step 1 · Manager' : 'Step 2 · HR') + '</span></div>' +
           (c.sebab ? '<div>' + h(c.sebab) + '</div>' : '') + (c.semakan ? '<div class="err">' + h(c.semakan) + '</div>' : '') +
+          (c.sokong ? '<div class="lv-ok">' + svg('M5 12.5l4.5 4.5L19 7.5') + '<span>Endorsed by ' + h(c.sokong) + '</span></div>' : '') +
           '<div class="muted">Requested ' + h(c.dimohon || '-') + ' · ' + h(c.sumber || '') + (safeUrl(c.dokumen) ? ' · <a href="' + h(safeUrl(c.dokumen)) + '" target="_blank" rel="noopener">Document</a>' : '') + '</div>' +
-          '<div class="row"><button class="btn dark small grow" data-act="decide" data-kind="cuti" data-row="' + c.row + '" data-v="Lulus">Approve</button>' +
-          '<button class="btn ghost small grow" data-act="decide" data-kind="cuti" data-row="' + c.row + '" data-v="Ditolak">Reject</button></div></div>';
-      }).join('');
+          (act ? '<div class="row"><button class="btn dark small grow" data-act="decide" data-kind="cuti" data-row="' + c.row + '" data-v="Lulus">' + (wait ? 'Approve (skip manager)' : t1 ? 'Endorse' : 'Approve') + '</button>' +
+            '<button class="btn ghost small grow" data-act="decide" data-kind="cuti" data-row="' + c.row + '" data-v="Ditolak">Reject</button></div>' : '<div class="hint">Waiting for the branch manager to endorse.</div>') + '</div>';
+      };
+      var cuti = d.cuti.map(function (c) { return lvCard(c, false); }).join('');
+      var tunggu = (d.cutiTunggu || []).map(function (c) { return lvCard(c, true); }).join('');
       var tun = d.tuntutan.map(function (c) {
         var paid = c.status === 'Lulus';
         return '<div class="card"><div class="between"><div><div style="font-weight:700">' + h(c.nama) + ' · ' + h(c.cawangan) + '</div><div class="muted">' + h(c.jenis) + ' · ' + h(c.tarikh) + '</div></div><b>' + rm(c.amaun) + '</b></div>' +
@@ -6111,7 +6118,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           (paid ? '<div class="row"><span class="chip green">Approve</span><button class="btn green small grow" data-act="decide" data-kind="tuntutan" data-row="' + c.row + '" data-v="Dibayar">Mark paid</button></div>'
             : '<div class="row"><button class="btn dark small grow" data-act="decide" data-kind="tuntutan" data-row="' + c.row + '" data-v="Lulus">Approve</button><button class="btn ghost small grow" data-act="decide" data-kind="tuntutan" data-row="' + c.row + '" data-v="Ditolak">Reject</button></div>') + '</div>';
       }).join('');
-      urusBody('<div class="cols"><div class="narrow" style="margin:0"><span class="eyebrow">Pending leave (' + d.cuti.length + ')</span>' + (cuti || '<div class="card"><div class="empty">No leave requests.</div></div>') + '</div>' +
+      urusBody('<div class="cols"><div class="narrow" style="margin:0"><span class="eyebrow">Leave to decide (' + d.cuti.length + ')</span>' + (cuti || '<div class="card"><div class="empty">No leave requests.</div></div>') +
+        (tunggu ? '<span class="eyebrow" style="margin-top:14px">Waiting for branch manager (' + d.cutiTunggu.length + ')</span>' + tunggu : '') + '</div>' +
         '<div class="narrow" style="margin:0"><span class="eyebrow">Claims (' + d.tuntutan.length + ')</span>' + (tun || '<div class="card"><div class="empty">No claims.</div></div>') + '</div></div>');
     }).catch(urusErr);
   }
