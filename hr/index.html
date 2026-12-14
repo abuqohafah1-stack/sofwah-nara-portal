@@ -2615,6 +2615,36 @@ button.kpi:hover{transform:translateY(-2px);border-color:#CDBFFF;box-shadow:0 14
 .als-map iframe{width:100%;height:340px;border:0;border-radius:14px;background:var(--cloud)}
 .als-map .btn{align-self:flex-start}
 @media (max-width:720px){.als{grid-template-columns:minmax(0,1fr)}.als-map{order:-1}.als-map iframe{height:220px}}
+
+/* Butiran jenis cuti / tuntutan dipilih (1.5.1) */
+.lvi{border:1px solid var(--line);border-radius:18px;padding:14px;margin:2px 0 14px;background:linear-gradient(180deg,var(--violet-soft),var(--paper) 70%);display:flex;flex-direction:column;gap:10px}
+.lvi-h{display:flex;gap:12px;align-items:center}
+.lvi-h .ring{flex:0 0 auto}
+.lvi-h .grow{min-width:0;flex:1}
+.lvi-h .chip{flex:0 0 auto;align-self:flex-start}
+.lvi-big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lvi-big b{font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.lvi-big span{font-size:13px;color:var(--ink-2)}
+.lvi-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px}
+.lvi-st span{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px;font-size:11.5px;color:var(--haze);display:flex;flex-direction:column;gap:2px}
+.lvi-st b{font-size:15px;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
+.lvi-st span.hl{border-color:var(--violet);background:var(--violet-soft)}
+.lvi-after{font-size:13px;padding:8px 10px;border-radius:10px;background:var(--paper);border:1px dashed var(--line)}
+.lvi-after .bad{color:#C2410C;font-weight:600}
+.lvi-d{margin:0;font-size:13.5px;line-height:1.45}
+.lvi-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.lvi-f{display:flex;gap:8px;align-items:flex-start;min-width:0}
+.lvi-f svg{width:16px;height:16px;flex:0 0 auto;margin-top:2px;color:var(--violet)}
+.lvi-f span{display:flex;flex-direction:column;min-width:0}
+.lvi-f small{font-size:11px;color:var(--haze);text-transform:uppercase;letter-spacing:.04em}
+.lvi-f b{font-size:13px;font-weight:600;line-height:1.35}
+.lvi-n{font-size:12.5px;line-height:1.45;color:var(--ink-2)}
+.lvi-n b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--haze);margin-bottom:2px}
+.lvi-law{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--cloud);font-size:12.5px;line-height:1.45}
+.lvi-law svg{width:18px;height:18px;flex:0 0 auto;color:var(--violet);margin-top:1px}
+.lvi-law b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--haze)}
+.lvi-pend{font-size:11.5px;color:var(--haze)}
+.lvi-h .ring{position:static;inset:auto;width:52px;height:52px;flex:0 0 auto}
 </style>
 
 </head>
@@ -4107,7 +4137,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   function renderLeave(d) {
-    S.docs = {};
+    S.docs = {}; S.lvData = d;
     var bal = d.baki.filter(function (b) { return b.jenis === 'Cuti Tahunan' || b.jenis === 'Cuti Sakit'; }).map(function (b, i) {
       var left = b.kelayakan ? Math.round(b.baki / b.kelayakan * 100) : 0;
       return '<div class="tile' + (i === 0 ? ' lead' : '') + '">' + ring(left, i === 0 ? '' : 'sky') + '<span class="eyebrow">' + h(b.jenis === 'Cuti Tahunan' ? 'Annual leave' : 'Sick leave') + '</span>' +
@@ -4116,7 +4146,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }).join('');
     var t = today();
     var form = '<section class="card"><div class="card-h"><h3>Apply for leave</h3></div><form data-form="leave">' +
-      '<label>Leave type<select name="jenis" required>' + d.jenis.map(function (j) { return '<option value="' + h(j) + '">' + h(tr(j)) + '</option>'; }).join('') + '</select></label>' +
+      '<label>Leave type<select name="jenis" required>' + d.jenis.map(function (j) { return '<option value="' + h(j) + '">' + h(tr(j)) + '</option>'; }).join('') + '</select></label><div id="lv-info"></div>' +
       '<div class="fld"><span class="fld-l" id="rng-l">Dates</span>' +
       '<button type="button" class="rng" data-act="rngOpen" aria-labelledby="rng-l rng-a rng-b" aria-describedby="rng-n">' +
       '<span class="rng-s"><small id="rng-wa">Start</small><b id="rng-a"></b></span>' +
@@ -4152,6 +4182,83 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* ===== Pemilih julat tarikh cuti: tekan Mula, terus tekan Tamat dalam kalendar yang sama; tempoh & baki
      dipaparkan serta-merta. Kiraan hari cuti sama seperti pelayan (hari kerja profil, tolak cuti umum). ===== */
   var MONTH_L = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  /* ===== 1.5.1: Butiran jenis cuti / tuntutan yang dipilih (baki staf, undang-undang, polisi syarikat) ===== */
+  var LV_EN = { 'Cuti Tahunan': 'Annual leave', 'Cuti Sakit': 'Sick leave', 'Cuti Kecemasan': 'Emergency leave', 'Cuti Tanpa Gaji': 'Unpaid leave',
+    'Cuti Ganti Cuti Umum': 'Replacement leave', 'Cuti Hospital': 'Hospitalisation leave', 'Cuti Bersalin': 'Maternity leave',
+    'Cuti Isteri Bersalin': 'Paternity leave', 'Cuti Ehsan': 'Compassionate leave', 'Cuti Kahwin': 'Marriage leave', 'Cuti Umrah': 'Umrah leave' };
+  var LV_UNIT = { year: 'this year', al: 'from annual leave', event: 'per occasion', once: 'once in your service', unpaid: '', earned: 'earned' };
+  function lvFact(icon, k, v) { return v ? '<div class="lvi-f">' + svg(icon) + '<span><small>' + h(k) + '</small><b>' + h(v) + '</b></span></div>' : ''; }
+  function lvInfoHtml() {
+    var d = S.lvData, R = S.rng; if (!d || !R) return '';
+    var j = R.jenis, p = (d.polisi || {})[j] || {}, e = (d.hak || {})[j] || {}, req = rngCount(R.a, R.b).leave;
+    var paid = /^tidak/i.test(p.bergaji || '') || e.unit === 'unpaid' ? false : true;
+    var big, sub, pct = null, after = '';
+    if (e.unit === 'unpaid') { big = '-'; sub = 'No balance · salary is deducted per day'; }
+    else if (e.unit === 'earned' && e.baki === null) { big = '-'; sub = e.nota || 'Earned when you work on a public holiday'; }
+    else if (e.baki === null && e.had === null) { big = '?'; sub = e.nota || 'HR is finalising this policy'; }
+    else {
+      var left = Number(e.baki == null ? e.had : e.baki), avail = Math.round((left - Number(e.tunggu || 0)) * 10) / 10;
+      big = String(avail); sub = (e.had != null ? 'of ' + e.had + ' days ' : 'days ') + (LV_UNIT[e.unit] || '');
+      var perEv = e.unit === 'event' || e.unit === 'once';
+      if (e.had && !perEv) pct = Math.max(0, Math.min(100, Math.round(avail / e.had * 100)));
+      var aft = Math.round((avail - req) * 10) / 10;
+      if (perEv) after = req ? (req > avail ? '<span class="bad">This request is ' + req + ' days, above the ' + avail + ' days allowed</span>' : 'This request: <b>' + req + '</b> of ' + avail + ' days allowed') : '';
+      else after = req ? (aft < 0 ? '<span class="bad">Not enough: short ' + (-aft) + ' day' + (-aft === 1 ? '' : 's') + '</span>' : 'After this request: <b>' + aft + '</b> day' + (aft === 1 ? '' : 's') + ' left') : '';
+    }
+    var stats = (e.unit === 'year' || e.unit === 'al') && e.had != null ?
+      '<div class="lvi-st"><span><b>' + h(e.had) + '</b>Entitled</span><span><b>' + h(e.guna || 0) + '</b>Taken</span><span><b>' + h(e.tunggu || 0) + '</b>Pending</span><span class="hl"><b>' + h(big) + '</b>Left</span></div>' : '';
+    return '<div class="lvi" aria-live="polite">' +
+      '<div class="lvi-h"><div>' + (pct !== null ? ring(pct, '') : '') + '</div><div class="grow"><span class="eyebrow">' + h(LV_EN[j] || tr(j)) + '</span>' +
+      '<div class="lvi-big"><b>' + h(big) + '</b><span>' + h(sub) + '</span></div>' + (e.nota ? '<div class="muted">' + h(e.nota) + '</div>' : '') + (e.tahap ? '<div class="muted">' + h(e.tahap) + '</div>' : '') + '</div>' +
+      '<span class="chip ' + (paid ? 'green">Paid' : 'orange">Unpaid') + '</span></div>' + stats +
+      (after ? '<div class="lvi-after">' + after + '</div>' : '') +
+      (p.terang ? '<p class="lvi-d">' + h(p.terang) + '</p>' : '') +
+      '<div class="lvi-g">' +
+        lvFact('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2', 'Entitlement', p.kelayakan) +
+        lvFact('M16 3H8a2 2 0 0 0-2 2v14l6-3 6 3V5a2 2 0 0 0-2-2z', 'Who qualifies', p.layak) +
+        lvFact('M3 5h18M7 3v4M17 3v4M4 9h16v11H4z', 'Notice', p.notis) +
+        lvFact('M5 12h14M12 5v14', 'Max per request', p.maks) +
+        lvFact('M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2', 'Backdate allowed', p.belakang !== '' && p.belakang !== undefined ? (Number(p.belakang) ? 'Up to ' + p.belakang + ' days' : 'No') : '') +
+        lvFact('M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6', 'Document', p.dokumen) +
+        lvFact('M4 7h16M4 12h16M4 17h10', 'Deducted from', p.dari && !/^tidak/i.test(p.dari) ? (LV_EN[p.dari] || p.dari) : 'Not deducted from your balance') +
+      '</div>' +
+      (p.syarat ? '<div class="lvi-n"><b>Conditions</b>' + h(p.syarat) + '</div>' : '') +
+      (p.undang ? '<div class="lvi-law">' + svg('M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0zM8 21h8') + '<span><b>' + (/^akta/i.test(p.undang) ? 'The law' : 'Company policy') + '</b>' + h(p.undang) + '</span></div>' : '') +
+      (p.sah === false && d.polisi && d.polisi[j] ? '<div class="lvi-pend">Policy wording under final review by management.</div>' : '') +
+      '</div>';
+  }
+  function lvInfoPaint() {
+    var box = $('lv-info'); if (box) box.innerHTML = lvInfoHtml();
+    var R = S.rng, p = S.lvData && (S.lvData.polisi || {})[R && R.jenis] || {}, dh = $('doc-leave');
+    if (dh && !S.docs.leave) dh.textContent = p.dokumen && !/^tiada/i.test(p.dokumen) ? (R.jenis === 'Cuti Sakit' ? 'Required: ' : 'Needed: ') + p.dokumen : 'Optional';
+  }
+  function rmS(v) { v = Number(v) || 0; return 'RM' + (v % 1 ? v.toFixed(2) : v.toLocaleString('en-MY')); }
+  function clInfoHtml(f) {
+    var d = S.clData; if (!d || !f) return '';
+    var j = f.querySelector('[name=jenis]').value, t = d.jenis.filter(function (x) { return x.jenis === j; })[0]; if (!t) return '';
+    var p = t.polisi || {}, amt = Number(f.querySelector('[name=amaun]').value) || 0;
+    var big = t.bakiRm != null ? rm(t.bakiRm) : t.had != null ? rm(t.had) : 'As per receipt';
+    var sub = t.bakiRm != null ? 'left of ' + rm(p.hadTahun) + ' this year' : t.had != null ? 'limit per claim' : 'no fixed limit';
+    var pct = t.bakiRm != null && p.hadTahun ? Math.round(t.bakiRm / p.hadTahun * 100) : null, warn = '';
+    if (amt > 0) {
+      if (t.had != null && amt > t.had) warn = '<span class="bad">Above the ' + rm(t.had) + ' limit per claim. HR pays up to the limit.</span>';
+      else if (t.bakiRm != null && amt > t.bakiRm) warn = '<span class="bad">Only ' + rm(t.bakiRm) + ' left for this year.</span>';
+      else if (t.bakiRm != null) warn = 'After this claim: <b>' + rm(Math.round((t.bakiRm - amt) * 100) / 100) + '</b> left this year';
+    }
+    var elig = p.khidmat && t.khidmatAnda != null && t.khidmatAnda < p.khidmat ? '<span class="bad">Needs ' + p.khidmat + ' months of service (you have ' + t.khidmatAnda + ').</span>' : '';
+    return '<div class="lvi" aria-live="polite"><div class="lvi-h"><div>' + (pct !== null ? ring(pct, '') : '') + '</div><div class="grow"><span class="eyebrow">' + h(j) + '</span>' +
+      '<div class="lvi-big"><b>' + h(big) + '</b><span>' + h(sub) + '</span></div></div></div>' +
+      '<div class="lvi-st"><span><b>' + h(t.had != null ? rmS(t.had) : '-') + '</b>Per claim</span><span><b>' + h(p.hadTahun != null ? rmS(p.hadTahun) : '-') + '</b>Per year</span><span><b>' + rmS(t.guna) + '</b>Claimed' + (t.tunggu ? ' · ' + rm(t.tunggu) + ' pending' : '') + '</span>' +
+      (t.bakiKali != null ? '<span class="hl"><b>' + t.bakiKali + '</b>Claims left</span>' : '') + '</div>' +
+      (warn || elig ? '<div class="lvi-after">' + elig + (elig && warn ? '<br>' : '') + warn + '</div>' : '') +
+      (p.terang ? '<p class="lvi-d">' + h(p.terang) + '</p>' : '') +
+      '<div class="lvi-g">' + lvFact('M4 7h16M4 12h16M4 17h10', 'How it is paid', p.cara) + lvFact('M12 3v18M5 12h14', 'Rate', p.kadar ? 'RM' + p.kadar + (p.unit ? ' per ' + p.unit : '') : '') +
+        lvFact('M16 3H8a2 2 0 0 0-2 2v14l6-3 6 3V5a2 2 0 0 0-2-2z', 'Who qualifies', p.layak) + lvFact('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2', 'Minimum service', p.khidmat ? p.khidmat + ' months' : '') +
+        lvFact('M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6', 'Document', p.dokumen) + '</div>' +
+      (p.syarat ? '<div class="lvi-n"><b>Conditions</b>' + h(p.syarat) + '</div>' : '') + '</div>';
+  }
+  function clInfoPaint() { var f = document.querySelector('form[data-form=claim]'), b = $('cl-info'); if (b) b.innerHTML = clInfoHtml(f); }
+
   function rngInit(d) {
     var f = document.querySelector('form[data-form=leave]'); if (!f) return;
     var ph = {}; (d.cutiUmum || []).forEach(function (x) { ph[x] = 1; });
@@ -4211,6 +4318,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $('rng-a').textContent = fmt(A); $('rng-b').textContent = fmt(B);
     $('rng-n').textContent = rngText(R.a, R.b);
     var af = $('rng-after'); af.innerHTML = rngAfterHtml(R.a, R.b);
+    lvInfoPaint();
   }
   function rngSheet() {
     var R = S.rng, W = R.w, m = W.month, y = m.getFullYear(), mo = m.getMonth();
@@ -4252,9 +4360,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     closeModal(); rngPaint();
   }
   function renderClaims(d) {
-    S.docs = {};
+    S.docs = {}; S.clData = d;
     var form = '<section class="card"><div class="card-h"><h3>Submit a claim</h3></div><form data-form="claim">' +
-      '<label>Type<select name="jenis" required>' + d.jenis.map(function (j) { return '<option value="' + h(j.jenis) + '">' + h(j.jenis) + (j.had ? ' (limit ' + rm(j.had) + ')' : '') + '</option>'; }).join('') + '</select></label>' +
+      '<label>Type<select name="jenis" required>' + d.jenis.map(function (j) { return '<option value="' + h(j.jenis) + '">' + h(j.jenis) + '</option>'; }).join('') + '</select></label><div id="cl-info"></div>' +
       '<div class="two"><label>Receipt date<input type="date" name="tarikh" required value="' + ymd(today()) + '" max="' + ymd(today()) + '"></label>' +
       '<label>Amount (RM)<input type="number" name="amaun" min="0.01" step="0.01" inputmode="decimal" required></label></div>' +
       '<label>Description<textarea name="keterangan" maxlength="300"></textarea></label>' +
@@ -4265,6 +4373,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (c.bayar ? ' · paid ' + h(c.bayar) : '') + '</div>' + (c.semakan ? '<div class="err">' + h(c.semakan) + '</div>' : '') + '</div>' +
         '<span class="chip ' + chipFor(c.status) + '">' + h(tr(c.status)) + '</span></div>';
     }).join('') : '<div class="empty">No claims yet.</div>';
+    setTimeout(function () {
+      var f = document.querySelector('form[data-form=claim]'); if (!f) return;
+      f.querySelector('[name=jenis]').addEventListener('change', clInfoPaint); f.querySelector('[name=amaun]').addEventListener('input', clInfoPaint); clInfoPaint();
+    }, 0);
     $('mohon-body').innerHTML = '<div class="narrow">' + form + '<section class="card"><div class="card-h"><h3>My claims</h3><span class="muted">' + d.senarai.length + '</span></div><div class="list">' + list + '</div></section></div>';
   }
 
