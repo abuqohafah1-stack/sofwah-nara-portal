@@ -2645,6 +2645,83 @@ button.kpi:hover{transform:translateY(-2px);border-color:#CDBFFF;box-shadow:0 14
 .lvi-law b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--haze)}
 .lvi-pend{font-size:11.5px;color:var(--haze)}
 .lvi-h .ring{position:static;inset:auto;width:52px;height:52px;flex:0 0 auto}
+
+/* ======================= 1.6.0: modul kumpulan, Status, Types, loceng, hari jadi ======================= */
+.subtabs{display:flex;gap:4px;padding:4px;margin:0 0 12px;background:var(--cloud);border:1px solid var(--line);border-radius:14px;overflow-x:auto;scrollbar-width:none}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs button{all:unset;box-sizing:border-box;flex:1 0 auto;cursor:pointer;text-align:center;padding:9px 14px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.subtabs button:hover{color:var(--ink)}
+.subtabs button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(27,31,75,.08),0 2px 8px rgba(27,31,75,.06)}
+.subtabs button:focus-visible{outline:2px solid var(--ember)}
+.subtabs button i{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ember);color:#fff;font-size:11px;display:inline-grid;place-items:center}
+.bh-card h3{margin:2px 0 10px}
+.st-card{display:flex;flex-direction:column;gap:12px}
+.st-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.st-mon{display:flex;align-items:center;gap:8px}.st-mon b{font-size:16px;min-width:130px;text-align:center}
+.st-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.st-sel,.st-q{font:inherit;font-size:13px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:inherit;min-width:0}
+.st-q{width:190px}
+.st-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.st-kpis div{background:var(--cloud);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.st-kpis small{font-size:11px;color:var(--haze);text-transform:uppercase;letter-spacing:.04em}
+.st-kpis b{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-kpis span{font-size:11.5px;color:var(--haze)}
+.st-chips{display:flex;gap:6px;flex-wrap:wrap}
+.st-chip{all:unset;cursor:pointer;font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);display:inline-flex;gap:6px;align-items:center}
+.st-chip b{font-variant-numeric:tabular-nums}
+.st-chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.st-chip:focus-visible{outline:2px solid var(--ember)}
+.st-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.st-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.st-tbl th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--haze);background:var(--cloud);padding:9px 10px;white-space:nowrap}
+.st-tbl td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+.st-tbl td small{display:block;font-size:11.5px;color:var(--haze);margin-top:2px}
+.st-tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+.st-tbl tbody tr:hover{background:var(--cloud)}
+.st-doc{font-size:11.5px;margin-left:4px}
+.st-go{align-self:flex-start}
+@media (max-width:720px){.st-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.st-tbl .c-br,.st-tbl .c-by,.st-tbl .c-ap{display:none}.st-q{width:100%}.st-tools{width:100%}.st-mon{width:100%;justify-content:space-between}}
+.lt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.lt-card{display:flex;flex-direction:column;gap:10px}
+.lt-card h3{margin:0;font-size:16px}
+.lt-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.lt-f div{display:flex;flex-direction:column;min-width:0}
+.lt-f small{font-size:11px;color:var(--haze);text-transform:uppercase;letter-spacing:.04em}
+.lt-f span{font-size:13px;font-weight:600;line-height:1.35}
+.lt-use{font-size:12.5px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:8px}
+.icon-round .bell-n{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ember);color:#fff;font-size:10.5px;font-weight:700;font-style:normal;display:grid;place-items:center;box-shadow:0 0 0 2px var(--paper)}
+.modal.nf .modal-card{max-width:480px}
+.nf-list{display:flex;flex-direction:column;gap:6px}
+.nf-i{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}
+.nf-i:hover{background:var(--cloud)}
+.nf-i.new{border-color:var(--ember);background:var(--ember-soft)}
+.nf-i:focus-visible{outline:2px solid var(--ember)}
+.nf-ico{width:34px;height:34px;border-radius:10px;background:var(--cloud);display:grid;place-items:center;flex:0 0 auto;color:var(--ember-ink)}
+.nf-ico svg{width:17px;height:17px}
+.nf-i .grow{min-width:0;display:flex;flex-direction:column;gap:2px}
+.nf-i b{font-size:13.5px}.nf-i small{font-size:12.5px;color:var(--ink-2);line-height:1.4}
+.nf-i em{font-style:normal;font-size:11px;color:var(--haze);white-space:nowrap;flex:0 0 auto}
+.nf-ann{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;width:100%;padding:12px;border-radius:12px;background:var(--ink);color:#fff;margin-bottom:10px}
+.nf-ann svg{width:20px;height:20px;flex:0 0 auto}
+.nf-ann span{display:flex;flex-direction:column}.nf-ann small{opacity:.8;font-size:12px}
+.modal.bd .modal-card{max-width:420px;overflow:hidden}
+.bd-pop{position:relative;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:stretch;padding-top:6px}
+.bd-pop h2{margin:4px 0 0;font-size:22px;line-height:1.2;text-wrap:balance}
+.bd-pop p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.5}
+.bd-ico{width:72px;height:72px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:linear-gradient(135deg,var(--ember),var(--teal));color:#fff;box-shadow:0 10px 30px rgba(122,62,255,.35);animation:bdPop .6s cubic-bezier(.2,1.4,.4,1) both}
+.bd-ico svg{width:36px;height:36px}
+@keyframes bdPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.bd-conf{position:absolute;inset:-20px 0 auto;height:0;pointer-events:none}
+.bd-conf i{position:absolute;left:var(--x);top:0;width:7px;height:12px;border-radius:2px;background:var(--c);transform:rotate(var(--r));animation:bdFall 2.4s ease-in var(--d) both}
+@keyframes bdFall{0%{transform:translateY(-20px) rotate(var(--r));opacity:1}100%{transform:translateY(420px) rotate(calc(var(--r) + 540deg));opacity:0}}
+@media (prefers-reduced-motion:reduce){.bd-conf{display:none}.bd-ico{animation:none}}
+.bd-list{display:flex;flex-direction:column;gap:8px;text-align:left}
+.bd-row{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
+.bd-row .grow{display:flex;flex-direction:column;min-width:0}.bd-row small{color:var(--haze);font-size:12px}
+.st-cards{display:none}
+.st-c{display:flex;flex-direction:column;gap:4px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.st-c span{font-size:13px}.st-c small{font-size:12px;color:var(--haze);line-height:1.4}
+@media (max-width:720px){.st-wrap{display:none}.st-cards{display:flex;flex-direction:column;gap:8px}}
 </style>
 
 </head>
@@ -3485,14 +3562,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }).join('');
     var groups = URUS_GRP.map(function (g) {
       var ks = g.k.filter(function (k) { return mk[k]; });
-      return ks.length ? '<span class="sd-gl">' + g.l + '</span>' + ks.map(function (k) { return it('sideMod', k, mk[k].i, mk[k].l, k === 'kelulusan' ? pend : 0); }).join('') : '';
+      return ks.length ? '<span class="sd-gl">' + g.l + '</span>' + ks.map(function (k) { return it('sideMod', k, mk[k].i, mk[k].l, hubBadge(k)); }).join('') : '';
     }).join('');
     return '<aside class="side" aria-label="Workspace menu"><div class="sd-brand"><span class="sd-logo" role="img" aria-label="NARA HR">' + MARK + '<b>NARA</b><em>HR</em></span><small>Sofwah Arabic Grill · ' + roleName() + ' workspace</small></div>' +
       '<nav class="sd-nav" aria-label="Workspace"><span class="sd-gl">Workspace</span>' + main + groups + '</nav>' +
       '<button class="sd-me" data-act="goto" data-v="lagi">' + avatar(me.nama, '', '#1B1F4B') + '<span><b>' + h(titleCase(me.nama)) + '</b><small>' + roleName() + ' · ' + h(me.cawangan) + '</small></span></button></aside>';
   }
   function sideSync() {
-    var key = S.tab === 'urus' && S.urus ? 'm:' + S.urus : 't:' + S.tab;
+    var key = S.tab === 'urus' && S.urus ? 'm:' + (SUB_GRP[S.urus] || S.urus) : 't:' + S.tab;
     [].forEach.call(document.querySelectorAll('.sd-i'), function (b) { var on = b.dataset.sd === key; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   }
   function isDesk() { return window.innerWidth >= 1200 && !!document.querySelector('.shell.ws'); }
@@ -3512,7 +3589,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<div class="shell dense t-' + S.tab + (isMgr() ? ' ws' : '') + '">' + (isMgr() ? sideHtml() : '') +
       '<header class="top' + (S.tab !== 'hari' ? ' compact' : '') + '">' +
       '<div class="top-row"><div class="brand"><span class="nara-lockup" role="img" aria-label="NARA HR"></span><small class="brand-sub">Sofwah Arabic Grill</small></div>' +
-      '<div class="actions"><button class="icon-round" data-act="goto" data-v="lagi" aria-label="Announcements" id="bell">' + svg(BELL) + (unread ? '<i class="dot"></i>' : '') + '</button>' +
+      '<div class="actions"><button class="icon-round" data-act="notifOpen" aria-label="Notifications" id="bell">' + svg(BELL) + notifBadge(unread) + '</button>' +
       '<button class="me-chip" data-act="goto" data-v="lagi" aria-label="Profile">' + avatar(me.nama, 'av-lg', '#1B1F4B') + '<span class="me-txt"><b>' + h(titleCase(me.nama)) + '</b><small>' + roleName() + ', ' + h(me.cawangan) + '</small></span></button></div></div>' +
       (S.tab === 'hari'
         ? '<div class="hello"><span class="sub">Assalamualaikum,</span><h1>' + h(titleCase(me.nama)) + '</h1>' +
@@ -3527,7 +3604,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     // Skrin dimuat selepas pintu (privasi / PIN sementara) dilepasi supaya tiada ralat "sila tukar PIN" di latar
     if (!me.privasi) privacyGate();
     else if (me.tukarPin) pinGate();
-    else { route(); if (!deepLink()) onboarding(); setTimeout(clockFlush, 1200); } // clock tertangguh (offline / sesi tamat) dihantar
+    else { route(); if (!deepLink()) onboarding(); setTimeout(clockFlush, 1200); setTimeout(notifLoad, 1800); } // clock tertangguh (offline / sesi tamat) dihantar; 1.6.0: loceng + hari jadi
   }
   /** Pautan dari notifikasi telefon (cth. /hr/#cuti-umum) → buka terus skrin berkaitan. */
   function deepLink() {
@@ -3920,7 +3997,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function camOpen() {
     modal('Selfie', '<div class="cam"><video id="cam-v" playsinline muted autoplay></video><i class="cam-oval"></i><p class="cam-msg" id="cam-msg">Opening the front camera…</p></div>' +
-      '<div class="cam-act"><button class="btn ghost small" data-act="camApp">Use camera app</button><button class="cam-shot" data-act="camShot" aria-label="Take selfie" disabled><i></i></button><button class="btn ghost small" data-act="closeModal">Cancel</button></div>');
+      '<div class="cam-act"><span aria-hidden="true"></span><button class="cam-shot" data-act="camShot" aria-label="Take selfie" disabled><i></i></button><button class="btn ghost small" data-act="closeModal">Cancel</button></div>');
     navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 1280 } }, audio: false }).then(function (st) {
       if ($('modal').hidden || !$('cam-v')) { st.getTracks().forEach(function (t) { t.stop(); }); return; }
       camStop(); S.cam = st;
@@ -3930,7 +4007,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (v.readyState >= 1) go();
     }).catch(function (e) {
       var m = $('cam-msg'), n = String((e && e.name) || '');
-      if (m) m.innerHTML = (/NotAllowed|Security/.test(n) ? 'Camera is blocked for this site. Allow camera for <b>' + h(location.host) + '</b> in your browser settings,' : 'Camera couldn’t open,') + ' or tap <b>Use camera app</b>.';
+      if (m) m.innerHTML = (/NotAllowed|Security/.test(n) ? 'Camera is blocked for this site. Allow camera for <b>' + h(location.host) + '</b> in your browser settings, then try again.' : 'Camera couldn’t open. Close other apps using the camera and try again.') + ' Gallery photos can’t be used for clock in.';
       var c = document.querySelector('.cam'); if (c) c.classList.add('off');
     });
   }
@@ -4175,7 +4252,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (l.boleBatal ? '<br><button class="btn ghost small" style="margin-top:6px" data-act="cancelLeave" data-row="' + l.row + '">Cancel</button>' : '') + '</div></div>';
     }).join('') : '<div class="empty">No requests yet.</div>';
     $('mohon-body').innerHTML = '<div class="narrow"><div class="tiles">' + bal + '</div>' + form +
-      '<section class="card"><div class="card-h"><h3>My requests</h3><span class="muted">' + d.senarai.length + '</span></div><div class="list">' + list + '</div></section></div>';
+      '<section class="card"><div class="card-h"><h3>' + (S.tab === 'urus' ? 'Their requests' : 'My requests') + '</h3><span class="muted">' + d.senarai.length + '</span></div><div class="list">' + list + '</div></section></div>';
     rngInit(d);
   }
 
@@ -4377,7 +4454,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var f = document.querySelector('form[data-form=claim]'); if (!f) return;
       f.querySelector('[name=jenis]').addEventListener('change', clInfoPaint); f.querySelector('[name=amaun]').addEventListener('input', clInfoPaint); clInfoPaint();
     }, 0);
-    $('mohon-body').innerHTML = '<div class="narrow">' + form + '<section class="card"><div class="card-h"><h3>My claims</h3><span class="muted">' + d.senarai.length + '</span></div><div class="list">' + list + '</div></section></div>';
+    $('mohon-body').innerHTML = '<div class="narrow">' + form + '<section class="card"><div class="card-h"><h3>' + (S.tab === 'urus' ? 'Their claims' : 'My claims') + '</h3><span class="muted">' + d.senarai.length + '</span></div><div class="list">' + list + '</div></section></div>';
   }
 
   /* ======================= Lagi: profil, notis, PIN ======================= */
@@ -4633,6 +4710,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* ======================= Urus (Manager / HR) ======================= */
   var URUS = [
     { k: 'ringkasan', l: 'Dashboard', d: 'Today at a glance', c: 'slate', i: 'M4 14a8 8 0 1 1 16 0M12 14l4-5M5 19h14' },
+    // 1.6.0: modul kumpulan gaya QuickHR (setiap satu ada tab dalaman)
+    { k: 'kalendar', l: 'Calendar', d: 'Leave, holidays, birthdays, staff dates', c: 'sky', hr: true, i: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M8 13h2M12 13h2M16 13h2M8 17h2M12 17h2' },
+    { k: 'cuti', l: 'Leave', d: 'Apply, status, types and approvals', c: 'ember', i: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M9 14.5l2 2 4-4',
+      grp: [['lvApply', 'Apply'], ['lvStatus', 'Status'], ['lvTypes', 'Types'], ['lvPending', 'Pending approval']] },
+    { k: 'tuntutan', l: 'Claim', d: 'Apply, claim status and approvals', c: 'mint', i: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3',
+      grp: [['clApply', 'Apply'], ['clStatus', 'Claim status'], ['clPending', 'Pending approval']] },
+    { k: 'timesheet', l: 'Timesheet', d: 'Roster, auto schedule, swaps, duties, attendance, staffing', c: 'violet', i: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M12 12v3.5l2.5 1.5',
+      grp: [['jadual', 'Roster'], ['auto', 'Auto schedule'], ['swap', 'Shift swaps'], ['tugasan', 'Duties'], ['kehadiran', 'Attendance'], ['staffing', 'Staffing']] },
     { k: 'liputan', l: 'Coverage', d: 'Who is on each shift', c: 'sky', i: 'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M21 19v-1a4 4 0 0 0-3-3.8M15.5 3.2a3.5 3.5 0 0 1 0 6.6' },
     { k: 'kelulusan', l: 'Approvals', d: 'Leave and claims to decide', c: 'ember', i: 'M8.5 12.5l2.5 2.5 4.5-5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18' },
     { k: 'jadual', l: 'Roster', d: 'Plan the week by shift', c: 'violet', i: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M8 13h2M14 13h2M8 17h2' },
@@ -4655,12 +4740,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     { k: 'pematuhan', l: 'Compliance', d: 'Labour law checks', c: 'ember', hr: true, i: 'M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6zM9 12l2 2 4-4' }
   ];
   function urusMods() { return URUS.filter(function (u) { return !u.hr || isHR(); }); }
-  var URUS_QUICK = ['kelulusan', 'jadual', 'liputan', 'kehadiran'];
+  var URUS_QUICK = ['cuti', 'tuntutan', 'timesheet', 'liputan'];
   var URUS_GRP = [
-    { l: 'Daily operations', k: ['liputan', 'kelulusan', 'jadual', 'auto', 'swap', 'tugasan', 'kehadiran', 'logbook', 'staffing'] },
-    { l: 'People', k: ['kudos', 'pulse', 'rekod', 'rating', 'akses', 'qr', 'cb'] },
-    { l: 'Company', k: ['notis', 'cutiumum', 'payroll', 'pematuhan'] }
+    { l: 'HR', k: ['kalendar', 'cuti', 'tuntutan', 'timesheet', 'payroll', 'rekod'] },
+    { l: 'Daily operations', k: ['liputan', 'logbook'] },
+    { l: 'People', k: ['kudos', 'pulse', 'rating', 'cb'] },
+    { l: 'Settings', k: ['akses', 'qr', 'notis', 'cutiumum', 'pematuhan'] }
   ];
+  // Tab dalaman → modul kumpulan; pautan lama (Approvals) dihala ke Leave › Pending approval
+  var SUB_GRP = {}; URUS.forEach(function (u) { (u.grp || []).forEach(function (t) { SUB_GRP[t[0]] = u.k; }); });
+  var URUS_ALIAS = { kelulusan: 'lvPending' };
+  function grpTabs(g) { return (g.grp || []).filter(function (t) { return isHR() || (t[0] !== 'lvApply' && t[0] !== 'clApply'); }); }
+  function urusResolve(v) {
+    v = URUS_ALIAS[v] || v;
+    var g = URUS.filter(function (u) { return u.k === v && u.grp; })[0];
+    if (!g) return v;
+    var tabs = grpTabs(g), last = (S.subLast || {})[v];
+    if (last && tabs.some(function (t) { return t[0] === last; })) return last;
+    return (tabs.filter(function (t) { return /Pending/.test(t[1]); })[0] || tabs[0])[0];
+  }
+  function hubBadge(k) {
+    var d = swrGet({ a: 'dashboard', mem: true }); if (!d) return 0;
+    return k === 'cuti' ? Number(d.cutiMenunggu || 0) : k === 'tuntutan' ? Number(d.tuntutanMenunggu || 0) : 0;
+  }
   var GRID_ICO = 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z';
   var HUB_L = { auto: 'Auto roster', notis: 'Notices', cutiumum: 'Holidays', rekod: 'Records', cb: 'Benefits', rating: 'Staff rating', pematuhan: 'Compliance', kehadiran: 'Attendance' };
   function hubIco(u, badge, i) {
@@ -4676,13 +4778,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var pend = dash ? Number(dash.cutiMenunggu || 0) + Number(dash.tuntutanMenunggu || 0) : 0;
     var mk = {};
     urusMods().forEach(function (u) { mk[u.k] = u; });
-    var quick = '<div class="hub-quick">' + URUS_QUICK.filter(function (k) { return mk[k]; }).map(function (k, i) { return hubIco(mk[k], k === 'kelulusan' ? pend : 0, i); }).join('') +
+    var quick = '<div class="hub-quick">' + URUS_QUICK.filter(function (k) { return mk[k]; }).map(function (k, i) { return hubIco(mk[k], hubBadge(k), i); }).join('') +
       '<button class="hub-i c-slate more" data-act="hubAll" style="--i:4"><span class="emblem">' + svg(GRID_ICO) + '</span><b>All</b></button></div>';
     var groups = URUS_GRP.map(function (g) {
       var it = g.k.filter(function (k) { return mk[k]; });
-      return it.length ? '<section class="card hub-g"><span class="hub-gl">' + g.l + '</span><div class="hub-grid">' + it.map(function (k, i) { return hubIco(mk[k], k === 'kelulusan' ? pend : 0, i); }).join('') + '</div></section>' : '';
+      return it.length ? '<section class="card hub-g"><span class="hub-gl">' + g.l + '</span><div class="hub-grid">' + it.map(function (k, i) { return hubIco(mk[k], hubBadge(k), i); }).join('') + '</div></section>' : '';
     }).join('');
-    var mod = URUS.filter(function (u) { return u.k === S.urus; })[0];
+    var gk = S.urus && SUB_GRP[S.urus], gmod = gk ? URUS.filter(function (u) { return u.k === gk; })[0] : null;
+    var mod = gmod || URUS.filter(function (u) { return u.k === S.urus; })[0];
     var win = '';
     if (mod) {
       var needBranch = ['liputan', 'jadual', 'tugasan', 'kehadiran', 'staffing', 'rating', 'logbook', 'pulse', 'kudos'].indexOf(S.urus) >= 0;
@@ -4694,7 +4797,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<header class="modwin-head"><button class="mod-back" data-act="urusClose" aria-label="Back to all modules">' + svg('M15 6l-6 6 6 6') + '<span>Back</span></button>' +
         '<div class="modwin-title"><span class="emblem sm">' + svg(mod.i) + '</span><b>' + mod.l + '</b></div>' +
         '<button class="icon-btn" data-act="urusClose" aria-label="Close">✕</button></header>' +
-        '<div class="modwin-body">' + sel + '<div id="urus-body"><div class="card">' + SKEL + '</div></div></div></div></div>';
+        '<div class="modwin-body">' + (gmod ? subTabs(gmod) : '') + sel + '<div id="urus-body"><div class="card">' + SKEL + '</div></div></div></div></div>';
     }
     S.urusAnim = false;
     setMain('<div class="mod-hub hub2' + (mod ? ' behind' : '') + '">' + quick + '<div id="hub-dash">' + (S.dashHtml || '<section class="card">' + SKEL + '</section><section class="card">' + SKEL + '</section>') + '</div>' +
@@ -4703,6 +4806,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     sideSync();
     if (!mod) { uRingkasan(); return; }
     var fn = { ringkasan: uRingkasan, liputan: uLiputan, kelulusan: uKelulusan, jadual: uJadual, tugasan: uTugasan,
+      lvApply: function () { bhPick('lv'); }, lvStatus: uLvStatus, lvTypes: uLvTypes, lvPending: function () { uKelulusan('cuti'); },
+      clApply: function () { bhPick('cl'); }, clStatus: uClStatus, clPending: function () { uKelulusan('tuntutan'); }, kalendar: uKalendar,
       kehadiran: uKehadiran, staffing: uStaffing, rekod: uRekod, akses: uAkses, notis: uNotis, payroll: uPayroll, pematuhan: uPematuhan, cutiumum: uCutiUmum, qr: uQr, cb: uCb, rating: uRating, swap: uSwap, logbook: uLog, pulse: uPulse, auto: uAuto, kudos: uKudos }[S.urus];
     fn();
   }
@@ -6312,7 +6417,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }).catch(function () { var ph = $('qr-ph'); if (ph) ph.textContent = 'Could not draw the poster on this device.'; });
   }
 
-  function uKelulusan() {
+  function uKelulusan(only) {
     call('approvals').then(function (d) {
       var lvCard = function (c, wait) {
         var t1 = c.tahap === 1, act = !wait || c.boleh;
@@ -6335,9 +6440,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           (paid ? '<div class="row"><span class="chip green">Approve</span><button class="btn green small grow" data-act="decide" data-kind="tuntutan" data-row="' + c.row + '" data-v="Dibayar">Mark paid</button></div>'
             : '<div class="row"><button class="btn dark small grow" data-act="decide" data-kind="tuntutan" data-row="' + c.row + '" data-v="Lulus">Approve</button><button class="btn ghost small grow" data-act="decide" data-kind="tuntutan" data-row="' + c.row + '" data-v="Ditolak">Reject</button></div>') + '</div>';
       }).join('');
-      urusBody('<div class="cols"><div class="narrow" style="margin:0"><span class="eyebrow">Leave to decide (' + d.cuti.length + ')</span>' + (cuti || '<div class="card"><div class="empty">No leave requests.</div></div>') +
-        (tunggu ? '<span class="eyebrow" style="margin-top:14px">Waiting for branch manager (' + d.cutiTunggu.length + ')</span>' + tunggu : '') + '</div>' +
-        '<div class="narrow" style="margin:0"><span class="eyebrow">Claims (' + d.tuntutan.length + ')</span>' + (tun || '<div class="card"><div class="empty">No claims.</div></div>') + '</div></div>');
+      var lvCol = '<div class="narrow" style="margin:0"><span class="eyebrow">Leave to decide (' + d.cuti.length + ')</span>' + (cuti || '<div class="card"><div class="empty">No leave waiting for you. All clear.</div></div>') +
+        (tunggu ? '<span class="eyebrow" style="margin-top:14px">Waiting for branch manager (' + d.cutiTunggu.length + ')</span>' + tunggu : '') + '</div>';
+      var clCol = '<div class="narrow" style="margin:0"><span class="eyebrow">Claims to decide or pay (' + d.tuntutan.length + ')</span>' + (tun || '<div class="card"><div class="empty">No claims waiting. All clear.</div></div>') + '</div>';
+      urusBody(only === 'cuti' ? lvCol : only === 'tuntutan' ? clCol : '<div class="cols">' + lvCol + clCol + '</div>');
     }).catch(urusErr);
   }
 
@@ -7358,7 +7464,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     sideTab: function (el) { if (S.dirty && !window.confirm('Leave without saving your changes?')) return; S.tab = el.dataset.v; S.urus = null; renderShell(); },
     sideMod: function (el) {
       if (S.dirty && !window.confirm('Leave without saving your changes?')) return;
-      S.urus = el.dataset.v; S.date = null; S.urusAnim = true;
+      S.urus = urusResolve(el.dataset.v); S.date = null; S.urusAnim = true;
       if (S.tab !== 'urus') { S.tab = 'urus'; renderShell(); } else loadUrus();
     },
     hubAll: function () { var a = $('hub-all'); if (a) a.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
@@ -7475,7 +7581,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         S.ph.d = d; toast(d.amaran || 'Company public holidays saved for ' + d.tahun + '.', !!d.amaran); phRender();
       }).catch(function (e) { busy(el, false); fail(e); });
     },
-    urusOpen: function (el) { S.urus = el.dataset.v; S.date = null; S.urusAnim = true; loadUrus(); },
+    urusOpen: function (el) { S.urus = urusResolve(el.dataset.v); S.date = null; S.urusAnim = true; loadUrus(); },
+    subTab: function (el) {
+      if (S.dirty && !window.confirm('Leave without saving your changes?')) return;
+      S.dirty = false; S.urus = el.dataset.v; S.date = null; S.subLast = S.subLast || {}; S.subLast[SUB_GRP[S.urus]] = S.urus; loadUrus();
+    },
     urusClose: function () { S.urus = null; S.dirty = false; loadUrus(); },
     rpView: function (el) { rpSync(); S.rosterView = el.dataset.v; rpRender(); },
     camShot: function () { camShot(); },
@@ -7655,7 +7765,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (v === 'Ditolak') { note = window.prompt('Reason for rejection (staff will see this):', ''); if (note === null) return; }
       busy(el, true);
       call(kind === 'cuti' ? 'decideLeave' : 'decideClaim', { row: Number(el.dataset.row), keputusan: v, catatan: note })
-        .then(function (r) { toast(r.mesej || 'Saved.'); if (S.urus === 'kelulusan') uKelulusan(); else { uRingkasan(); dkAppr(); } }).catch(function (e) { busy(el, false); fail(e); });
+        .then(function (r) { toast(r.mesej || 'Saved.'); if (S.urus === 'lvPending' || S.urus === 'clPending') uKelulusan(S.urus === 'lvPending' ? 'cuti' : 'tuntutan'); else if (S.urus === 'lvStatus') uLvStatus(); else if (S.urus === 'clStatus') uClStatus(); else { uRingkasan(); dkAppr(); } }).catch(function (e) { busy(el, false); fail(e); });
     },
     copyPrev: function (el) {
       var R = S.rp, w = R.w;
@@ -7949,7 +8059,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   document.addEventListener('change', function (e) {
     var el = e.target;
-    if (el.id === 'selfie-input') { if (el.files && el.files[0]) onSelfie(el.files[0]); return; }
+    if (el.id === 'selfie-input') {
+      var sf = el.files && el.files[0]; if (!sf) return;
+      // 1.6.0: gambar galeri tidak dibenarkan untuk clock in. Gambar mesti baru diambil dengan kamera (3 minit).
+      if (sf.lastModified && Date.now() - sf.lastModified > 180000) { el.value = ''; toast('Take a new selfie with the camera. Gallery photos can’t be used for clock in.', true); return; }
+      onSelfie(sf); return;
+    }
     if (el.id === 'doc-input') {
       var f = el.files && el.files[0];
       if (!f) return;
@@ -8098,14 +8213,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var d = formData(f);
       d.dokumen = S.docs.leave || '';
       if (d.jenis === 'Cuti Sakit' && !d.dokumen) { busy(btn, false); fail(new Error('Please attach the MC photo.')); return; }
-      call('applyLeave', d).then(function (r) { mailSoon(); toast('Request submitted (' + r.hari + (Number(r.hari) === 1 ? ' day' : ' days') + '). Pending approval.'); loadMohon(); })
+      var bh = S.tab === 'urus' && S.urus === 'lvApply' && S.lvFor;
+      if (bh) d.untuk = S.lvFor;
+      call(bh ? 'applyLeaveFor' : 'applyLeave', d).then(function (r) { mailSoon(); toast((bh ? 'Submitted for the staff member' : 'Request submitted') + ' (' + r.hari + (Number(r.hari) === 1 ? ' day' : ' days') + '). Pending approval.'); if (bh) bhLoad('lv'); else loadMohon(); })
         .catch(function (e) { busy(btn, false); fail(e); });
     },
     claim: function (f, btn) {
       var d = formData(f);
       d.resit = S.docs.claim || '';
       if (!d.resit) { busy(btn, false); fail(new Error('Please take a photo of the receipt.')); return; }
-      call('submitClaim', d).then(function (r) { mailSoon(); toast(r.amaran || 'Claim submitted.', !!r.amaran); S.mohon = 'tuntutan'; loadMohon(); })
+      var bh = S.tab === 'urus' && S.urus === 'clApply' && S.clFor;
+      if (bh) d.untuk = S.clFor;
+      call(bh ? 'submitClaimFor' : 'submitClaim', d).then(function (r) { mailSoon(); toast(r.amaran || (bh ? 'Claim submitted for the staff member.' : 'Claim submitted.'), !!r.amaran); if (bh) bhLoad('cl'); else { S.mohon = 'tuntutan'; loadMohon(); } })
         .catch(function (e) { busy(btn, false); fail(e); });
     },
     deleteAcct: function (f, btn) {
@@ -9441,6 +9560,230 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       hcMount();
     },
     hcCat: function (el) { var k = el.dataset.v; S.hc.off[k] = !S.hc.off[k]; hcRender(S.hc.cache[S.hc.bulan]); }
+  });
+
+  /* ======================= Modul Leave / Claim gaya QuickHR, kalendar, loceng, hari jadi (NARA HR 1.6.0) ======================= */
+  var ST_EN = { Menunggu: 'Pending', Lulus: 'Approved', Ditolak: 'Rejected', Dibatal: 'Cancelled', Dibayar: 'Paid' };
+  var ST_CH = { Menunggu: 'orange', Lulus: 'green', Ditolak: 'red', Dibatal: '', Dibayar: 'violet' };
+  function subTabs(g) {
+    return '<div class="subtabs" role="tablist" aria-label="' + h(g.l) + '">' + grpTabs(g).map(function (t) {
+      var on = t[0] === S.urus, n = /Pending/.test(t[1]) ? hubBadge(g.k) : 0;
+      return '<button role="tab" data-act="subTab" data-v="' + t[0] + '" aria-selected="' + on + '"' + (on ? ' class="on"' : '') + '>' + h(t[1]) + (n ? '<i>' + n + '</i>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+  function sdate(y) { if (!y) return ''; var p = y.split('-'); return +p[2] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+p[1] - 1]; }
+  function monTitle(k) { var p = k.split('-'); return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+p[1] - 1] + ' ' + p[0]; }
+  function monShift(k, n) { var p = k.split('-'), d = new Date(+p[0], +p[1] - 1 + n, 1); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
+  function csvDl(name, rows) {
+    var esc = function (v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var blob = new Blob(['﻿' + rows.map(function (r) { return r.map(esc).join(','); }).join('\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  /* ---------- Apply bagi pihak staf (HR / Admin) ---------- */
+  function bhPick(kind) {
+    call('staffPicker').then(function (list) {
+      var cur = kind === 'lv' ? S.lvFor : S.clFor;
+      list.sort(function (a, b) { return (a.cawangan + a.nama).localeCompare(b.cawangan + b.nama); });
+      var opts = '<option value="">Choose a staff member</option>' + list.map(function (s) {
+        return '<option value="' + h(s.id) + '"' + (s.id === cur ? ' selected' : '') + '>' + h(titleCase(s.nama)) + ' · ' + h(s.cawangan) + ' · ' + h(s.id) + '</option>';
+      }).join('');
+      urusBody('<div class="narrow"><section class="card bh-card"><span class="eyebrow">Apply on behalf</span><h3>' + (kind === 'lv' ? 'Leave' : 'Claim') + ' for a staff member</h3>' +
+        '<label>Staff<select id="bh-pick">' + opts + '</select></label>' +
+        '<p class="hint">For staff who can’t apply in the app themselves. Their balance and the policy show below, the request follows the normal approval flow and is marked as entered by HR.</p></section>' +
+        '<div id="mohon-body"></div></div>');
+      var sel = $('bh-pick');
+      sel.onchange = function () { if (kind === 'lv') S.lvFor = sel.value; else S.clFor = sel.value; bhLoad(kind); };
+      if (cur) bhLoad(kind);
+    }).catch(urusErr);
+  }
+  function bhLoad(kind) {
+    var id = kind === 'lv' ? S.lvFor : S.clFor, box = $('mohon-body'); if (!box) return;
+    if (!id) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="card">' + SKEL + '</div>';
+    call(kind === 'lv' ? 'leaveFor' : 'claimsFor', { untuk: id }).then(function (d) {
+      if ($('mohon-body') && (kind === 'lv' ? S.lvFor : S.clFor) === id) (kind === 'lv' ? renderLeave : renderClaims)(d);
+    }).catch(function (e) { var b = $('mohon-body'); if (b) b.innerHTML = errBox(e); });
+  }
+
+  /* ---------- Status (Leave / Claim): semua permohonan ikut bulan, tapis, eksport ---------- */
+  S.stF = S.stF || {};
+  function uLvStatus() { stLoad('lv'); }
+  function uClStatus() { stLoad('cl'); }
+  function stLoad(kind) {
+    var F = S.stF[kind] = S.stF[kind] || { mon: ymd(today()).slice(0, 7), st: '', br: '', q: '' };
+    if (!S.stData || S.stData.kind !== kind || S.stData.bulan !== F.mon) urusBody('<div class="card">' + SKEL + '</div>');
+    call(kind === 'lv' ? 'leaveStatus' : 'claimStatus', { bulan: F.mon }).then(function (d) {
+      d.kind = kind; S.stData = d;
+      if (S.urus === (kind === 'lv' ? 'lvStatus' : 'clStatus') && F.mon === d.bulan) stRender();
+    }).catch(urusErr);
+  }
+  function stList() {
+    var d = S.stData, F = S.stF[d.kind];
+    return d.senarai.filter(function (x) {
+      return (!F.st || x.status === F.st) && (!F.br || x.cawangan === F.br) && (!F.q || (x.nama + ' ' + x.id + ' ' + x.jenis).toLowerCase().indexOf(F.q) >= 0);
+    });
+  }
+  function stRender() {
+    var d = S.stData, kind = d.kind, lv = kind === 'lv', F = S.stF[kind], list = stList();
+    var sts = lv ? ['Menunggu', 'Lulus', 'Ditolak', 'Dibatal'] : ['Menunggu', 'Lulus', 'Dibayar', 'Ditolak', 'Dibatal'];
+    var chips = '<button class="st-chip' + (!F.st ? ' on' : '') + '" data-act="stF" data-k="st" data-v="">All <b>' + d.senarai.length + '</b></button>' + sts.map(function (s) {
+      return '<button class="st-chip c-' + (ST_CH[s] || 'grey') + (F.st === s ? ' on' : '') + '" data-act="stF" data-k="st" data-v="' + s + '">' + ST_EN[s] + ' <b>' + (d.kiraan[s] || 0) + '</b></button>';
+    }).join('');
+    var brs = d.cawangan.length > 1 ? '<select class="st-sel" data-act="stBr" aria-label="Branch"><option value="">All branches</option>' + d.cawangan.map(function (b) { return '<option' + (F.br === b ? ' selected' : '') + '>' + h(b) + '</option>'; }).join('') + '</select>' : '';
+    var kpis;
+    if (lv) {
+      var staffOn = {}; d.senarai.forEach(function (x) { if (x.status === 'Lulus') staffOn[x.id] = 1; });
+      kpis = [['Requests', d.senarai.length, 'this month'], ['Approved days', d.hariLulus || 0, 'working days'], ['Pending', d.kiraan.Menunggu || 0, 'waiting for a decision'], ['Staff on leave', Object.keys(staffOn).length, 'approved this month']];
+    } else {
+      var tot = 0; d.senarai.forEach(function (x) { if (x.status !== 'Ditolak' && x.status !== 'Dibatal') tot += x.amaun; });
+      kpis = [['Claimed', rm(Math.round(tot * 100) / 100), d.senarai.length + ' claims'], ['Pending', rm(d.rm.Menunggu || 0), (d.kiraan.Menunggu || 0) + ' to decide'], ['Approved, to pay', rm(d.rm.Lulus || 0), 'paid on the 15th'], ['Paid', rm(d.rm.Dibayar || 0), (d.kiraan.Dibayar || 0) + ' claims']];
+    }
+    var rows = list.map(function (x) {
+      var stage = x.status === 'Menunggu' && lv ? '<small>' + (x.tahap === 1 ? 'Step 1 · Manager' : 'Step 2 · HR') + '</small>' : '';
+      var doc = safeUrl(x.dokumen) ? ' <a href="' + h(safeUrl(x.dokumen)) + '" target="_blank" rel="noopener" class="st-doc">' + (lv ? 'Doc' : 'Receipt') + '</a>' : '';
+      return lv ? '<tr><td><b>' + h(x.nama) + '</b><small>' + h(x.id) + '</small></td><td class="c-br">' + h(x.cawangan) + '</td><td>' + h(LV_EN[x.jenis] || tr(x.jenis)) + doc + '</td>' +
+        '<td>' + sdate(x.mula) + (x.tamat !== x.mula ? ' to ' + sdate(x.tamat) : '') + (x.tempoh && x.tempoh !== 'Penuh' ? '<small>' + h(tr(x.tempoh)) + '</small>' : '') + '</td><td class="num">' + h(x.hari) + '</td>' +
+        '<td><span class="chip ' + (ST_CH[x.status] || '') + '">' + h(ST_EN[x.status] || x.status) + '</span>' + stage + '</td><td class="c-by">' + h(x.oleh || x.sokong || '') + (/^HR:/.test(x.sumber) ? '<small>' + h(x.sumber) + '</small>' : '') + '</td><td class="c-ap">' + sdate(x.dimohon) + '</td></tr>'
+        : '<tr><td><b>' + h(x.nama) + '</b><small>' + h(x.id) + '</small></td><td class="c-br">' + h(x.cawangan) + '</td><td>' + h(x.jenis) + doc + (x.ket ? '<small>' + h(x.ket) + '</small>' : '') + '</td>' +
+        '<td>' + sdate(x.tarikh) + '</td><td class="num"><b>' + rm(x.amaun) + '</b></td><td><span class="chip ' + (ST_CH[x.status] || '') + '">' + h(ST_EN[x.status] || x.status) + '</span></td><td class="c-by">' + h(x.oleh || '') + '</td><td class="c-ap">' + sdate(x.hantar) + '</td></tr>';
+    }).join('');
+    var cards = list.map(function (x) {
+      var doc = safeUrl(x.dokumen) ? '<a href="' + h(safeUrl(x.dokumen)) + '" target="_blank" rel="noopener">' + (lv ? 'Document' : 'Receipt') + '</a>' : '';
+      var stage = x.status === 'Menunggu' && lv ? ' · ' + (x.tahap === 1 ? 'Step 1 · Manager' : 'Step 2 · HR') : '';
+      return '<div class="st-c"><div class="between"><b>' + h(x.nama) + '</b><span class="chip ' + (ST_CH[x.status] || '') + '">' + h(ST_EN[x.status] || x.status) + '</span></div>' +
+        (lv ? '<span>' + h(LV_EN[x.jenis] || tr(x.jenis)) + ' · ' + sdate(x.mula) + (x.tamat !== x.mula ? ' to ' + sdate(x.tamat) : '') + ' · ' + h(x.hari) + ' day' + (Number(x.hari) === 1 ? '' : 's') + '</span>'
+          : '<span>' + h(x.jenis) + ' · <b>' + rm(x.amaun) + '</b> · receipt ' + sdate(x.tarikh) + '</span>') +
+        '<small>' + h(x.cawangan) + ' · ' + h(x.id) + stage + (x.oleh || x.sokong ? ' · ' + h(x.oleh || x.sokong) : '') + (doc ? ' · ' + doc : '') + '</small></div>';
+    }).join('');
+    var head = lv ? '<th>Staff</th><th class="c-br">Branch</th><th>Leave type</th><th>Dates</th><th class="num">Days</th><th>Status</th><th class="c-by">Decided / endorsed by</th><th class="c-ap">Applied</th>'
+      : '<th>Staff</th><th class="c-br">Branch</th><th>Claim type</th><th>Receipt</th><th class="num">Amount</th><th>Status</th><th class="c-by">Approved by</th><th class="c-ap">Submitted</th>';
+    urusBody('<section class="card st-card"><div class="st-top"><div class="st-mon"><button class="btn ghost small" data-act="stMon" data-v="-1" aria-label="Previous month">‹</button><b>' + monTitle(d.bulan) + '</b>' +
+      '<button class="btn ghost small" data-act="stMon" data-v="1" aria-label="Next month">›</button></div><div class="st-tools">' + brs +
+      '<input class="st-q" type="search" placeholder="Search staff or type" value="' + h(F.q) + '" aria-label="Search"><button class="btn ghost small" data-act="stCsv">Export CSV</button></div></div>' +
+      '<div class="st-kpis">' + kpis.map(function (k) { return '<div><small>' + k[0] + '</small><b>' + k[1] + '</b><span>' + k[2] + '</span></div>'; }).join('') + '</div>' +
+      '<div class="st-chips">' + chips + '</div>' +
+      (rows ? '<div class="st-wrap"><table class="st-tbl"><thead><tr>' + head + '</tr></thead><tbody>' + rows + '</tbody></table></div><div class="st-cards">' + cards + '</div>'
+        : '<div class="empty">No ' + (lv ? 'leave' : 'claims') + ' for ' + monTitle(d.bulan) + (F.st || F.br || F.q ? ' with these filters' : '') + '.</div>') +
+      ((d.kiraan.Menunggu || 0) ? '<button class="btn small st-go" data-act="subTab" data-v="' + (lv ? 'lvPending' : 'clPending') + '">Decide ' + d.kiraan.Menunggu + ' pending</button>' : '') + '</section>');
+    var q = document.querySelector('.st-q');
+    if (q) q.oninput = function () { F.q = q.value.trim().toLowerCase(); clearTimeout(S.stT); S.stT = setTimeout(function () { stRender(); var nq = document.querySelector('.st-q'); if (nq) { nq.focus(); nq.setSelectionRange(nq.value.length, nq.value.length); } }, 250); };
+    var b = document.querySelector('.st-sel'); if (b) b.onchange = function () { F.br = b.value; stRender(); };
+  }
+
+  /* ---------- Types: semua jenis cuti, kelayakan, undang-undang, penggunaan tahun ini ---------- */
+  function uLvTypes() {
+    call('leaveTypes').then(function (d) {
+      urusBody('<div class="lt-grid">' + d.jenis.map(function (t) {
+        var p = t.polisi || {}, paid = !/^tidak/i.test(p.bergaji || '') && t.jenis !== 'Cuti Tanpa Gaji';
+        var f = function (k, v) { return v ? '<div><small>' + k + '</small><span>' + h(v) + '</span></div>' : ''; };
+        return '<section class="card lt-card"><div class="between"><h3>' + h(LV_EN[t.jenis] || tr(t.jenis)) + '</h3><span class="chip ' + (paid ? 'green">Paid' : 'orange">Unpaid') + '</span></div>' +
+          (p.terang ? '<p class="lvi-d">' + h(p.terang) + '</p>' : '') +
+          '<div class="lt-f">' + f('Entitlement', p.kelayakan) + f('Who qualifies', p.layak) + f('Notice', p.notis) + f('Max per request', p.maks) + f('Document', p.dokumen) +
+            f('Deducted from', t.dariTahunan ? 'Annual leave' : (p.dari && !/^tidak/i.test(p.dari) ? (LV_EN[p.dari] || p.dari) : '')) + '</div>' +
+          (p.undang ? '<div class="lvi-law">' + svg('M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0zM8 21h8') + '<span><b>' + (/^akta/i.test(p.undang) ? 'The law' : 'Company policy') + '</b>' + h(p.undang) + '</span></div>' : '') +
+          '<div class="lt-use"><b>' + t.hari + '</b> day' + (t.hari === 1 ? '' : 's') + ' taken in ' + d.tahun + ' by <b>' + t.staf + '</b> staff</div></section>';
+      }).join('') + '</div><p class="hint">Wording comes from the Polisi Cuti App tab in the NARA HR sheet. HR can edit it there, and the app follows within minutes.</p>');
+    }).catch(urusErr);
+  }
+
+  /* ---------- Calendar (modul penuh) ---------- */
+  function uKalendar() { urusBody('<div id="hr-cal" class="hc-wrap"></div>'); hcMount(); }
+
+  /* ---------- Loceng notifikasi dalam app ---------- */
+  function unreadWajib() { return ((S.data.today && S.data.today.notis) || []).filter(function (n) { return n.wajib; }).length; }
+  function notifBadge(w) { var n = (S.notif ? S.notif.baru : 0) + (w || 0); return n ? '<i class="bell-n">' + (n > 9 ? '9+' : n) + '</i>' : ''; }
+  function notifPaint() { var b = $('bell'); if (!b) return; [].forEach.call(b.querySelectorAll('.bell-n,.dot'), function (x) { x.remove(); }); b.insertAdjacentHTML('beforeend', notifBadge(unreadWajib())); }
+  function notifLoad(force) {
+    if (!S.me || !S.token) return;
+    if (!force && S.notifAt && Date.now() - S.notifAt < 60000) return;
+    S.notifAt = Date.now();
+    call('notifs').then(function (d) { S.notif = d; notifPaint(); bdPopup(d.hariJadi); }).catch(function () { /* senyap */ });
+    if (!S.notifTimer) S.notifTimer = setInterval(function () { if (!document.hidden && S.token) notifLoad(true); }, 300000);
+  }
+  function ago(ms) {
+    var m = Math.round((Date.now() - ms) / 60000);
+    if (m < 1) return 'just now'; if (m < 60) return m + ' min ago';
+    var hr = Math.round(m / 60); if (hr < 24) return hr + ' h ago';
+    var dd = Math.round(hr / 24); return dd === 1 ? 'yesterday' : dd + ' days ago';
+  }
+  function nfIcon(t) {
+    return /leave/i.test(t) ? 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4' : /claim/i.test(t) ? 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6' : /birthday/i.test(t) ? 'M4 11h16v9H4zM3 7h18v4H3zM12 7v13' :
+      /location/i.test(t) ? 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z' : /staff|access/i.test(t) ? 'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7' :
+      /swap|shift/i.test(t) ? 'M7 7h11l-3-3M17 17H6l3 3' : BELL;
+  }
+  function notifRoute(t) {
+    if (isMgr() && /leave to (approve|endorse)/i.test(t)) return { u: 'lvPending' };
+    if (isMgr() && /claim to approve/i.test(t)) return { u: 'clPending' };
+    if (isMgr() && /location alert/i.test(t)) return { u: 'liputan' };
+    if (isHR() && /new staff|access qr/i.test(t)) return { u: 'rekod' };
+    if (/^leave |claim/i.test(t)) return { t: 'mohon' };
+    if (/swap|shift|clock/i.test(t)) return { t: 'jadual' };
+    return null;
+  }
+
+  /* ---------- Hari jadi (gaya QuickHR) ---------- */
+  function confetti() {
+    var c = ['#7A3EFF', '#00C8B5', '#2D9CFF', '#F5A524', '#E54666'], out = '';
+    for (var i = 0; i < 26; i++) out += '<i style="--x:' + Math.round(Math.random() * 100) + '%;--d:' + (Math.random() * 1.2).toFixed(2) + 's;--c:' + c[i % c.length] + ';--r:' + Math.round(Math.random() * 360) + 'deg"></i>';
+    return '<div class="bd-conf" aria-hidden="true">' + out + '</div>';
+  }
+  function bdPopup(bd) {
+    if (!bd || !$('modal')) return;
+    if (!$('modal').hidden) { S.bdTry = (S.bdTry || 0) + 1; if (S.bdTry < 40) setTimeout(function () { bdPopup(bd); }, 3000); return; } // tunggu tetingkap lain ditutup
+    var day = ymd(today());
+    if (bd.saya && LS.get('nara_bd_me') !== day) {
+      LS.set('nara_bd_me', day);
+      modal('Happy birthday', '<div class="bd-pop">' + confetti() + '<div class="bd-ico">' + svg('M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7zM12 7c1.5-3 5-3.5 5-1.5S14 7 12 7z') + '</div>' +
+        '<h2>Happy birthday, ' + h(bd.nama) + '!</h2><p>Semoga panjang umur, sihat dan dirahmati selalu. Thank you for everything you bring to Sofwah Arabic Grill.</p>' +
+        '<button class="btn block" data-act="closeModal">Thank you!</button></div>', 'bd');
+      return;
+    }
+    var r = bd.rakan || [];
+    if (r.length && LS.get('nara_bd_team') !== day) {
+      LS.set('nara_bd_team', day);
+      modal('Birthdays today', '<div class="bd-pop">' + confetti() + '<div class="bd-ico">' + svg('M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7zM12 7c1.5-3 5-3.5 5-1.5S14 7 12 7z') + '</div>' +
+        '<h2>' + (r.length === 1 ? 'It’s ' + h(r[0].nama) + '’s birthday today' : r.length + ' birthdays today') + '</h2><p>Send a wish. It goes straight to their phone.</p><div class="bd-list">' + r.map(function (p) {
+          return '<div class="bd-row">' + avatar(p.nama) + '<span class="grow"><b>' + h(p.nama) + '</b><small>' + h(p.cawangan) + '</small></span><button class="btn small" data-act="bdWish" data-v="' + h(p.id) + '">Send wishes</button></div>';
+        }).join('') + '</div><button class="btn ghost block" data-act="closeModal">Later</button></div>', 'bd');
+    }
+  }
+  Object.assign(ACT, {
+    stMon: function (el) { var F = S.stF[S.stData.kind]; F.mon = monShift(F.mon, Number(el.dataset.v)); stLoad(S.stData.kind); },
+    stF: function (el) { var F = S.stF[S.stData.kind]; F[el.dataset.k] = el.dataset.v; stRender(); },
+    stCsv: function () {
+      var d = S.stData, lv = d.kind === 'lv', list = stList();
+      var rows = [lv ? ['Staff ID', 'Name', 'Branch', 'Leave type', 'Start', 'End', 'Days', 'Duration', 'Status', 'Decided by', 'Endorsed by', 'Applied', 'Source', 'Reason']
+        : ['Staff ID', 'Name', 'Branch', 'Claim type', 'Receipt date', 'Amount (RM)', 'Status', 'Approved by', 'Submitted', 'Source', 'Description']];
+      list.forEach(function (x) {
+        rows.push(lv ? [x.id, x.nama, x.cawangan, LV_EN[x.jenis] || x.jenis, x.mula, x.tamat, x.hari, x.tempoh, ST_EN[x.status] || x.status, x.oleh, x.sokong, x.dimohon, x.sumber, x.sebab]
+          : [x.id, x.nama, x.cawangan, x.jenis, x.tarikh, x.amaun.toFixed(2), ST_EN[x.status] || x.status, x.oleh, x.hantar, x.sumber, x.ket]);
+      });
+      csvDl('NARA-' + (lv ? 'Leave' : 'Claims') + '-' + d.bulan + '.csv', rows);
+    },
+    notifOpen: function () {
+      var d = S.notif || { senarai: [], baru: 0 }, w = unreadWajib();
+      var items = (d.senarai || []).map(function (n, i) {
+        return '<button class="nf-i' + (n.baru ? ' new' : '') + '" data-act="notifGo" data-i="' + i + '"><span class="nf-ico">' + svg(nfIcon(n.t)) + '</span><span class="grow"><b>' + h(n.t) + '</b><small>' + h(n.b) + '</small></span><em>' + h(ago(n.masa)) + '</em></button>';
+      }).join('');
+      modal('Notifications', (w ? '<button class="nf-ann" data-act="notifAnn">' + svg('M4 10v4h3l7 4V6l-7 4zM17.5 9a4 4 0 0 1 0 6') + '<span><b>' + w + ' announcement' + (w > 1 ? 's' : '') + ' to read</b><small>Must-read notices from HR</small></span></button>' : '') +
+        '<div class="nf-list">' + (items || '<div class="empty">No notifications yet. Leave, claims, shift swaps and HR updates will show here.</div>') + '</div>', 'nf');
+      if (d.baru) { call('notifSeen').catch(function () {}); d.baru = 0; setTimeout(function () { (d.senarai || []).forEach(function (n) { n.baru = false; }); }, 0); notifPaint(); }
+      notifLoad();
+    },
+    notifGo: function (el) {
+      var n = ((S.notif || {}).senarai || [])[Number(el.dataset.i)]; closeModal(); if (!n) return;
+      var r = notifRoute(n.t); if (!r) return;
+      if (r.u) { S.urus = r.u; S.urusAnim = true; S.date = null; if (S.tab !== 'urus') { S.tab = 'urus'; renderShell(); } else loadUrus(); return; }
+      S.tab = r.t; S.urus = null; renderShell();
+    },
+    notifAnn: function () { closeModal(); S.tab = 'lagi'; S.urus = null; renderShell(); },
+    bdWish: function (el) {
+      busy(el, true);
+      call('bdWish', { id: el.dataset.v }).then(function (r) { el.textContent = r.dah ? 'Already sent' : 'Sent ✓'; el.disabled = true; el.classList.add('ghost'); })
+        .catch(function (e) { busy(el, false); fail(e); });
+    }
   });
 
   /* ======================= Mula ======================= */
