@@ -2788,6 +2788,16 @@ button.kpi:hover{transform:translateY(-2px);border-color:#CDBFFF;box-shadow:0 14
 .st-tbl tr.pq-bad td,.st-c.pq-bad{background:#FEF2F2}
 .pq-det{font-size:12.5px;color:var(--ink-2);max-width:420px}
 .st-tbl td small{display:block;font-size:11.5px;color:var(--haze);font-weight:400}
+
+/* ======================= 1.9.0 Reports ======================= */
+.rp-per{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:6px 4px 12px}
+.rp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.rp-card{display:flex;flex-direction:column;justify-content:space-between;gap:10px;margin:0;border:1px solid transparent}
+.rp-card b{display:block;font-size:15px;margin:2px 0 4px}.rp-card p{margin:0;font-size:13px;color:var(--ink-2)}
+.rp-card.on{border-color:var(--ember);box-shadow:0 0 0 3px var(--ember-soft)}
+.rp-res{margin-top:12px}.rp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.rp-tbl{min-width:100%;white-space:nowrap}.rp-tbl th,.rp-tbl td{white-space:nowrap}
+.rp-tbl tfoot td{font-weight:700;background:var(--cloud);border-top:2px solid var(--line)}
 </style>
 
 </head>
@@ -2890,7 +2900,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // Tindakan payroll boleh ambil beberapa minit (slip PDF setiap staf): had masa klien dipanjangkan
   // Log masuk: had 20 s (bukan 45 s), rangkaian tergantung (cth. tukar Wi-Fi → 4G) dicuba semula sekali secara automatik
   var SHORT_ACTIONS = { loginEmail: 20000, logout: 15000, ping: 15000, pkLogin: 20000, pkLoginOptions: 15000 };
-  var LONG_ACTIONS = { payrollRun: 300000, payrollFiles: 330000, exportPayroll: 120000, payrollSetup: 120000, staffing: 120000, staffingRefresh: 180000, lcMonitor: 300000, lcScan: 120000, lcDashboard: 90000, lcApproveSeeds: 120000, lcDecide: 90000, autoDraft: 240000, autoApprove: 240000, autoBoard: 90000, claimRunGenerate: 120000, claimCimb: 90000, payUpload: 120000, payRuns: 60000 };
+  var LONG_ACTIONS = { payrollRun: 300000, payrollFiles: 330000, exportPayroll: 120000, payrollSetup: 120000, staffing: 120000, staffingRefresh: 180000, lcMonitor: 300000, lcScan: 120000, lcDashboard: 90000, lcApproveSeeds: 120000, lcDecide: 90000, autoDraft: 240000, autoApprove: 240000, autoBoard: 90000, claimRunGenerate: 120000, claimCimb: 90000, payUpload: 120000, payRuns: 60000, report: 180000 };
 
   /** Mod PWA (nara.sofwah.my/hr): panggil API JSON Apps Script terus dengan fetch, tanpa iframe. */
   var PWA = !!window.NARA_API;
@@ -4807,12 +4817,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     { k: 'cutiumum', l: 'Public holidays', d: 'Company’s 11 days, open or closed', c: 'sky', hr: true, i: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M12 11.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z' },
     { k: 'payroll', l: 'Payroll', d: 'Generate, approve, bank file, payslips, claims on the 15th', c: 'slate', hr: true, i: 'M3 7h18v11H3zM3 11h18M7 15h3',
       grp: [['payGen', 'Generate'], ['payAlw', 'Allowances'], ['payDed', 'Deductions'], ['payApr', 'Approve'], ['payRej', 'Rejected'], ['payUnl', 'Unlock'], ['payUp', 'Payroll Upload'], ['payClm', 'Claims (15th)']] },
+    { k: 'laporan', l: 'Reports', d: 'Pay, finance, SOCSO & EIS, LHDN, year end, leave, claims, timesheet', c: 'mint', hr: true, i: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+      grp: [['rpPay', 'Pay'], ['rpFin', 'Finance'], ['rpSocso', 'SOCSO & EIS'], ['rpLhdn', 'LHDN'], ['rpYe', 'Year End'], ['rpLv', 'Leave'], ['rpCl', 'Claims'], ['rpTs', 'Timesheet'], ['rpMs', 'Misc']] },
     { k: 'pematuhan', l: 'Compliance', d: 'Labour law checks', c: 'ember', hr: true, i: 'M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6zM9 12l2 2 4-4' }
   ];
   function urusMods() { return URUS.filter(function (u) { return !u.hr || isHR(); }); }
   var URUS_QUICK = ['cuti', 'tuntutan', 'timesheet', 'liputan'];
   var URUS_GRP = [
-    { l: 'HR', k: ['kalendar', 'pekerja', 'cuti', 'tuntutan', 'timesheet', 'payroll', 'rekod'] },
+    { l: 'HR', k: ['kalendar', 'pekerja', 'cuti', 'tuntutan', 'timesheet', 'payroll', 'laporan', 'rekod'] },
     { l: 'Daily operations', k: ['liputan', 'logbook'] },
     { l: 'People', k: ['kudos', 'pulse', 'rating', 'cb'] },
     { l: 'Settings', k: ['akses', 'qr', 'notis', 'cutiumum', 'pematuhan'] }
@@ -4881,6 +4893,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       empReq: uEmpReq, empDir: uEmpDir, empNext: uEmpNext,
       payGen: uPayGen, payAlw: function () { uPayAdj('elaun'); }, payDed: function () { uPayAdj('potong'); }, payApr: function () { uPayQueue('apr'); }, payRej: function () { uPayQueue('rej'); },
       payUnl: function () { uPayQueue('unl'); }, payUp: uPayUp, payClm: uPayClm,
+      rpPay: function () { uReports('pay'); }, rpFin: function () { uReports('fin'); }, rpSocso: function () { uReports('socso'); }, rpLhdn: function () { uReports('lhdn'); }, rpYe: function () { uReports('ye'); },
+      rpLv: function () { uReports('lv'); }, rpCl: function () { uReports('cl'); }, rpTs: function () { uReports('ts'); }, rpMs: function () { uReports('ms'); },
       clApply: function () { bhPick('cl'); }, clStatus: uClStatus, clPending: function () { uKelulusan('tuntutan'); }, kalendar: uKalendar,
       kehadiran: uKehadiran, staffing: uStaffing, rekod: uRekod, akses: uAkses, notis: uNotis, payroll: uPayroll, pematuhan: uPematuhan, cutiumum: uCutiUmum, qr: uQr, cb: uCb, rating: uRating, swap: uSwap, logbook: uLog, pulse: uPulse, auto: uAuto, kudos: uKudos }[S.urus];
     fn();
@@ -10282,6 +10296,76 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var t = e.target; if (!t || !t.dataset || t.dataset.pq !== 'type' || !S.payAdj) return;
     var d = S.payAdj.jenis.elaun.filter(function (x) { return x.k === t.value; })[0], box = $('pq-flags'); if (!d || !box) return;
     ['kwsp', 'perkeso', 'pcb'].forEach(function (f, i) { var c = box.querySelector('[name=' + f + ']'); if (c) c.checked = !!d.d[i]; });
+  });
+
+  /* ======================= Reports gaya QuickHR (NARA HR 1.9.0): 9 kategori untuk filing ======================= */
+  var RP_TAB = { rpPay: 'pay', rpFin: 'fin', rpSocso: 'socso', rpLhdn: 'lhdn', rpYe: 'ye', rpLv: 'lv', rpCl: 'cl', rpTs: 'ts', rpMs: 'ms' };
+  var RP_FILE = { socso_8a: 'ASSIST text file', lhdn_cp39: 'e-PCB Plus text file', ye_cp8d: 'e-CP8D text file', ye_ea: 'All EA forms (PDF)' };
+  function rpMon() { if (!S.rpMon) S.rpMon = monShift(ymd(today()).slice(0, 7), -1); return S.rpMon; }
+  function rpYear() { if (!S.rpYear) { var t = today(); S.rpYear = t.getMonth() < 3 ? t.getFullYear() - 1 : t.getFullYear(); } return S.rpYear; }
+  function rpNum(v, k) {
+    if (v === '' || v === null || v === undefined) return '';
+    if (typeof v !== 'number') return h(v);
+    if (k === 'p') return v.toFixed(1) + '%';
+    if (k === 'i') return String(Math.round(v * 10) / 10);
+    return v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function uReports(kat) {
+    var go = function (L) {
+      var items = L.list.filter(function (x) { return x.kat === kat; });
+      var hasM = items.some(function (x) { return x.param === 'bulan'; }), hasY = items.some(function (x) { return x.param === 'tahun'; });
+      urusBody('<div class="rp-per">' + (hasM ? '<div class="pq-nav"><button class="icon-btn" data-act="rpMonNav" data-v="-1" aria-label="Previous month">' + svg('M15 6l-6 6 6 6') + '</button><b>' + h(monTitle(rpMon())) + '</b><button class="icon-btn" data-act="rpMonNav" data-v="1" aria-label="Next month">' + svg('M9 6l6 6-6 6') + '</button></div>' : '') +
+        (hasY ? '<div class="pq-nav"><button class="icon-btn" data-act="rpYearNav" data-v="-1" aria-label="Previous year">' + svg('M15 6l-6 6 6 6') + '</button><b>Year ' + rpYear() + '</b><button class="icon-btn" data-act="rpYearNav" data-v="1" aria-label="Next year">' + svg('M9 6l6 6-6 6') + '</button></div>' : '') + '</div>' +
+        '<div class="rp-grid">' + items.map(function (x) {
+          var per = x.param === 'bulan' ? monTitle(rpMon()) : x.param === 'tahun' ? 'Year ' + rpYear() : 'Today';
+          return '<section class="card rp-card' + (S.rpOpen === x.id ? ' on' : '') + '"><div><span class="eyebrow">' + h(per) + '</span><b>' + h(x.tajuk) + '</b><p>' + h(x.d) + '</p></div><div class="row wrap">' +
+            '<button class="btn small" data-act="rpView" data-v="' + x.id + '">View</button><button class="btn ghost small" data-act="rpDl" data-v="' + x.id + '" data-f="xlsx">Excel</button>' +
+            (RP_FILE[x.id] ? '<button class="btn ghost small" data-act="rpDl" data-v="' + x.id + '" data-f="' + (x.id === 'ye_ea' ? 'pdf' : 'txt') + '">' + h(RP_FILE[x.id]) + '</button>' : '') + '</div></section>';
+        }).join('') + '</div><div id="rp-out"></div>');
+      if (S.rpOpen && items.some(function (x) { return x.id === S.rpOpen; })) rpView(S.rpOpen);
+    };
+    if (S.rpList) go(S.rpList); else { urusBody('<div class="card">' + SKEL + '</div>'); call('reports').then(function (L) { S.rpList = L; go(L); }).catch(urusErr); }
+  }
+  function rpParams(id) {
+    var x = (S.rpList.list.filter(function (r) { return r.id === id; })[0]) || {};
+    return x.param === 'bulan' ? { id: id, bulan: rpMon() } : x.param === 'tahun' ? { id: id, tahun: rpYear() } : { id: id };
+  }
+  function rpView(id) {
+    S.rpOpen = id;
+    [].forEach.call(document.querySelectorAll('.rp-card'), function (c) { c.classList.toggle('on', !!c.querySelector('[data-v="' + id + '"]')); });
+    var box = $('rp-out'); if (!box) return;
+    box.innerHTML = '<section class="card">' + SKEL + '</section>';
+    call('report', rpParams(id)).then(function (r) {
+      if (S.rpOpen !== id || !$('rp-out')) return;
+      var head = '<tr>' + r.lajur.map(function (c) { return '<th' + (/[nip]/.test(c[1]) ? ' class="num"' : '') + '>' + h(c[0]) + '</th>'; }).join('') + (r.ea ? '<th></th>' : '') + '</tr>';
+      var body = r.baris.map(function (row) {
+        return '<tr>' + row.map(function (v, i) { var k = (r.lajur[i] || [])[1]; return '<td' + (/[nip]/.test(k) ? ' class="num"' : '') + '>' + (k === 'd' ? h(v ? sdate(String(v)) + ' ' + String(v).slice(0, 4) : '') : rpNum(v, k)) + '</td>'; }).join('') +
+          (r.ea ? '<td><button class="btn ghost small" data-act="rpEa" data-v="' + h(row[0]) + '">EA PDF</button></td>' : '') + '</tr>';
+      }).join('');
+      var foot = r.jumlah ? '<tfoot><tr>' + r.jumlah.map(function (v, i) { var k = (r.lajur[i] || [])[1]; return '<td' + (/[nip]/.test(k) ? ' class="num"' : '') + '>' + rpNum(v, k) + '</td>'; }).join('') + (r.ea ? '<td></td>' : '') + '</tr></tfoot>' : '';
+      $('rp-out').innerHTML = '<section class="card rp-res"><div class="st-top"><div><span class="eyebrow">' + h(r.sub) + '</span><h3 style="margin:2px 0 0">' + h(r.tajuk) + '</h3></div><div class="st-tools">' +
+        '<button class="btn ghost small" data-act="rpDl" data-v="' + id + '" data-f="xlsx">Excel</button>' + (RP_FILE[id] ? '<button class="btn small" data-act="rpDl" data-v="' + id + '" data-f="' + (id === 'ye_ea' ? 'pdf' : 'txt') + '">' + h(RP_FILE[id]) + '</button>' : '') + '</div></div>' +
+        r.amaran.map(function (a) { return '<div class="pq-warn">' + svg('M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z') + '<span>' + h(a) + '</span></div>'; }).join('') +
+        (r.baris.length ? '<div class="rp-wrap"><table class="st-tbl rp-tbl"><thead>' + head + '</thead><tbody>' + body + '</tbody>' + foot + '</table></div>' : '<div class="empty">Nothing to show for this period.</div>') +
+        r.nota.map(function (t) { return '<p class="hint">' + h(t) + '</p>'; }).join('') + '</section>';
+      var o = $('rp-out'); if (o && o.scrollIntoView && window.innerWidth < 900) o.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }).catch(function (e) { var o = $('rp-out'); if (o) o.innerHTML = errBox(e); });
+  }
+  function rpDownload(el, p) {
+    busy(el, true, 'Preparing…');
+    call('report', p).then(function (r) {
+      busy(el, false);
+      if (r.amaran && r.amaran.length) toast(r.amaran[0], true);
+      downloadB64(r.file.nama, r.file.b64, r.file.mime || 'application/octet-stream');
+      toast(r.file.nama + ' downloaded.');
+    }).catch(function (e) { busy(el, false); fail(e); });
+  }
+  Object.assign(ACT, {
+    rpMonNav: function (el) { S.rpMon = monShift(rpMon(), Number(el.dataset.v)); loadUrus(); },
+    rpYearNav: function (el) { S.rpYear = rpYear() + Number(el.dataset.v); loadUrus(); },
+    rpView: function (el) { rpView(el.dataset.v); },
+    rpDl: function (el) { var p = rpParams(el.dataset.v); p.muat = el.dataset.f; rpDownload(el, p); },
+    rpEa: function (el) { rpDownload(el, { id: 'ye_ea', tahun: rpYear(), muat: 'pdf', staf: el.dataset.v }); }
   });
 
   /* ======================= Mula ======================= */
