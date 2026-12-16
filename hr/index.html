@@ -2757,6 +2757,37 @@ button.kpi:hover{transform:translateY(-2px);border-color:#CDBFFF;box-shadow:0 14
 .emp-i .chip{font-size:10.5px;padding:2px 7px;margin-left:4px;font-style:normal}
 .emp-pc{display:flex;align-items:center;gap:6px;flex:0 0 auto}.emp-pc i{width:54px;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--teal) var(--p),var(--cloud) var(--p))}.emp-pc em{font-style:normal;font-size:12px;color:var(--ink-2);min-width:34px;text-align:right}
 .emp-head{display:flex;gap:12px;align-items:center;margin-bottom:12px}.emp-head div{flex:1;display:flex;flex-direction:column;min-width:0}.emp-head small{font-size:12.5px;color:var(--haze)}
+
+/* ======================= 1.8.0 Payroll gaya QuickHR ======================= */
+.pq-nav{display:flex;align-items:center;gap:6px}.pq-nav b{font-size:16px;min-width:130px;text-align:center}
+.pq-nav .icon-btn svg{width:18px;height:18px}
+.pq-lock,.pq-warn{display:flex;gap:10px;align-items:center;padding:11px 13px;border-radius:12px;margin:10px 0;font-size:13.5px}
+.pq-lock{background:var(--cloud);color:var(--ink-2)}.pq-warn{background:var(--ember-soft);color:var(--ember-ink)}
+.pq-lock svg,.pq-warn svg{width:20px;height:20px;flex:0 0 auto}.pq-lock span,.pq-warn span{flex:1;min-width:0}
+.pq-form{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.pq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pq-grid label{margin:0;min-width:0}.pq-grid .span2{grid-column:1/-1}
+.pq-flags{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px}
+.pq-flags label{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;margin:0;font-weight:600}
+.pq-flags input{width:18px!important;height:18px;margin:0}.pq-flags small{flex-basis:100%;color:var(--haze);font-size:12px}
+@media (max-width:560px){.pq-grid{grid-template-columns:minmax(0,1fr)}}
+.pq-flow{list-style:none;margin:12px 0 4px;padding:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.pq-flow::-webkit-scrollbar{display:none}
+.pq-flow li{flex:1 0 auto;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;background:var(--cloud);font-size:12.5px;font-weight:600;color:var(--haze);white-space:nowrap}
+.pq-flow li i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--paper);font-size:11px}
+.pq-flow li.on{color:var(--teal-ink,var(--ink));background:var(--violet-soft)}.pq-flow li.on i{background:var(--teal);color:#fff}
+.pq-run{display:flex;flex-direction:column;gap:10px}.pq-run>.between>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pq-t{font-size:17px}.pq-am{color:#C2410C;font-weight:600}
+.pq-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0}
+.pq-nums span{background:var(--cloud);border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pq-nums small{font-size:11px;color:var(--haze);text-transform:uppercase;letter-spacing:.04em}.pq-nums b{font-size:16px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pq-dec{font-size:13px;padding:9px 11px;border-radius:10px;background:var(--violet-soft)}.pq-dec.bad{background:#FEE2E2;color:#991B1B}
+.pq-drop{display:flex!important;flex-direction:column!important;align-items:center;gap:6px;text-align:center;padding:22px 14px;border:2px dashed var(--line);border-radius:16px;cursor:pointer;margin:10px 0}
+.pq-drop:hover{background:var(--cloud)}.pq-drop svg{width:28px;height:28px;color:var(--ember)}.pq-drop small{color:var(--haze);font-size:12.5px;font-weight:400}
+.pq-drop input{position:absolute;width:1px;height:1px;opacity:0}
+.pq-drop:focus-within{outline:2px solid var(--ember)}
+.st-tbl tr.pq-bad td,.st-c.pq-bad{background:#FEF2F2}
+.pq-det{font-size:12.5px;color:var(--ink-2);max-width:420px}
+.st-tbl td small{display:block;font-size:11.5px;color:var(--haze);font-weight:400}
 </style>
 
 </head>
@@ -2855,11 +2886,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function isHR() { return S.me && (S.me.role === 'HR' || S.me.role === 'Admin'); }
 
   var AUTH_ACTIONS = { loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, pushRegister: 1, pushTest: 1, pkLogin: 1, pkRegister: 1 };
-  var WRITE_ACTIONS = { pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1 };
+  var WRITE_ACTIONS = { pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1, applyLeaveFor: 1, submitClaimFor: 1, bdWish: 1, infoRequest: 1, infoCancel: 1, empDecide: 1, empEdit: 1, empNextYearCreate: 1, payAdjAdd: 1, payAdjDelete: 1, payUpload: 1, payDecide: 1, payUnlock: 1, claimRunGenerate: 1, claimRunPaid: 1 };
   // Tindakan payroll boleh ambil beberapa minit (slip PDF setiap staf): had masa klien dipanjangkan
   // Log masuk: had 20 s (bukan 45 s), rangkaian tergantung (cth. tukar Wi-Fi → 4G) dicuba semula sekali secara automatik
   var SHORT_ACTIONS = { loginEmail: 20000, logout: 15000, ping: 15000, pkLogin: 20000, pkLoginOptions: 15000 };
-  var LONG_ACTIONS = { payrollRun: 300000, payrollFiles: 330000, exportPayroll: 120000, payrollSetup: 120000, staffing: 120000, staffingRefresh: 180000, lcMonitor: 300000, lcScan: 120000, lcDashboard: 90000, lcApproveSeeds: 120000, lcDecide: 90000, autoDraft: 240000, autoApprove: 240000, autoBoard: 90000 };
+  var LONG_ACTIONS = { payrollRun: 300000, payrollFiles: 330000, exportPayroll: 120000, payrollSetup: 120000, staffing: 120000, staffingRefresh: 180000, lcMonitor: 300000, lcScan: 120000, lcDashboard: 90000, lcApproveSeeds: 120000, lcDecide: 90000, autoDraft: 240000, autoApprove: 240000, autoBoard: 90000, claimRunGenerate: 120000, claimCimb: 90000, payUpload: 120000, payRuns: 60000 };
 
   /** Mod PWA (nara.sofwah.my/hr): panggil API JSON Apps Script terus dengan fetch, tanpa iframe. */
   var PWA = !!window.NARA_API;
@@ -4482,7 +4513,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<button class="btn block" type="submit">Submit claim</button></form></section>';
     var list = d.senarai.length ? d.senarai.map(function (c) {
       return '<div class="li"><div class="grow"><div style="font-weight:600">' + h(c.jenis) + ' · ' + rm(c.amaun) + '</div><div class="muted">' + h(c.tarikh) +
-        (c.bayar ? ' · paid ' + h(c.bayar) : '') + '</div>' + (c.semakan ? '<div class="err">' + h(c.semakan) + '</div>' : '') + '</div>' +
+        (c.bayar ? ' · paid ' + h(c.bayar) : c.status === 'Lulus' ? ' · paid on the 15th, separate from salary' : '') + '</div>' + (c.semakan ? '<div class="err">' + h(c.semakan) + '</div>' : '') + '</div>' +
         '<span class="chip ' + chipFor(c.status) + '">' + h(tr(c.status)) + '</span></div>';
     }).join('') : '<div class="empty">No claims yet.</div>';
     setTimeout(function () {
@@ -4774,7 +4805,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     { k: 'rating', l: 'Staff rating', d: 'Skills that shape the roster', c: 'violet', hr: true, i: 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z' },
     { k: 'cb', l: 'Comp & Benefits', d: 'Benefits and growth, by eligibility', c: 'ember', hr: true, i: 'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7zM12 7c1.5-3 5-3.5 5-1.5S14 7 12 7z' },
     { k: 'cutiumum', l: 'Public holidays', d: 'Company’s 11 days, open or closed', c: 'sky', hr: true, i: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M12 11.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z' },
-    { k: 'payroll', l: 'Payroll', d: 'Statutory pay and payslips', c: 'slate', hr: true, i: 'M3 7h18v11H3zM3 11h18M7 15h3' },
+    { k: 'payroll', l: 'Payroll', d: 'Generate, approve, bank file, payslips, claims on the 15th', c: 'slate', hr: true, i: 'M3 7h18v11H3zM3 11h18M7 15h3',
+      grp: [['payGen', 'Generate'], ['payAlw', 'Allowances'], ['payDed', 'Deductions'], ['payApr', 'Approve'], ['payRej', 'Rejected'], ['payUnl', 'Unlock'], ['payUp', 'Payroll Upload'], ['payClm', 'Claims (15th)']] },
     { k: 'pematuhan', l: 'Compliance', d: 'Labour law checks', c: 'ember', hr: true, i: 'M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6zM9 12l2 2 4-4' }
   ];
   function urusMods() { return URUS.filter(function (u) { return !u.hr || isHR(); }); }
@@ -4841,11 +4873,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     setMain('<div class="mod-hub hub2' + (mod ? ' behind' : '') + '">' + quick + '<div id="hub-dash">' + (S.dashHtml || '<section class="card">' + SKEL + '</section><section class="card">' + SKEL + '</section>') + '</div>' +
       '<div class="hub-all" id="hub-all"><h2 class="hub-h">All modules</h2>' + groups + '</div></div>' + win);
     document.documentElement.classList.toggle('modal-open', !!mod);
+    var stOn = document.querySelector('.subtabs .on'); if (stOn) { var stP = stOn.parentNode; stP.scrollLeft = Math.max(0, stOn.offsetLeft - (stP.clientWidth - stOn.offsetWidth) / 2); }
     sideSync();
     if (!mod) { uRingkasan(); return; }
     var fn = { ringkasan: uRingkasan, liputan: uLiputan, kelulusan: uKelulusan, jadual: uJadual, tugasan: uTugasan,
       lvApply: function () { bhPick('lv'); }, lvStatus: uLvStatus, lvTypes: uLvTypes, lvPending: function () { uKelulusan('cuti'); },
       empReq: uEmpReq, empDir: uEmpDir, empNext: uEmpNext,
+      payGen: uPayGen, payAlw: function () { uPayAdj('elaun'); }, payDed: function () { uPayAdj('potong'); }, payApr: function () { uPayQueue('apr'); }, payRej: function () { uPayQueue('rej'); },
+      payUnl: function () { uPayQueue('unl'); }, payUp: uPayUp, payClm: uPayClm,
       clApply: function () { bhPick('cl'); }, clStatus: uClStatus, clPending: function () { uKelulusan('tuntutan'); }, kalendar: uKalendar,
       kehadiran: uKehadiran, staffing: uStaffing, rekod: uRekod, akses: uAkses, notis: uNotis, payroll: uPayroll, pematuhan: uPematuhan, cutiumum: uCutiUmum, qr: uQr, cb: uCb, rating: uRating, swap: uSwap, logbook: uLog, pulse: uPulse, auto: uAuto, kudos: uKudos }[S.urus];
     fn();
@@ -7437,18 +7472,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (inp) inp.value = d.bulan;
     var j = d.jumlah;
     var tiles = [
-      ['Staf', j.staf, d.status], ['Gross pay', rm(j.kasar), 'tuntutan ' + rm(j.tuntutan)], ['Gaji bersih', rm(j.bersih), 'for the bank file'],
-      ['KWSP', rm(j.kwspPekerja + j.kwspMajikan), 'pekerja ' + rm(j.kwspPekerja) + ' · majikan ' + rm(j.kwspMajikan)],
-      ['PERKESO + SIP', rm(j.perkesoPekerja + j.perkesoMajikan + j.sipPekerja + j.sipMajikan), 'majikan ' + rm(j.perkesoMajikan + j.sipMajikan)],
-      ['PCB', rm(j.pcb), 'zakat ' + rm(j.zakat)], ['Employer cost', rm(j.kos), 'incl. HRD levy ' + rm(j.hrd)], ['Amaran', j.amaran, 'staff need review']
+      ['Staff', j.staf, PST[d.status] || d.status], ['Gross pay', rm(j.kasar), j.tuntutan ? 'claims ' + rm(j.tuntutan) : 'claims paid on the 15th'], ['Net pay', rm(j.bersih), 'for the bank file'],
+      ['EPF (KWSP)', rm(j.kwspPekerja + j.kwspMajikan), 'employee ' + rm(j.kwspPekerja) + ' · employer ' + rm(j.kwspMajikan)],
+      ['SOCSO + EIS', rm(j.perkesoPekerja + j.perkesoMajikan + j.sipPekerja + j.sipMajikan), 'employer ' + rm(j.perkesoMajikan + j.sipMajikan)],
+      ['PCB', rm(j.pcb), 'zakat ' + rm(j.zakat)], ['Employer cost', rm(j.kos), 'incl. HRD levy ' + rm(j.hrd)], ['Warnings', j.amaran, 'staff need review']
     ].map(function (x) { return '<div class="tile"><span class="eyebrow">' + h(x[0]) + '</span><b style="font-size:20px">' + h(x[1]) + '</b><span class="muted">' + h(x[2]) + '</span></div>'; }).join('');
     var act = '';
-    if (d.status === 'Draf') act = '<button class="btn small" data-act="payConfirm">Confirm payroll</button><button class="btn ghost small" data-act="payRun">Recalculate</button>';
-    else if (d.status === 'Disahkan') act = '<button class="btn small" data-act="payCimb">CIMB bulk payment file</button><button class="btn ghost small" data-act="payFiles">Generate payslips & submission files</button><button class="btn green small" data-act="payPaid">Mark paid</button><button class="btn ghost small" data-act="payReopen">Reopen</button>';
+    if (d.status === 'Draf') act = '<button class="btn small" data-act="payGoTab" data-v="payApr">Go to Approve</button>';
+    else if (d.status === 'Ditolak') act = '';
+    else if (d.status === 'Disahkan') act = '<button class="btn small" data-act="payCimb">CIMB bulk payment file</button><button class="btn ghost small" data-act="payFiles">Generate payslips & submission files</button><button class="btn green small" data-act="payPaid">Mark paid</button><button class="btn ghost small" data-act="payGoTab" data-v="payUnl">Unlock</button>';
     else act = '<button class="btn ghost small" data-act="payCimb">CIMB bulk payment file</button><button class="btn ghost small" data-act="payFiles">Regenerate slips & files</button>';
     var notes = [];
     if (d.missing && d.missing.length) notes.push('Not in Staff Salary (not processed): ' + d.missing.join(', '));
-    if (d.draf && d.draf.length) notes.push('Earlier months still Draft (PCB YTD incomplete): ' + d.draf.join(', '));
+    if (d.draf && d.draf.length) notes.push('Earlier months not approved yet (PCB year-to-date incomplete): ' + d.draf.join(', '));
+    if (d.stale) notes.push('Allowances or deductions changed after this was generated. Generate again so they are included.');
+    if (d.keputusan && d.status === 'Ditolak') notes.push('Rejected by ' + d.keputusan.oleh + ': ' + d.keputusan.catatan + '. Fix it, then Generate again.');
     var rows = d.rows.map(function (r) {
       return '<tr><td class="name">' + h(r.nama) + '<div class="muted" style="font-weight:400">' + h(r.id) + ' · ' + h(r.cawangan) + '</div></td>' +
         '<td>' + h(r.hadir) + '/' + h(r.dijadual) + (Number(r.ot) ? '<div class="muted">OT ' + h(r.ot) + 'j</div>' : '') + (Number(r.upl) + Number(r.tidakHadir) ? '<div class="muted">UPL/absen ' + (Number(r.upl) + Number(r.tidakHadir)) + '</div>' : '') + '</td>' +
@@ -7456,7 +7494,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<td><b>' + rm(r.bersih + 0) + '</b>' + (r.tuntutan ? '<div class="muted">incl. claims ' + rm(r.tuntutan) + '</div>' : '') + '</td>' +
         '<td class="semakan">' + h(r.amaran) + '</td><td><button class="btn ghost small" data-act="paySlip" data-id="' + h(r.id) + '">Slip</button></td></tr>';
     }).join('');
-    $('pay-body').innerHTML = '<section class="card"><div class="between wrap"><div><h2 style="font-size:17px">' + h(d.label) + '</h2><div class="muted">Status ' + h(tr(d.status)) + (d.dijana ? ' · run ' + h(d.dijana) + ' by ' + h(d.oleh) : '') + (d.tarikhBayar ? ' · paid ' + h(d.tarikhBayar) : '') + '</div></div><div class="row wrap">' + act + '</div></div>' +
+    $('pay-body').innerHTML = '<section class="card"><div class="between wrap"><div><h2 style="font-size:17px">' + h(d.label) + '</h2><div class="muted">' + h(PST[d.status] || d.status) + (d.dijana ? ' · generated ' + h(d.dijana) + ' by ' + h(d.oleh) : '') + (d.keputusan && d.status !== 'Ditolak' ? ' · ' + h({ 'Diluluskan oleh': 'approved by', 'Dibuka semula oleh': 'unlocked by' }[d.keputusan.tajuk] || d.keputusan.tajuk) + ' ' + h(d.keputusan.oleh) : '') + (d.tarikhBayar ? ' · paid ' + h(d.tarikhBayar) : '') + '</div></div><div class="row wrap">' + act + '</div></div>' +
       (notes.length ? '<div class="err">' + notes.map(h).join('<br>') + '</div>' : '') +
       '<div class="tiles">' + tiles + '</div><div id="pay-files"></div>' +
       '<div class="table-box"><table><thead><tr><th>Staff</th><th>Present</th><th>Gross</th><th>Deductions</th><th>Net</th><th>Warnings</th><th></th></tr></thead><tbody>' + (rows || '<tr><td colspan="7" class="empty">No staff processed.</td></tr>') + '</tbody></table></div></section>';
@@ -7914,9 +7952,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     payOpen: function (el) { loadPayMonth(el.dataset.v); },
     payRun: function (el) {
       var bulan = (document.querySelector('[data-act=payMonth]') || {}).value || S.payMonth;
-      if (!window.confirm('Run payroll ' + bulan + ' from Monthly Summary, Attendance, Claims and Adjustments?')) return;
+      if (!window.confirm('Generate payroll ' + monTitle(bulan) + ' from Monthly Summary, Attendance, allowances and deductions? Claims are paid separately on the 15th.')) return;
       busy(el, true, 'Calculating…');
-      call('payrollRun', { bulan: bulan }).then(function (d) { uPayroll(); toast('Payroll ' + bulan + ' processed: ' + d.jumlah.staf + ' staff, ' + d.jumlah.amaran + ' warnings.'); })
+      call('payrollRun', { bulan: bulan }).then(function (d) { S.payMonth = bulan; if (S.urus === 'payGen') uPayGen(); else uPayroll(); toast('Payroll ' + monTitle(bulan) + ' generated: ' + d.jumlah.staf + ' staff, ' + d.jumlah.amaran + ' warnings. Next: Approve.'); })
         .catch(function (e) { busy(el, false); fail(e); });
     },
     payCheck: function (el) {
@@ -9441,9 +9479,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var skip = r.skip.length ? '<div class="cb-skip"><span class="eyebrow">Not in the file · fix in NARA Payroll › Gaji Staf, or pay manually</span>' + r.skip.map(function (s) {
       return '<div class="cb-sk"><span><b>' + h(titleCase(s.nama)) + '</b><small>' + h(s.id) + ' · ' + h(s.sebab) + '</small></span><b>' + rm(s.rm) + '</b></div>';
     }).join('') + '</div>' : '';
-    modal('CIMB bulk payment · ' + h(S.payMonth), '<div class="cb">' +
+    modal(r.tuntutan ? 'CIMB claims payment · ' + monTitle(S.clmMonth) : 'CIMB bulk payment · ' + h(S.payMonth), '<div class="cb">' +
       '<div class="cb-hero' + (okAll ? ' ok' : '') + '"><span class="eyebrow">Amount to approve in CIMB</span><b>' + rm(k.rm) + '</b><span>' + k.staf + ' payments · reference ' + h(r.rujukan) + '</span></div>' +
-      '<div class="cb-chk"><span class="' + (Math.abs(k.bezaRm) < 0.005 ? 'y' : 'n') + '">' + (Math.abs(k.bezaRm) < 0.005 ? 'Matches payroll net pay ' + rm(k.payrollRm) : rm(k.bezaRm) + ' of ' + rm(k.payrollRm) + ' is not in the file') + '</span>' +
+      '<div class="cb-chk"><span class="' + (Math.abs(k.bezaRm) < 0.005 ? 'y' : 'n') + '">' + (Math.abs(k.bezaRm) < 0.005 ? (r.tuntutan ? 'Matches the claims total ' : 'Matches payroll net pay ') + rm(k.payrollRm) : rm(k.bezaRm) + ' of ' + rm(k.payrollRm) + ' is not in the file') + '</span>' +
       '<span class="' + (r.orgKod ? 'y' : 'n') + '">' + (r.orgKod ? 'Organisation Code is set' : 'Organisation Code not received yet: add it in NARA Payroll › Parameter') + '</span>' +
       (r.status === 'Dibayar' ? '<span class="n">This month is already marked Paid. Do not upload it again.</span>' : '') + '</div>' +
       (banks ? '<div class="cb-banks"><span class="eyebrow">By bank</span>' + banks + '</div>' : '') + skip +
@@ -9992,6 +10030,258 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       call('empEdit', { id: d.asas.id, ubah: efValues(f) }).then(function (r) { toast(r.mesej); closeModal(); S.empBoard = null; if (S.urus === 'empDir') uEmpDir(); })
         .catch(function (e) { busy(btn, false); fail(e); });
     }
+  });
+
+  /* ======================= Payroll gaya QuickHR (NARA HR 1.8.0) =======================
+     Generate · Allowances · Deductions · Approve · Rejected · Unlock · Payroll Upload · Claims (15th).
+     Tuntutan dibayar berasingan pada 15hb, tidak dalam slip gaji (arahan CEO 16/12/2026). */
+  var PST = { Draf: 'Waiting approval', Disahkan: 'Approved', Dibayar: 'Paid', Ditolak: 'Rejected' };
+  var PCH = { Draf: 'orange', Disahkan: 'violet', Dibayar: 'green', Ditolak: 'red' };
+  function pstChip(s) { return s ? '<span class="chip ' + (PCH[s] || '') + '">' + h(PST[s] || s) + '</span>' : '<span class="chip">Not generated</span>'; }
+  function payMon() { if (!S.payMonth) { var t = today(); S.payMonth = monShift(ymd(t).slice(0, 7), -1); } return S.payMonth; }
+  function clmMon() { if (!S.clmMonth) { var t = today(), k = ymd(t).slice(0, 7); S.clmMonth = t.getDate() > 15 ? monShift(k, 1) : k; } return S.clmMonth; }
+  function payNav(cur, act) {
+    return '<div class="pq-nav"><button class="icon-btn" data-act="' + act + '" data-v="-1" aria-label="Previous month">' + svg('M15 6l-6 6 6 6') + '</button>' +
+      '<b>' + h(monTitle(cur)) + '</b><button class="icon-btn" data-act="' + act + '" data-v="1" aria-label="Next month">' + svg('M9 6l6 6-6 6') + '</button></div>';
+  }
+  function payGo(v) { S.urus = v; S.subLast = S.subLast || {}; S.subLast.payroll = v; loadUrus(); }
+  function payPicker(cb) {
+    if (S.staffPick) return cb(S.staffPick);
+    call('staffPicker').then(function (l) { l.sort(function (a, b) { return (a.cawangan + a.nama).localeCompare(b.cawangan + b.nama); }); S.staffPick = l; cb(l); }).catch(urusErr);
+  }
+  /* ---------- Allowances / Deductions ---------- */
+  function uPayAdj(kump) {
+    var bulan = payMon();
+    urusBody('<div class="card">' + SKEL + '</div>');
+    Promise.all([call('payAdj', { bulan: bulan }), new Promise(function (r) { payPicker(r); })]).then(function (res) {
+      var d = res[0], staff = res[1]; S.payAdj = d;
+      var mine = d.rows.filter(function (r) { return r.kumpulan === kump; }), types = d.jenis[kump], el = kump === 'elaun';
+      var tot = mine.reduce(function (a, r) { return a + r.rm; }, 0), lock = d.locked;
+      var flags = function (r) { return el ? [r.kwsp ? 'EPF' : '', r.perkeso ? 'SOCSO' : '', r.pcb ? 'PCB' : ''].filter(String).join(' · ') || 'Not statutory' : '-'; };
+      var rows = mine.map(function (r) {
+        return '<tr><td><b>' + h(r.nama || r.id) + '</b><small>' + h(r.id) + ' · ' + h(r.cawangan) + '</small></td><td>' + h(r.label) + '</td><td class="num"><b>' + rm(r.rm) + '</b></td>' +
+          (el ? '<td>' + h(flags(r)) + '</td>' : '') + '<td>' + h(r.catatan || '') + '<small>' + h(r.oleh) + '</small></td>' +
+          '<td>' + (lock ? '' : '<button class="btn ghost small" data-act="payAdjDel" data-row="' + r.row + '" data-id="' + h(r.id) + '" aria-label="Remove">Remove</button>') + '</td></tr>';
+      }).join('');
+      var cards = mine.map(function (r) {
+        return '<div class="st-c"><div class="between"><b>' + h(r.nama || r.id) + '</b><b>' + rm(r.rm) + '</b></div><small>' + h(r.label) + ' · ' + h(r.cawangan) + (el ? ' · ' + h(flags(r)) : '') + '</small>' +
+          (r.catatan ? '<small>' + h(r.catatan) + '</small>' : '') + (lock ? '' : '<button class="btn ghost small" data-act="payAdjDel" data-row="' + r.row + '" data-id="' + h(r.id) + '">Remove</button>') + '</div>';
+      }).join('');
+      var form = lock ? '<div class="pq-lock">' + svg('M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z') + '<span><b>Payroll ' + h(monTitle(bulan)) + ' is ' + (lock === 'Dibayar' ? 'paid' : 'approved') + '.</b> ' +
+          (lock === 'Dibayar' ? 'Add corrections to next month.' : 'Unlock it to change ' + (el ? 'allowances' : 'deductions') + '.') + '</span>' + (lock === 'Dibayar' ? '' : '<button class="btn ghost small" data-act="payGoTab" data-v="payUnl">Unlock</button>') + '</div>'
+        : '<form class="pq-form" data-form="payAdjAdd" data-k="' + kump + '"><div class="pq-grid">' +
+          '<label class="span2">Staff<select name="id" required><option value="">Choose a staff member</option>' + staff.map(function (s) { return '<option value="' + h(s.id) + '">' + h(titleCase(s.nama)) + ' · ' + h(s.cawangan) + ' · ' + h(s.id) + '</option>'; }).join('') + '</select></label>' +
+          '<label>Type<select name="jenis" data-pq="type">' + types.map(function (t) { return '<option value="' + h(t.k) + '">' + h(t.l) + '</option>'; }).join('') + '</select></label>' +
+          '<label>Amount (RM)<input name="rm" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal" required></label>' +
+          '<label class="span2">Note<input name="catatan" maxlength="120" placeholder="' + (el ? 'e.g. Best branch December, Raya bonus' : 'e.g. Uniform replacement, advance 1 of 3') + '"></label></div>' +
+          (el ? '<div class="pq-flags" id="pq-flags">' + ['kwsp', 'perkeso', 'pcb'].map(function (f, i) { return '<label><input type="checkbox" name="' + f + '"' + (types[0].d[i] ? ' checked' : '') + '> ' + ['EPF', 'SOCSO', 'PCB'][i] + '</label>'; }).join('') +
+            '<small>Ticks follow the type. Change only if Finance says so.</small></div>' : '') +
+          '<button class="btn block" type="submit">Add ' + (el ? 'allowance' : 'deduction') + '</button></form>';
+      urusBody('<section class="card"><div class="st-top">' + payNav(bulan, 'payMonNav') + '<div class="st-tools">' + pstChip(d.status) + '<button class="btn ghost small" data-act="payGoTab" data-v="payUp">Upload a file</button></div></div>' +
+        (d.stale ? '<div class="pq-warn">' + svg('M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z') + '<span>Changed after payroll was generated. <b>Generate again</b> so these amounts are included.</span><button class="btn small" data-act="payGoTab" data-v="payGen">Generate</button></div>' : '') +
+        form + '</section>' +
+        '<section class="card st-card"><div class="st-top"><b>' + mine.length + ' ' + (el ? 'allowance' : 'deduction') + (mine.length === 1 ? '' : 's') + ' · ' + rm(tot) + '</b></div>' +
+        (mine.length ? '<div class="st-wrap"><table class="st-tbl"><thead><tr><th>Staff</th><th>Type</th><th class="num">Amount</th>' + (el ? '<th>Statutory</th>' : '') + '<th>Note</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div><div class="st-cards">' + cards + '</div>'
+          : '<div class="empty">None for ' + h(monTitle(bulan)) + ' yet.' + (el ? ' Fixed monthly allowances are set per staff in NARA Payroll › Gaji Staf.' : '') + '</div>') +
+        '<p class="hint">' + (el ? 'One-off allowance, bonus and arrears for this month only. They show on the payslip.' : 'Deductions and salary advances for this month only. Statutory EPF, SOCSO, EIS and PCB are calculated automatically.') + '</p></section>');
+    }).catch(urusErr);
+  }
+  /* ---------- Generate ---------- */
+  function uPayGen() {
+    call('payrollStatus').then(function (st) {
+      S.data.payStatus = st;
+      if (!st.setup) { uPayroll(); return; }
+      var bulan = payMon(), m = st.months.filter(function (x) { return x.bulan === bulan; })[0];
+      urusBody('<section class="card"><div class="st-top">' + payNav(bulan, 'payMonNav') + '<div class="st-tools">' + pstChip(m && m.status) +
+        (!m || m.status === 'Draf' || m.status === 'Ditolak' ? '<button class="btn small" data-act="payRun">' + (m ? 'Generate again' : 'Generate payroll') + '</button>' : '') +
+        '<button class="btn ghost small" data-act="payCheck">Check staff data</button><a class="btn ghost small" href="' + h(st.url) + '" target="_blank" rel="noopener">Open NARA Payroll file</a></div></div>' +
+        '<ol class="pq-flow">' + ['Generate', 'Allowances & deductions', 'Approve', 'Bank file & payslips', 'Mark paid'].map(function (x, i) {
+          var done = m && (i === 0 || (i === 2 && /Disahkan|Dibayar/.test(m.status)) || (i >= 3 && m.status === 'Dibayar') || i === 1);
+          return '<li class="' + (done ? 'on' : '') + '"><i>' + (i + 1) + '</i>' + h(x) + '</li>';
+        }).join('') + '</ol>' +
+        (m ? '' : '<p class="muted">Payroll for ' + h(monTitle(bulan)) + ' is not generated yet. Add one-off allowances and deductions first, then Generate. Claims are paid separately on the 15th.</p>') + '</section>' +
+        '<div id="pay-body"></div>' +
+        '<section class="card"><span class="eyebrow">All months</span><div class="list">' + (st.months.map(function (x) {
+          return '<div class="li"><div><div style="font-weight:600">' + h(monTitle(x.bulan)) + '</div><div class="muted">' + h(x.staf) + ' staff · net ' + rm(x.bersih) + '</div></div><div class="row">' + pstChip(x.status) +
+            '<button class="btn ghost small" data-act="payOpen" data-v="' + h(x.bulan) + '">Open</button></div></div>';
+        }).join('') || '<div class="empty">None yet.</div>') + '</div></section>');
+      if (m) loadPayMonth(bulan);
+    }).catch(urusErr);
+  }
+  /* ---------- Approve / Rejected / Unlock ---------- */
+  function pqRunCard(x, kind, mode) {
+    var claim = kind === 'tuntutan', key = kind + '|' + x.bulan;
+    var nums = claim ? '<div class="pq-nums"><span><small>Staff</small><b>' + x.staf + '</b></span><span><small>Claims</small><b>' + x.bil + '</b></span><span><small>To pay</small><b>' + rm(x.jumlah) + '</b></span><span><small>Pay date</small><b>' + h(x.tarikhBayar || '15th') + '</b></span></div>'
+      : '<div class="pq-nums"><span><small>Staff</small><b>' + x.staf + '</b></span><span><small>Gross</small><b>' + rm(x.kasar) + '</b></span><span><small>Net to bank</small><b>' + rm(x.bersih) + '</b></span><span><small>Employer cost</small><b>' + rm(x.kos) + '</b></span></div>';
+    var act = '';
+    if (mode === 'apr') act = '<input class="er-note" id="pqn-' + h(key) + '" placeholder="Reason (needed if you reject)"><div class="row"><button class="btn dark small grow" data-act="payDecide" data-k="' + h(key) + '" data-v="Lulus">Approve</button><button class="btn ghost small grow" data-act="payDecide" data-k="' + h(key) + '" data-v="Tolak">Reject</button>' +
+      '<button class="btn ghost small" data-act="pqView" data-k="' + h(key) + '">View</button></div>';
+    else if (mode === 'rej') act = '<div class="row"><button class="btn small" data-act="pqView" data-k="' + h(key) + '">Fix and generate again</button></div>';
+    else if (mode === 'unl') act = x.status === 'Disahkan' ? '<input class="er-note" id="pqn-' + h(key) + '" placeholder="Reason for unlocking (required)"><div class="row"><button class="btn ghost small" data-act="payUnlock" data-k="' + h(key) + '">' + svg('M7 11V7a5 5 0 0 1 9.9-1M5 11h14v10H5z') + ' Unlock</button></div>'
+      : '<small class="muted">Paid ' + h(x.tarikhBayar || '') + '. Paid runs stay locked; put corrections in the next month.</small>';
+    return '<section class="card pq-run"><div class="between"><div><span class="eyebrow">' + (claim ? 'Claims paid on ' + h(x.tarikhBayar || 'the 15th') : 'Salary') + '</span><b class="pq-t">' + h(monTitle(x.bulan)) + '</b>' +
+      '<small class="muted">Generated ' + h(x.dijana) + (x.oleh ? ' by ' + h(x.oleh) : '') + (!claim && x.amaran ? ' · <span class="pq-am">' + x.amaran + ' warning' + (x.amaran > 1 ? 's' : '') + '</span>' : '') + '</small></div>' + pstChip(x.status) + '</div>' + nums +
+      (x.keputusan ? '<div class="pq-dec ' + (x.status === 'Ditolak' ? 'bad' : '') + '"><b>' + h({ 'Diluluskan oleh': 'Approved by', 'Ditolak oleh': 'Rejected by', 'Dibuka semula oleh': 'Unlocked by' }[x.keputusan.tajuk] || x.keputusan.tajuk) + '</b> ' + h(x.keputusan.oleh) + (x.keputusan.catatan ? '<br>' + h(x.keputusan.catatan) : '') + '</div>' : '') + act + '</section>';
+  }
+  function uPayQueue(mode) {
+    urusBody('<div class="card">' + SKEL + '</div>');
+    call('payRuns').then(function (d) {
+      S.payRuns = d;
+      var want = { apr: ['Draf'], rej: ['Ditolak'], unl: ['Disahkan', 'Dibayar'] }[mode];
+      var g = d.gaji.filter(function (x) { return want.indexOf(x.status) >= 0; }), c = d.tuntutan.filter(function (x) { return want.indexOf(x.status) >= 0; });
+      if (mode === 'unl') { g = g.slice(0, 6); c = c.slice(0, 6); }
+      var intro = { apr: 'Check the totals and warnings, then approve. Approved runs are locked for the bank file and payslips.', rej: 'Rejected runs go back to HR. Fix the data, then generate again.', unl: 'Unlock an approved run to change it. Every unlock is logged with the reason.' }[mode];
+      var empty = { apr: 'Nothing waiting for approval.', rej: 'No rejected runs.', unl: 'No approved or paid runs yet.' }[mode];
+      urusBody('<p class="hint" style="margin:0 0 10px">' + intro + '</p>' +
+        '<span class="eyebrow">Salary payroll</span>' + (g.length ? g.map(function (x) { return pqRunCard(x, 'gaji', mode); }).join('') : '<div class="card"><div class="empty">' + empty + '</div></div>') +
+        '<span class="eyebrow" style="margin-top:14px">Claims (15th)</span>' + (c.length ? c.map(function (x) { return pqRunCard(x, 'tuntutan', mode); }).join('') : '<div class="card"><div class="empty">' + empty + '</div></div>'));
+    }).catch(urusErr);
+  }
+  /* ---------- Payroll Upload ---------- */
+  function csvParse(t) {
+    t = String(t || '').replace(/^﻿/, '');
+    var first = t.split(/\r?\n/)[0] || '', sep = first.indexOf(',') < 0 && first.indexOf(';') >= 0 ? ';' : first.indexOf(',') < 0 && first.indexOf('\t') >= 0 ? '\t' : ',';
+    var rows = [], row = [], f = '', q = false;
+    for (var i = 0; i < t.length; i++) {
+      var ch = t[i];
+      if (q) { if (ch === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === sep) { row.push(f); f = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+      else f += ch;
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (c) { return String(c).trim(); }); });
+  }
+  function csvRowsToAdj(rows) {
+    if (!rows.length) return [];
+    var hd = rows[0].map(function (x) { return String(x).trim().toLowerCase(); }), col = function (re) { for (var i = 0; i < hd.length; i++) if (re.test(hd[i])) return i; return -1; };
+    var c = { id: col(/staff id|id staf|^id$/), jenis: col(/type|jenis/), rm: col(/amount|amaun|rm/), cat: col(/note|catatan|remark/), kwsp: col(/epf|kwsp/), perkeso: col(/socso|perkeso/), pcb: col(/pcb|tax/) };
+    if (c.id < 0 || c.jenis < 0 || c.rm < 0) throw new Error('The first row must have the columns Staff ID, Type and Amount. Download the template.');
+    return rows.slice(1).map(function (r) {
+      var g = function (k) { return c[k] >= 0 ? String(r[c[k]] || '').trim() : ''; };
+      return { id: g('id'), jenis: g('jenis'), rm: g('rm'), catatan: g('cat'), kwsp: g('kwsp'), perkeso: g('perkeso'), pcb: g('pcb') };
+    });
+  }
+  function uPayUp() {
+    var bulan = payMon(), u = S.payUp && S.payUp.bulan === bulan ? S.payUp : null;
+    var prev = u && u.res ? (function (r) {
+      return '<section class="card st-card"><div class="st-top"><b>' + h(u.nama) + ' · ' + r.semak.length + ' rows</b><div class="st-tools">' +
+        '<span class="chip green">' + r.sah + ' ready</span>' + (r.salah ? '<span class="chip red">' + r.salah + ' with errors</span>' : '') + '</div></div>' +
+        '<div class="pq-nums"><span><small>Allowances</small><b>' + rm(r.elaun) + '</b></span><span><small>Deductions</small><b>' + rm(r.potong) + '</b></span></div>' +
+        '<div class="st-wrap"><table class="st-tbl"><thead><tr><th class="num">Row</th><th>Staff</th><th>Type</th><th class="num">Amount</th><th>Check</th></tr></thead><tbody>' + r.semak.map(function (x) {
+          return '<tr' + (x.err ? ' class="pq-bad"' : '') + '><td class="num">' + x.baris + '</td><td><b>' + h(x.nama || x.id) + '</b><small>' + h(x.id) + '</small></td><td>' + h(x.jenis) + '</td><td class="num">' + (x.rm ? rm(x.rm) : '') + '</td><td>' + (x.err ? h(x.err) : '<span class="chip green">OK</span>') + '</td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<div class="st-cards">' + r.semak.map(function (x) { return '<div class="st-c' + (x.err ? ' pq-bad' : '') + '"><div class="between"><b>' + x.baris + '. ' + h(x.nama || x.id) + '</b><b>' + (x.rm ? rm(x.rm) : '') + '</b></div><small>' + h(x.jenis) + '</small>' + (x.err ? '<small class="pq-am">' + h(x.err) + '</small>' : '') + '</div>'; }).join('') + '</div>' +
+        (r.salah ? '<p class="hint">Fix the rows with errors in your file and choose it again. Nothing is saved until every row is OK.</p>' : '<button class="btn block" data-act="payUpSave">Save ' + r.sah + ' rows to ' + h(monTitle(bulan)) + '</button>') + '</section>';
+    })(u.res) : '';
+    urusBody('<section class="card"><div class="st-top">' + payNav(bulan, 'payMonNav') + '<div class="st-tools"><button class="btn ghost small" data-act="payUpTpl">Download template (CSV)</button></div></div>' +
+      '<p class="muted">Add many one-off allowances, bonuses and deductions at once. Fill the template in Excel or Google Sheets, save as CSV, then choose it here. The app checks every row before saving.</p>' +
+      '<label class="pq-drop"><input type="file" id="pq-file" accept=".csv,text/csv">' + svg('M12 16V4M7 9l5-5 5 5M4 20h16') + '<b>Choose CSV file</b><small>Columns: Staff ID, Type, Amount (RM), Note. Optional: EPF, SOCSO, PCB (Ya or Tidak).</small></label>' +
+      '<p class="hint">Types: One-off allowance, Bonus, Arrears, Deduction, Salary advance. An approved or paid month cannot take uploads.</p></section>' + prev);
+    var fi = $('pq-file');
+    if (fi) fi.onchange = function () {
+      var file = fi.files && fi.files[0]; if (!file) return;
+      if (file.size > 500000) { toast('That file is too big. Keep it under 500 KB.', true); return; }
+      var rd = new FileReader();
+      rd.onload = function () {
+        var rows;
+        try { rows = csvRowsToAdj(csvParse(rd.result)); } catch (e) { fail(e); return; }
+        if (!rows.length) { toast('No rows found under the header.', true); return; }
+        toast('Checking ' + rows.length + ' rows…');
+        call('payUpload', { bulan: bulan, rows: rows, simpan: false }).then(function (r) { S.payUp = { bulan: bulan, nama: file.name, rows: rows, res: r }; uPayUp(); }).catch(fail);
+      };
+      rd.readAsText(file);
+    };
+  }
+  /* ---------- Claims (15th) ---------- */
+  function uPayClm() {
+    var bulan = clmMon();
+    urusBody('<div class="card">' + SKEL + '</div>');
+    call('claimRun', { bulan: bulan }).then(function (d) {
+      S.clm = d;
+      var st = d.status, act = '';
+      if (!st || st === 'Ditolak' || st === 'Draf') act += '<button class="btn small" data-act="clmGen">' + (st ? 'Generate again' : 'Generate claims run') + '</button>';
+      if (st === 'Draf') act += '<button class="btn ghost small" data-act="payGoTab" data-v="payApr">Go to Approve</button>';
+      if (st === 'Disahkan') act += '<button class="btn small" data-act="clmCimb">CIMB claims file</button><button class="btn green small" data-act="clmPaid">Mark paid</button><button class="btn ghost small" data-act="payGoTab" data-v="payUnl">Unlock</button>';
+      if (st === 'Dibayar') act += '<button class="btn ghost small" data-act="clmCimb">CIMB claims file</button>';
+      var rows = d.rows.map(function (r) { return '<tr><td><b>' + h(r.nama) + '</b><small>' + h(r.id) + ' · ' + h(r.cawangan) + '</small></td><td class="num">' + r.bil + '</td><td class="num"><b>' + rm(r.rm) + '</b></td><td class="pq-det">' + h(r.butiran) + '</td></tr>'; }).join('');
+      var cards = d.rows.map(function (r) { return '<div class="st-c"><div class="between"><b>' + h(r.nama) + '</b><b>' + rm(r.rm) + '</b></div><small>' + h(r.cawangan) + ' · ' + r.bil + ' claim' + (r.bil > 1 ? 's' : '') + '</small><small>' + h(r.butiran) + '</small></div>'; }).join('');
+      urusBody('<section class="card"><div class="st-top">' + payNav(bulan, 'clmMonNav') + '<div class="st-tools">' + pstChip(st) + act + '</div></div>' +
+        '<div class="pq-nums"><span><small>Pay date</small><b>' + h(d.tarikhBayar) + '</b></span><span><small>Staff</small><b>' + d.rows.length + '</b></span><span><small>Claims</small><b>' + (d.bil || 0) + '</b></span><span><small>Total</small><b>' + rm(d.jumlah || 0) + '</b></span></div>' +
+        (d.baru && st !== 'Dibayar' ? '<div class="pq-warn">' + svg('M12 8v4M12 16h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18') + '<span><b>' + d.baru + ' approved claim' + (d.baru > 1 ? 's' : '') + ' (' + rm(d.baruRm) + ')</b> ' + (st ? 'came in after this run was generated.' + (st === 'Disahkan' ? ' They go in the next run.' : ' Generate again to include them.') : 'are waiting to be paid.') + '</span></div>' : '') +
+        (d.keputusan ? '<div class="pq-dec ' + (st === 'Ditolak' ? 'bad' : '') + '"><b>' + h({ 'Diluluskan oleh': 'Approved by', 'Ditolak oleh': 'Rejected by', 'Dibuka semula oleh': 'Unlocked by' }[d.keputusan.tajuk] || d.keputusan.tajuk) + '</b> ' + h(d.keputusan.oleh) + (d.keputusan.catatan ? '<br>' + h(d.keputusan.catatan) : '') + '</div>' : '') +
+        '<p class="hint">Approved claims are paid on their own on the 15th, not in the payslip. The run takes every approved, unpaid claim when you generate it. Marking it paid sets each claim to Paid and tells the staff.</p></section>' +
+        (st ? '<section class="card st-card">' + (d.rows.length ? '<div class="st-wrap"><table class="st-tbl"><thead><tr><th>Staff</th><th class="num">Claims</th><th class="num">Amount</th><th>Details</th></tr></thead><tbody>' + rows + '</tbody></table></div><div class="st-cards">' + cards + '</div>' : '<div class="empty">No approved claims in this run.</div>') + '</section>' : ''));
+    }).catch(urusErr);
+  }
+  Object.assign(ACT, {
+    payOpen: function (el) { S.payMonth = el.dataset.v; uPayGen(); },
+    payMonNav: function (el) { S.payMonth = monShift(payMon(), Number(el.dataset.v)); S.payUp = null; loadUrus(); },
+    clmMonNav: function (el) { S.clmMonth = monShift(clmMon(), Number(el.dataset.v)); loadUrus(); },
+    payGoTab: function (el) { payGo(el.dataset.v); },
+    payAdjDel: function (el) {
+      if (!window.confirm('Remove this item from ' + monTitle(payMon()) + '?')) return;
+      busy(el, true);
+      call('payAdjDelete', { bulan: payMon(), row: Number(el.dataset.row), id: el.dataset.id }).then(function () { toast('Removed.'); loadUrus(); }).catch(function (e) { busy(el, false); fail(e); });
+    },
+    pqView: function (el) {
+      var k = el.dataset.k.split('|');
+      if (k[0] === 'tuntutan') { S.clmMonth = k[1]; payGo('payClm'); } else { S.payMonth = k[1]; payGo('payGen'); }
+    },
+    payDecide: function (el) {
+      var k = el.dataset.k.split('|'), ok = el.dataset.v === 'Lulus', note = ($('pqn-' + el.dataset.k) || {}).value || '';
+      if (!ok && note.trim().length < 3) { toast('Write the reason for rejecting.', true); var n = $('pqn-' + el.dataset.k); if (n) n.focus(); return; }
+      if (ok && !window.confirm('Approve ' + (k[0] === 'tuntutan' ? 'claims run ' : 'payroll ') + monTitle(k[1]) + '? It will be locked for the bank file' + (k[0] === 'tuntutan' ? '.' : ' and payslips.'))) return;
+      busy(el, true);
+      call('payDecide', { bulan: k[1], jenis: k[0], keputusan: ok ? 'Lulus' : 'Tolak', catatan: note }).then(function () { toast(ok ? 'Approved. Next: bank file, then Mark paid.' : 'Rejected. HR is notified.'); uPayQueue('apr'); })
+        .catch(function (e) { busy(el, false); fail(e); });
+    },
+    payUnlock: function (el) {
+      var k = el.dataset.k.split('|'), note = ($('pqn-' + el.dataset.k) || {}).value || '';
+      if (note.trim().length < 3) { toast('Write the reason for unlocking.', true); var n = $('pqn-' + el.dataset.k); if (n) n.focus(); return; }
+      busy(el, true);
+      call('payUnlock', { bulan: k[1], jenis: k[0], catatan: note }).then(function () { toast('Unlocked. It now waits for approval again after changes.'); uPayQueue('unl'); })
+        .catch(function (e) { busy(el, false); fail(e); });
+    },
+    payUpTpl: function () {
+      csvDl('NARA-Payroll-Upload-' + payMon() + '.csv', [['Staff ID', 'Type', 'Amount (RM)', 'Note', 'EPF', 'SOCSO', 'PCB'],
+        ['SAGJT_001', 'One-off allowance', '50.00', 'Best crew December', '', '', ''], ['SAGGN_002', 'Bonus', '200.00', 'Year-end bonus', '', '', ''],
+        ['SAGSP_003', 'Deduction', '30.00', 'Uniform replacement', '', '', ''], ['SAGKN_004', 'Salary advance', '100.00', 'Advance 1 of 3', '', '', '']]);
+    },
+    payUpSave: function (el) {
+      var u = S.payUp; if (!u) return;
+      if (!window.confirm('Save ' + u.res.sah + ' rows to ' + monTitle(u.bulan) + '?')) return;
+      busy(el, true);
+      call('payUpload', { bulan: u.bulan, rows: u.rows, simpan: true }).then(function (r) { S.payUp = null; toast(r.disimpan + ' rows saved. Generate payroll again to include them.'); payGo('payAlw'); })
+        .catch(function (e) { busy(el, false); fail(e); });
+    },
+    clmGen: function (el) {
+      busy(el, true, 'Generating…');
+      call('claimRunGenerate', { bulan: clmMon() }).then(function (d) { toast('Claims run generated: ' + d.rows.length + ' staff, ' + rm(d.jumlah) + '. Next: Approve.'); uPayClm(); }).catch(function (e) { busy(el, false); fail(e); });
+    },
+    clmCimb: function (el) {
+      busy(el, true, 'Preparing…');
+      call('claimCimb', { bulan: clmMon() }).then(function (r) { busy(el, false); S.data.cimb = r; cimbModal(r); }).catch(function (e) { busy(el, false); fail(e); });
+    },
+    clmPaid: function (el) {
+      var t = window.prompt('Payment date (yyyy-mm-dd):', (S.clm && S.clm.tarikhBayar ? S.clm.tarikhBayar.split('/').reverse().join('-') : ymd(today())));
+      if (!t) return;
+      busy(el, true);
+      call('claimRunPaid', { bulan: clmMon(), tarikh: t }).then(function () { toast('Claims marked Paid. Staff are notified.'); uPayClm(); }).catch(function (e) { busy(el, false); fail(e); });
+    }
+  });
+  Object.assign(FORMS, {
+    payAdjAdd: function (f, btn) {
+      var kump = f.dataset.k, o = { bulan: payMon(), kumpulan: kump, id: f.elements.id.value, jenis: f.elements.jenis.value, rm: f.elements.rm.value, catatan: f.elements.catatan.value };
+      if (kump === 'elaun') { o.kwsp = f.elements.kwsp.checked; o.perkeso = f.elements.perkeso.checked; o.pcb = f.elements.pcb.checked; }
+      call('payAdjAdd', o).then(function () { toast('Added to ' + monTitle(payMon()) + '.'); loadUrus(); }).catch(function (e) { busy(btn, false); fail(e); });
+    }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target; if (!t || !t.dataset || t.dataset.pq !== 'type' || !S.payAdj) return;
+    var d = S.payAdj.jenis.elaun.filter(function (x) { return x.k === t.value; })[0], box = $('pq-flags'); if (!d || !box) return;
+    ['kwsp', 'perkeso', 'pcb'].forEach(function (f, i) { var c = box.querySelector('[name=' + f + ']'); if (c) c.checked = !!d.d[i]; });
   });
 
   /* ======================= Mula ======================= */
