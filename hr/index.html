@@ -2798,6 +2798,151 @@ button.kpi:hover{transform:translateY(-2px);border-color:#CDBFFF;box-shadow:0 14
 .rp-res{margin-top:12px}.rp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
 .rp-tbl{min-width:100%;white-space:nowrap}.rp-tbl th,.rp-tbl td{white-space:nowrap}
 .rp-tbl tfoot td{font-weight:700;background:var(--cloud);border-top:2px solid var(--line)}
+
+/* ======================= NARA HR 1.10.0 (21/12/2026) ======================= */
+/* Kad pengesahan clock (gaya QuickHR) */
+.ck-ok{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.ck-badge{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--mint-soft);color:var(--mint);margin:2px 0 6px;animation:ckpop .45s cubic-bezier(.2,1.4,.4,1)}
+.ck-badge svg{width:34px;height:34px;stroke-width:2.6}
+.ck-ok.warn .ck-badge{background:#FFF4E5;color:#C26A00}
+@keyframes ckpop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.ck-eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--haze);font-weight:600}
+.ck-time{font-size:44px;line-height:1.05;font-weight:700;letter-spacing:-.03em;color:var(--slate);font-variant-numeric:tabular-nums}
+.ck-date{color:var(--ink-2);font-size:14px}
+.ck-rows{width:100%;display:flex;flex-direction:column;gap:8px;margin:14px 0 6px;text-align:left}
+.ck-r{display:flex;align-items:center;gap:12px;background:var(--cloud);border-radius:14px;padding:10px 12px}
+.ck-r>svg{width:20px;height:20px;flex:0 0 auto;color:var(--ember)}
+.ck-r span{display:flex;flex-direction:column;min-width:0;flex:1}
+.ck-r small{font-size:11px;color:var(--haze);text-transform:uppercase;letter-spacing:.05em}
+.ck-r b{font-size:14px;overflow-wrap:anywhere}.ck-r i{font-style:normal;font-size:12px;color:var(--haze)}
+.ck-map{font-size:13px;font-weight:600;color:var(--ember-ink);text-decoration:none;padding:6px 10px;border-radius:999px;background:var(--ember-soft)}
+.ck-ph img{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:0 0 auto}
+.ck-note{font-size:13px;color:var(--ink-2);margin:4px 0 12px}
+.ck-ok.warn .ck-note{color:#9A5200}
+.ma-loc{display:flex;flex-direction:column;gap:1px;margin-top:2px}
+.ma-loc span{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--haze)}
+.ma-loc svg{width:12px;height:12px;flex:0 0 auto;color:var(--ember)}
+.att-loc{display:block;font-weight:400;font-size:13px}
+
+/* Timesheet mingguan & bulanan */
+.ts-card .pq-nav b{min-width:150px;text-align:center}
+.ts-nums{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.ts-nums b.bad,.ts-t i.bad{color:var(--error)}
+.ts-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;margin-top:6px;max-height:70vh;-webkit-overflow-scrolling:touch}
+.ts-tbl{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+.ts-tbl th,.ts-tbl td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 6px;text-align:center;vertical-align:top;background:var(--paper)}
+.ts-tbl thead th{position:sticky;top:0;z-index:2;background:var(--cloud);font-weight:600}
+.ts-tbl .ts-n{position:sticky;left:0;z-index:1;text-align:left;min-width:132px;max-width:160px;background:var(--paper)}
+.ts-tbl thead .ts-n{z-index:3;background:var(--cloud)}
+.ts-n button{border:0;background:none;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;width:100%}
+.ts-n button b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ts-n small{color:var(--haze);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ts-d span{display:block;font-size:10.5px;color:var(--haze);font-weight:500;text-transform:uppercase}.ts-d b{font-size:14px}
+.ts-d.ts-wkend{background:#F8F6FF}.ts-d.ph b{color:var(--teal-ink)}.ts-d.now{box-shadow:inset 0 -3px 0 var(--ember)}
+.ts-c{min-width:86px}.ts-wrap.mon .ts-c{min-width:34px;padding:6px 2px}
+.ts-c b{display:block;font-weight:600;line-height:1.25}.ts-c em{display:block;font-style:normal;font-size:11px;color:var(--haze);white-space:nowrap}
+.ts-c small{display:block;font-size:10.5px;color:var(--ink-2)}
+.ts-kod{display:inline-block;font-style:normal;font-size:10px;color:var(--ember-ink);background:var(--ember-soft);border-radius:6px;padding:0 5px;margin-bottom:2px}
+.ts-c.k-hadir b{color:var(--slate)}.ts-c.k-lewat{background:#FFF7EC}.ts-c.k-lewat em{color:#B45E00}
+.ts-c.k-buka{background:#FFF1E6}.ts-c.k-buka b:last-of-type{color:#C25100}
+.ts-c.k-cuti{background:var(--sky-soft)}.ts-c.k-cuti b{color:#1C64B8}
+.ts-c.k-rehat{background:#FAFAFC}.ts-c.k-rehat b{color:#9AA0B5;font-weight:500}
+.ts-c.k-ph{background:var(--violet-soft)}.ts-c.k-ph b{color:var(--teal-ink)}
+.ts-c.k-absen{background:var(--error-soft)}.ts-c.k-absen b{color:var(--error)}
+.ts-c.k-jadual b{color:#9AA0B5;font-weight:500}.ts-c.k-kosong b,.ts-c.k-belum b{color:#C9CCDA}
+.ts-c.k-kerja{background:#ECFBF8}
+.ts-t{position:sticky;right:0;min-width:104px;text-align:left!important;background:var(--cloud)!important}
+.ts-t b{display:block;font-size:13px}.ts-t small{display:block;font-size:11px;color:var(--ink-2);line-height:1.35}
+.ts-f td,.ts-f th{background:var(--cloud);font-weight:600;color:var(--ink-2)}
+.ts-leg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.ts-leg span{font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+.ts-leg .k-lewat{background:#FFF7EC}.ts-leg .k-cuti{background:var(--sky-soft)}.ts-leg .k-ph{background:var(--violet-soft)}.ts-leg .k-absen{background:var(--error-soft)}.ts-leg .k-buka{background:#FFF1E6}.ts-leg .k-rehat{background:#FAFAFC}
+.ts-day tr.k-absen td{background:var(--error-soft)}.ts-day tr.k-cuti td{background:var(--sky-soft)}
+
+/* Profil staf penuh (Employee › Directory) */
+.ep-tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:12px 0;scrollbar-width:none}
+.ep-tabs button{border:0;background:none;padding:9px 12px;font-weight:600;color:var(--haze);border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
+.ep-tabs button.on{color:var(--ember-ink);border-bottom-color:var(--ember)}
+.ep-id{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.ep-id span{background:var(--cloud);border-radius:12px;padding:8px 11px;display:flex;flex-direction:column}.ep-id small{font-size:11px;color:var(--haze);text-transform:uppercase;letter-spacing:.04em}
+.ep-sec{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;background:var(--paper)}
+.ep-sh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.ep-sh b{flex:1;font-size:15px}
+.ep-ic{width:30px;height:30px;border-radius:9px;background:var(--ember-soft);color:var(--ember-ink);display:grid;place-items:center}.ep-ic svg{width:17px;height:17px}
+.ep-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px 16px;margin:0}
+.ep-dl div{padding:6px 0;border-bottom:1px dashed var(--line);min-width:0}.ep-dl dt{font-size:11.5px;color:var(--haze)}.ep-dl dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.ep-big{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,var(--slate),#2B2F6B);color:#fff;border-radius:16px;padding:14px 16px;margin:4px 0 12px}
+.ep-big small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.75}.ep-big b{font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.ep-big b i{font-style:normal;font-size:13px;opacity:.75;margin-left:4px}
+.ep-big span{display:block;font-size:12.5px;opacity:.8}.ep-big .muted{color:#fff;opacity:.6}
+.ep-big .btn{background:#fff;color:var(--slate);display:inline-flex;align-items:center;gap:6px}.ep-big .btn svg{width:18px;height:18px}
+.ep-fh .btn svg{width:16px;height:16px}
+.ep-hist td small{display:block;font-size:11px;color:var(--haze)}.ep-hist .up{color:var(--mint)}.ep-hist .down{color:var(--error)}.ep-hist tr.ep-x td{opacity:.5;text-decoration:line-through}
+.ep-ben{margin:4px 0 0;padding-left:18px}.ep-ben small{color:var(--haze)}
+.ep-fh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.ep-fh b{font-size:16px}
+.ep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 14px}
+.ep-grid label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink-2)}.ep-grid label.span2{grid-column:1/-1}
+.ep-grid small{font-weight:400;color:var(--haze);font-size:11.5px}
+.ep-now{background:var(--cloud);border-radius:12px;padding:9px 12px;margin-bottom:10px}.ep-now small{display:block;font-size:11px;color:var(--haze);text-transform:uppercase}.ep-now b{font-size:18px}
+.ep-prev{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0;font-size:13.5px}.ep-prev .up{color:var(--mint);font-weight:600}.ep-prev .down{color:var(--error);font-weight:600}
+
+/* Payroll Generate gaya QuickHR */
+.modwin-body>*{flex-shrink:0}
+.pg-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.pg-tools .pg-sd{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin:0;white-space:nowrap}
+.pg-tools .pg-sd input{width:auto;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:var(--paper);min-height:0}
+.pg-tools .pg-q{flex:1 1 180px;width:auto;min-width:140px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;min-height:0}
+.pg-tools #pg-b{flex:0 0 auto;width:auto;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);min-height:0}
+.pg-row{border:1px solid #DADCE6;border-radius:14px;margin-bottom:10px;background:var(--paper);overflow:hidden;transition:box-shadow .2s,opacity .2s}
+.pg-row.ed{border-color:#CDBDFF}.pg-row.busy{opacity:.55;pointer-events:none}.pg-row.flash{box-shadow:0 0 0 3px rgba(122,62,255,.25)}
+.pg-who{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--cloud);border-bottom:1px solid #E6E7EF;flex-wrap:wrap}
+.pg-who .grow{display:flex;flex-direction:column;min-width:0;flex:1}.pg-who small{color:var(--haze);font-size:12px}
+.pg-who button.chip{border:0;cursor:pointer}
+.pg-grid{display:grid;grid-template-columns:minmax(0,1fr) 170px;grid-template-areas:"top net" "bot net"}
+.pg-top{grid-area:top;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid #EEF0F5}
+.pg-bot{grid-area:bot;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:4px 0 8px}
+.pg-c{padding:8px 10px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.pg-hd{border-right:1px solid #EEF0F5}
+.pg-l{font-size:11.5px;font-weight:700;color:#3A3F5C;line-height:1.2}
+.pg-hd .pg-l{min-height:2.4em}
+.pg-sm .pg-l{font-size:10px;text-transform:uppercase;letter-spacing:.03em;color:#525874}
+.pg-v{font-weight:500;font-size:13.5px;text-align:right;font-variant-numeric:tabular-nums}
+.pg-sm .pg-v{text-align:left;font-size:13px}
+.pg-in{width:100%;padding:7px 8px;border:1px solid #CFD2DE;border-radius:6px;text-align:right;font-variant-numeric:tabular-nums;background:#fff;min-width:0;min-height:0;font-size:13.5px;-moz-appearance:textfield;appearance:textfield}
+.pg-in::-webkit-inner-spin-button,.pg-in::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.pg-top{grid-template-columns:minmax(132px,1.35fr) repeat(6,minmax(0,1fr))!important}
+.pg-date{padding:7px 4px 7px 6px;font-size:12.5px}
+.pg-in:disabled{background:#E3E5EA;border-color:#E3E5EA;color:#6B7080}
+.pg-in:focus{border-color:var(--ember);outline:none;box-shadow:0 0 0 3px rgba(122,62,255,.15)}
+.pg-date{text-align:left}.pg-date.own{border-color:#B9A3FF}
+.pg-link{border:0;background:none;padding:0;color:#1F5FBF;font-weight:700;font-size:14px;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums}
+.pg-net{grid-area:net;border-left:1px solid #EEF0F5;padding:8px 12px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;justify-content:space-between}
+.pg-net b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--slate)}
+.pg-add{width:30px;height:30px;border-radius:6px;border:0;background:#F4B400;color:#fff;font-size:22px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(244,180,0,.35)}
+.pg-add:hover{background:#E0A500}
+.pg-slip{width:100%;height:72vh;border:1px solid var(--line);border-radius:12px;background:#fff}
+.pg-warns{margin:0;padding-left:18px}.pg-warns li{margin:4px 0}
+@media (max-width:860px){
+  .pg-top{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .pg-bot{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pg-hd{border-right:0;border-bottom:1px solid #F2F3F7}
+}
+@media (max-width:560px){
+  .pg-grid{grid-template-columns:1fr;grid-template-areas:"net" "top" "bot"}
+  .pg-net{flex-direction:row;align-items:center;border-left:0;border-bottom:1px solid #EEF0F5;background:#FBFAFF}
+  .pg-net .pg-l{flex:1}
+  .pg-top{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .pg-top .pg-c:first-child{grid-column:1/-1}
+  .pg-bot{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pg-sm .pg-l{font-size:9.5px}
+  .pg-hd .pg-l{min-height:0}
+  .pg-who .grow{flex:1 1 calc(100% - 52px)}
+  .pg-who .btn,.pg-who .chip{flex:0 0 auto}
+  .pg-tools .pg-sd{flex:1 1 100%;justify-content:space-between}
+  .ep-id{grid-template-columns:1fr 1fr}
+  .ck-time{font-size:40px}
+  .ts-t{position:static}
+  .ts-tbl .ts-n{min-width:104px;max-width:118px}
+  .ts-c{min-width:76px}
+}
+.ts-c b.ts-on{color:var(--mint);font-size:11px;font-weight:600}
 </style>
 
 </head>
@@ -2896,11 +3041,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function isHR() { return S.me && (S.me.role === 'HR' || S.me.role === 'Admin'); }
 
   var AUTH_ACTIONS = { loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, pushRegister: 1, pushTest: 1, pkLogin: 1, pkRegister: 1 };
-  var WRITE_ACTIONS = { pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1, applyLeaveFor: 1, submitClaimFor: 1, bdWish: 1, infoRequest: 1, infoCancel: 1, empDecide: 1, empEdit: 1, empNextYearCreate: 1, payAdjAdd: 1, payAdjDelete: 1, payUpload: 1, payDecide: 1, payUnlock: 1, claimRunGenerate: 1, claimRunPaid: 1 };
+  var WRITE_ACTIONS = { pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1, applyLeaveFor: 1, submitClaimFor: 1, bdWish: 1, infoRequest: 1, infoCancel: 1, empDecide: 1, empEdit: 1, empNextYearCreate: 1, payAdjAdd: 1, payAdjDelete: 1, payUpload: 1, payDecide: 1, payUnlock: 1, claimRunGenerate: 1, claimRunPaid: 1, empProfileSave: 1, empSalaryChange: 1, empSalaryCancel: 1, payRow: 1, paySlipDate: 1 };
   // Tindakan payroll boleh ambil beberapa minit (slip PDF setiap staf): had masa klien dipanjangkan
   // Log masuk: had 20 s (bukan 45 s), rangkaian tergantung (cth. tukar Wi-Fi → 4G) dicuba semula sekali secara automatik
   var SHORT_ACTIONS = { loginEmail: 20000, logout: 15000, ping: 15000, pkLogin: 20000, pkLoginOptions: 15000 };
-  var LONG_ACTIONS = { payrollRun: 300000, payrollFiles: 330000, exportPayroll: 120000, payrollSetup: 120000, staffing: 120000, staffingRefresh: 180000, lcMonitor: 300000, lcScan: 120000, lcDashboard: 90000, lcApproveSeeds: 120000, lcDecide: 90000, autoDraft: 240000, autoApprove: 240000, autoBoard: 90000, claimRunGenerate: 120000, claimCimb: 90000, payUpload: 120000, payRuns: 60000, report: 180000 };
+  var LONG_ACTIONS = { payrollRun: 300000, payrollFiles: 330000, exportPayroll: 120000, payrollSetup: 120000, staffing: 120000, staffingRefresh: 180000, lcMonitor: 300000, lcScan: 120000, lcDashboard: 90000, lcApproveSeeds: 120000, lcDecide: 90000, autoDraft: 240000, autoApprove: 240000, autoBoard: 90000, claimRunGenerate: 120000, claimCimb: 90000, payUpload: 120000, payRuns: 60000, report: 180000, payRow: 120000, timesheet: 60000, payrollPayslip: 90000 };
 
   /** Mod PWA (nara.sofwah.my/hr): panggil API JSON Apps Script terus dengan fetch, tanpa iframe. */
   var PWA = !!window.NARA_API;
@@ -3098,6 +3243,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     camStop();
     if (S.gate) { ACT.logout(); S.gate = false; }
     $('modal').hidden = true; $('modal-body').innerHTML = '';
+    var after = S.afterModal; S.afterModal = null; // 1.10.0: langkah seterusnya selepas kad pengesahan clock
+    if (after) setTimeout(after, 350);
   }
 
   /* ======================= Notis privasi (PDPA) ======================= */
@@ -4137,15 +4284,35 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (S.tab === 'hari' && $('dial-ring') && !holding) renderToday(t);
     }).catch(function () { /* pilihan */ });
   }
-  function clockSend(item) {
+  function clockSend(item, sheet) {
     return call('clock', item.p).then(function (res) {
       clockQDel(item.p.cid);
       clockApply(res);
-      if (res && res.lokasi) setTimeout(function () { locNotice(res.lokasi, true); }, 1200);
-      else if (res && res.langkah === 'selesai') setTimeout(plAsk, 1600); // Shift Pulse selepas clock out terakhir
+      var after = res && res.lokasi ? function () { locNotice(res.lokasi, true); } : res && res.langkah === 'selesai' ? plAsk : null; // Shift Pulse selepas clock out terakhir
+      if (sheet && res && res.baru && S.tab === 'hari') clockSheet(res.baru, sheet, after);
+      else if (after) setTimeout(after, res.lokasi ? 1200 : 1600);
       setTimeout(clockRefresh, 2500); // status lewat, rakan sesyif: segar di latar
       return res;
     });
+  }
+  /* 1.10.0 (arahan CEO 21/12/2026, gaya QuickHR): kad pengesahan selepas clock berjaya: masa, tarikh, syif, lokasi, gambar. */
+  function clockSheet(b, selfie, after) {
+    var out = /keluar/.test(b.step), lab = STEP_LBL[b.step] || 'Clock';
+    var map = b.lat ? 'https://www.google.com/maps/search/?api=1&query=' + b.lat + ',' + b.lng : '';
+    var place = b.tempat || (b.lat ? b.lat + ', ' + b.lng : 'Location saved');
+    var dist = b.jarak !== '' && b.jarak !== undefined && b.jarak !== null ? b.jarak + ' m from ' + (b.nearest || 'branch') : '';
+    var html = '<div class="ck-ok' + (b.luar ? ' warn' : '') + '"><div class="ck-badge" aria-hidden="true">' + svg(b.luar ? 'M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z' : 'M5 12.5l4.5 4.5L19 7.5') + '</div>' +
+      '<span class="ck-eyebrow">' + h(lab) + (b.luar ? ' recorded' : ' successful') + '</span><b class="ck-time">' + h(b.masa) + '</b><span class="ck-date">' + h(b.tarikh || fmtDay(today())) + '</span>' +
+      '<div class="ck-rows">' +
+      (b.syif || b.kod ? '<div class="ck-r">' + svg('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2') + '<span><small>Shift</small><b>' + h((b.kod ? b.kod + ' · ' : '') + (b.syif || '')) + '</b></span></div>' : '') +
+      '<div class="ck-r">' + svg(ICO.pin) + '<span><small>Location</small><b>' + h(place) + '</b>' + (dist || b.acc ? '<i>' + h([dist, b.acc ? 'GPS ±' + b.acc + ' m' : ''].filter(String).join(' · ')) + '</i>' : '') + '</span>' +
+        (map ? '<a class="ck-map" href="' + h(map) + '" target="_blank" rel="noopener">Map</a>' : '') + '</div>' +
+      (selfie && selfie !== true ? '<div class="ck-r ck-ph"><img src="' + h(selfie) + '" alt="Your ' + h(lab.toLowerCase()) + ' photo"><span><small>Photo</small><b>Saved with this ' + (out ? 'clock out' : 'clock in') + '</b></span></div>' : '') +
+      '</div>' +
+      (b.luar ? '<p class="ck-note">You are outside the branch area. Your manager has been notified. If this is an approved outside task, tell your manager.</p>' : '<p class="ck-note">A copy is in your notifications. ' + (out ? 'Thank you for today.' : 'Have a good shift.') + '</p>') +
+      '<button class="btn block" data-act="closeModal">Done</button></div>';
+    S.afterModal = after || null;
+    modal(lab, html, 'glass');
   }
   function clockFlush() {
     var q = clockQ();
@@ -4179,8 +4346,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       clockOptimistic(step, at);
       celebrate();
       toast(STEP_LBL[step] + ' ' + hm(at) + ' · saving…');
-      return clockSend(item).then(function (res) {
+      return clockSend(item, selfie || true).then(function (res) {
         var b = res.baru;
+        if (!$('modal').hidden) return; // kad pengesahan sudah dipaparkan
         toast(STEP_LBL[b.step] + ' ' + b.masa + (b.luar ? ' · OUTSIDE AREA (' + b.jarak + ' m), manager notified' : ' · saved ✓'), b.luar);
       });
     }).catch(function (e) {
@@ -4273,7 +4441,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       $('modal-body').innerHTML = rows.length ? '<div class="list">' + rows.map(function (r) {
         return '<div class="li"><div><div style="font-weight:600">' + h(r.tarikh) + ' · ' + h(r.kod || '-') + '</div><div class="muted">' +
           h(r.masuk || '--:--') + ' - ' + h(r.keluar || '--:--') + (r.masuk2 ? ' · ' + h(r.masuk2) + ' - ' + h(r.keluar2 || '--:--') : '') +
-          (r.jam ? ' · ' + h(r.jam) + ' h' : '') + '</div></div><span class="chip ' + chipFor(r.status) + '">' + h(tr(r.status) || '-') + (Number(r.lewat) ? ' ' + h(r.lewat) + 'm' : '') + '</span></div>';
+          (r.jam ? ' · ' + h(r.jam) + ' h' : '') + '</div>' + (r.lokasi && r.lokasi.length ? '<div class="ma-loc">' + r.lokasi.map(function (p) { return '<span>' + svg(ICO.pin) + h(p.l.replace('Clock ', '') + ' ' + p.m + ' · ' + p.t) + '</span>'; }).join('') + '</div>' : '') +
+          '</div><span class="chip ' + chipFor(r.status) + '">' + h(tr(r.status) || '-') + (Number(r.lewat) ? ' ' + h(r.lewat) + 'm' : '') + '</span></div>';
       }).join('') + '</div>' : '<div class="empty">No records yet.</div>';
     }).catch(function (e) { $('modal-body').innerHTML = errBox(e); });
   }
@@ -4796,7 +4965,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     { k: 'tuntutan', l: 'Claim', d: 'Apply, claim status and approvals', c: 'mint', i: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3',
       grp: [['clApply', 'Apply'], ['clStatus', 'Claim status'], ['clPending', 'Pending approval']] },
     { k: 'timesheet', l: 'Timesheet', d: 'Roster, auto schedule, swaps, duties, attendance, staffing', c: 'violet', i: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M12 12v3.5l2.5 1.5',
-      grp: [['jadual', 'Roster'], ['auto', 'Auto schedule'], ['swap', 'Shift swaps'], ['tugasan', 'Duties'], ['kehadiran', 'Attendance'], ['staffing', 'Staffing']] },
+      grp: [['jadual', 'Roster'], ['auto', 'Auto schedule'], ['swap', 'Shift swaps'], ['tugasan', 'Duties'], ['kehadiran', 'Attendance'], ['tsWeek', 'Weekly timesheet'], ['tsMonth', 'Monthly timesheet'], ['staffing', 'Staffing']] },
     { k: 'liputan', l: 'Coverage', d: 'Who is on each shift', c: 'sky', i: 'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M21 19v-1a4 4 0 0 0-3-3.8M15.5 3.2a3.5 3.5 0 0 1 0 6.6' },
     { k: 'kelulusan', l: 'Approvals', d: 'Leave and claims to decide', c: 'ember', i: 'M8.5 12.5l2.5 2.5 4.5-5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18' },
     { k: 'jadual', l: 'Roster', d: 'Plan the week by shift', c: 'violet', i: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M8 13h2M14 13h2M8 17h2' },
@@ -4870,7 +5039,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var mod = gmod || URUS.filter(function (u) { return u.k === S.urus; })[0];
     var win = '';
     if (mod) {
-      var needBranch = ['liputan', 'jadual', 'tugasan', 'kehadiran', 'staffing', 'rating', 'logbook', 'pulse', 'kudos'].indexOf(S.urus) >= 0;
+      var needBranch = ['liputan', 'jadual', 'tugasan', 'kehadiran', 'tsWeek', 'tsMonth', 'staffing', 'rating', 'logbook', 'pulse', 'kudos'].indexOf(S.urus) >= 0;
       var brs = S.urus === 'rating' && S.rtBr ? S.rtBr : S.me.scope; // rating: cawangan restoran sahaja
       var sel = needBranch && brs.length > 1 ? '<label class="mod-branch">Branch<select data-act="branch">' + brs.map(function (b) {
         return '<option' + (b === S.branch ? ' selected' : '') + '>' + h(b) + '</option>';
@@ -4890,7 +5059,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!mod) { uRingkasan(); return; }
     var fn = { ringkasan: uRingkasan, liputan: uLiputan, kelulusan: uKelulusan, jadual: uJadual, tugasan: uTugasan,
       lvApply: function () { bhPick('lv'); }, lvStatus: uLvStatus, lvTypes: uLvTypes, lvPending: function () { uKelulusan('cuti'); },
-      empReq: uEmpReq, empDir: uEmpDir, empNext: uEmpNext,
+      empReq: uEmpReq, empDir: uEmpDir, empNext: uEmpNext, tsWeek: function () { uTimesheet('minggu'); }, tsMonth: function () { uTimesheet('bulan'); },
       payGen: uPayGen, payAlw: function () { uPayAdj('elaun'); }, payDed: function () { uPayAdj('potong'); }, payApr: function () { uPayQueue('apr'); }, payRej: function () { uPayQueue('rej'); },
       payUnl: function () { uPayQueue('unl'); }, payUp: uPayUp, payClm: uPayClm,
       rpPay: function () { uReports('pay'); }, rpFin: function () { uReports('fin'); }, rpSocso: function () { uReports('socso'); }, rpLhdn: function () { uReports('lhdn'); }, rpYe: function () { uReports('ye'); },
@@ -7138,6 +7307,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (r.masuk2 ? line('Session 2', h(r.masuk2 + ' - ' + (r.keluar2 || '--:--'))) : '') +
         line('Status', '<span class="chip ' + lab[1] + '">' + h(tr(r.status) || lab[0]) + '</span>' + (Number(r.lewat) ? ' <small>late ' + h(r.lewat) + ' min</small>' : '')) +
         line('Distance', r.jarak !== '' && r.jarak !== null && r.jarak !== undefined ? h(r.jarak) + ' m' : '-') +
+        (r.lokasi && r.lokasi.length ? line('Location', r.lokasi.map(function (p) { return '<span class="att-loc">' + h(p.l + ' ' + p.m) + ' · ' + (p.t ? h(p.t) : '<a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng + '">' + p.lat.toFixed(4) + ', ' + p.lng.toFixed(4) + '</a>') + '</span>'; }).join('')) : '') +
         (r.catatan ? line('Notes', h(r.catatan)) : '') + '</div>' +
         (Number(r.ot) > 0 ? '<div class="att-ot"><span>Overtime<br><small>counted ' + h(r.ot) + ' h</small></span><input type="number" step="0.5" min="0" max="8" value="' + h(r.otLulus !== '' ? r.otLulus : r.ot) + '" id="ot-' + r.row + '"><button class="btn small dark" data-act="ot" data-row="' + r.row + '">Approve</button></div>' : '') +
         '<div class="row" style="margin-top:12px">' + (r.selfie ? '<button class="btn ghost small grow" data-act="selfie" data-row="' + r.row + '" data-nama="' + h(r.nama) + '">Photo & location</button>' : '') +
@@ -7145,6 +7315,79 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     modal(titleCase(r.nama), html);
   }
+
+  /* ======================= Timesheet mingguan & bulanan (1.10.0, gaya QuickHR, arahan CEO 21/12/2026) ======================= */
+  var TS_K = { hadir: ['Present', 'green'], lewat: ['Late', 'orange'], kerja: ['On duty', 'green'], buka: ['No clock out', 'orange'], cuti: ['Leave', 'blue'], rehat: ['Rest day', ''], ph: ['Public holiday', 'violet'], absen: ['Absent', 'red'], jadual: ['Scheduled', ''], kosong: ['Not scheduled', ''], belum: ['Not joined', ''] };
+  function tsHrs(x) { x = Number(x || 0); return x ? (Math.round(x * 10) / 10) + 'h' : ''; }
+  function uTimesheet(mod) {
+    S.tsMod = mod;
+    var key = mod === 'bulan' ? 'tsMon' : 'tsWk';
+    if (!S[key]) S[key] = mod === 'bulan' ? ymd(today()).slice(0, 8) + '01' : ymd(monday(today()));
+    urusBody('<div class="card">' + SKEL + '</div>');
+    call('timesheet', { cawangan: S.branch, mula: S[key], mod: mod }).then(function (d) { S.ts = d; tsRender(); }).catch(urusErr);
+  }
+  function tsCell(c, wide) {
+    var k = TS_K[c.k] || ['', ''], t = '';
+    if (c.i || c.o) {
+      t = wide ? '<b>' + h(c.i || '--:--') + '</b><b' + (!c.o && c.k === 'kerja' ? ' class="ts-on">on duty' : '>' + h(c.o || '--:--')) + '</b>' + (c.i2 ? '<small>' + h(c.i2 + '-' + (c.o2 || '…')) + '</small>' : '') + '<em>' + tsHrs(c.j) + (c.l ? ' · +' + c.l + 'm' : '') + (c.ot ? ' · OT ' + c.ot + 'h' : '') + '</em>'
+        : '<b>' + (c.j ? (Math.round(c.j * 10) / 10) : '·') + '</b>';
+    } else if (c.k === 'cuti') t = '<b>' + h(c.c) + '</b>' + (wide ? '<em>' + h(c.cn || 'Leave') + '</em>' : '');
+    else if (c.k === 'rehat') t = '<b>' + (wide ? 'Rest' : 'R') + '</b>';
+    else if (c.k === 'ph') t = '<b>PH</b>' + (wide ? '<em>' + h(c.ph || '') + '</em>' : '');
+    else if (c.k === 'absen') t = '<b>' + (wide ? 'Absent' : 'A') + '</b>' + (wide && c.kod ? '<em>' + h(c.kod) + '</em>' : '');
+    else if (c.k === 'jadual') t = '<b>' + h(c.kod) + '</b>';
+    else t = '<b>' + (wide ? '-' : '') + '</b>';
+    return '<td class="ts-c k-' + c.k + '" title="' + h(k[0] + (c.kod ? ' · ' + c.kod : '')) + '">' + (wide && c.kod && (c.i || c.o) ? '<i class="ts-kod">' + h(c.kod) + '</i>' : '') + t + '</td>';
+  }
+  function tsRender() {
+    var d = S.ts, mon = d.mod === 'bulan', wd = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    var m0 = parseYmdL(d.mula), m1 = parseYmdL(d.tamat), tdy = ymd(today());
+    var label = mon ? monTitle(d.mula.slice(0, 7)) : m0.getDate() + (m0.getMonth() !== m1.getMonth() ? ' ' + MON[m0.getMonth()] : '') + ' - ' + m1.getDate() + ' ' + MON[m1.getMonth()] + ' ' + m1.getFullYear();
+    var head = d.hari.map(function (x) { var dt = parseYmdL(x.d); return '<th class="ts-d' + (x.d === tdy ? ' now' : '') + (x.ph ? ' ph' : '') + ((dt.getDay() === 5 || dt.getDay() === 6) ? ' ts-wkend' : '') + '"' + (x.ph ? ' title="' + h(x.ph) + '"' : '') + '><span>' + (mon ? WDAY[dt.getDay()].charAt(0) : wd[(dt.getDay() + 6) % 7]) + '</span><b>' + dt.getDate() + '</b></th>'; }).join('');
+    var T = { hari: 0, jam: 0, ot: 0, lewat: 0, cuti: 0, absen: 0 };
+    var body = d.staf.map(function (s, si) {
+      var j = s.jumlah; ['hari', 'jam', 'ot', 'lewat', 'cuti', 'absen'].forEach(function (k) { T[k] += Number(j[k] || 0); });
+      return '<tr><th class="ts-n"><button data-act="tsStaff" data-i="' + si + '"><b>' + h(s.nama) + '</b><small>' + h(s.jawatan || s.id) + '</small></button></th>' + s.cells.map(function (c) { return tsCell(c, !mon); }).join('') +
+        '<td class="ts-t"><b>' + (tsHrs(j.jam) || '0h') + '</b><small>' + j.hari + ' d' + (j.ot ? ' · OT ' + j.ot + 'h' : '') + (j.lewat ? ' · late ' + j.lewat + 'm' : '') + (j.cuti ? ' · leave ' + j.cuti : '') + (j.absen ? ' · <i class="bad">absent ' + j.absen + '</i>' : '') + '</small></td></tr>';
+    }).join('');
+    var foot = '<tr class="ts-f"><th class="ts-n"><b>Present</b></th>' + d.hadirSehari.map(function (n) { return '<td>' + (n || '') + '</td>'; }).join('') + '<td class="ts-t"><b>' + tsHrs(T.jam) + '</b></td></tr>';
+    var legend = mon ? '<div class="ts-leg"><span class="k-hadir">8 = hours</span><span class="k-lewat">late</span><span class="k-cuti">AL / MC leave</span><span class="k-rehat">R rest</span><span class="k-ph">PH</span><span class="k-absen">A absent</span><span class="k-buka">no clock out</span></div>' : '';
+    urusBody('<section class="card ts-card"><div class="st-top"><div class="pq-nav"><button class="icon-btn" data-act="tsNav" data-v="-1" aria-label="Previous">' + svg('M15 6l-6 6 6 6') + '</button><b>' + h(label) + '</b>' +
+      '<button class="icon-btn" data-act="tsNav" data-v="1" aria-label="Next">' + svg('M9 6l6 6-6 6') + '</button></div><div class="st-tools"><button class="btn ghost small" data-act="tsToday">' + (mon ? 'This month' : 'This week') + '</button><button class="btn ghost small" data-act="tsCsv">Download CSV</button></div></div>' +
+      '<div class="pq-nums ts-nums"><span><small>Staff</small><b>' + d.staf.length + '</b></span><span><small>Hours worked</small><b>' + (tsHrs(T.jam) || '0h') + '</b></span><span><small>Approved OT</small><b>' + (Math.round(T.ot * 10) / 10) + 'h</b></span><span><small>Late</small><b>' + T.lewat + ' min</b></span><span><small>Leave days</small><b>' + T.cuti + '</b></span><span><small>Absent</small><b' + (T.absen ? ' class="bad"' : '') + '>' + T.absen + '</b></span></div>' +
+      legend + (d.staf.length ? '<div class="ts-wrap' + (mon ? ' mon' : '') + '"><table class="ts-tbl"><thead><tr><th class="ts-n">Staff</th>' + head + '<th class="ts-t">Total</th></tr></thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table></div>'
+        : '<div class="empty">No staff in ' + h(d.cawangan) + ' for this period.</div>') +
+      '<p class="hint">' + (mon ? 'Hours per day from clock in and out. Tap a name for the day-by-day list.' : 'Clock in and out, hours, late minutes and approved OT for each day. Tap a name for details.') + ' Fix a missing clock out in Attendance.</p></section>');
+    var w = document.querySelector('.ts-wrap'), now = w && w.querySelector('th.now');
+    if (w && now) w.scrollLeft = Math.max(0, now.offsetLeft - w.clientWidth / 2);
+  }
+  var TS_ACT = {
+    tsNav: function (el) {
+      var mon = S.tsMod === 'bulan', key = mon ? 'tsMon' : 'tsWk', n = Number(el.dataset.v);
+      S[key] = mon ? monShift(S[key].slice(0, 7), n) + '-01' : ymd(addDays(parseYmdL(S[key]), 7 * n));
+      uTimesheet(S.tsMod);
+    },
+    tsToday: function () { S.tsMon = null; S.tsWk = null; uTimesheet(S.tsMod); },
+    tsStaff: function (el) {
+      var s = S.ts.staf[Number(el.dataset.i)]; if (!s) return;
+      var rows = s.cells.map(function (c) {
+        var dt = parseYmdL(c.d), k = TS_K[c.k] || ['', ''];
+        var what = c.i || c.o ? h((c.i || '--:--') + ' - ' + (c.o || '--:--')) + (c.i2 ? ' · ' + h(c.i2 + ' - ' + (c.o2 || '--:--')) : '') : c.k === 'cuti' ? h(c.cn || 'Leave') : c.k === 'ph' ? h(c.ph || 'Public holiday') : c.k === 'jadual' ? 'Shift ' + h(c.kod) : h(k[0]);
+        return '<tr class="k-' + c.k + '"><td>' + WDAY[dt.getDay()] + ' ' + dt.getDate() + ' ' + MON[dt.getMonth()] + '</td><td>' + h(c.kod || '') + '</td><td>' + what + '</td><td class="num">' + tsHrs(c.j) + '</td><td class="num">' + (c.l ? c.l + 'm' : '') + '</td><td class="num">' + (c.ot ? c.ot + 'h' : '') + '</td><td><span class="chip ' + k[1] + '">' + k[0] + '</span></td></tr>';
+      }).join('');
+      var j = s.jumlah;
+      modal(s.nama + ' · timesheet', '<div class="pq-nums"><span><small>Days worked</small><b>' + j.hari + '</b></span><span><small>Hours</small><b>' + tsHrs(j.jam) + '</b></span><span><small>Approved OT</small><b>' + j.ot + 'h</b></span><span><small>Late</small><b>' + j.lewat + ' min</b></span><span><small>Leave</small><b>' + j.cuti + '</b></span><span><small>Absent</small><b>' + j.absen + '</b></span></div>' +
+        '<div class="st-wrap" style="display:block"><table class="st-tbl ts-day"><thead><tr><th>Date</th><th>Shift</th><th>In - out</th><th class="num">Hours</th><th class="num">Late</th><th class="num">OT</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>', 'wide');
+    },
+    tsCsv: function () {
+      var d = S.ts; if (!d) return;
+      var hd = ['Staff ID', 'Name', 'Designation'].concat(d.hari.map(function (x) { return x.d; })).concat(['Days worked', 'Hours', 'Approved OT (h)', 'Late (min)', 'Leave days', 'Absent days']);
+      var cell = function (c) { return c.i || c.o ? (c.i || '') + '-' + (c.o || '') + (c.i2 ? ' / ' + c.i2 + '-' + (c.o2 || '') : '') + (c.j ? ' (' + c.j + 'h)' : '') : c.k === 'cuti' ? c.c : c.k === 'rehat' ? 'Rest' : c.k === 'ph' ? 'PH' : c.k === 'absen' ? 'Absent' : c.k === 'jadual' ? c.kod : ''; };
+      csvDl('NARA-Timesheet-' + d.cawangan.replace(/\W+/g, '') + '-' + d.mula + '.csv', [hd].concat(d.staf.map(function (s) {
+        var j = s.jumlah; return [s.id, s.nama, s.jawatan].concat(s.cells.map(cell)).concat([j.hari, j.jam, j.ot, j.lewat, j.cuti, j.absen]);
+      })));
+    }
+  };
 
   /* ---------- Staffing Planner: staf lebih / kurang ikut slot waktu ---------- */
   function uStaffing() {
@@ -7501,17 +7744,68 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (d.draf && d.draf.length) notes.push('Earlier months not approved yet (PCB year-to-date incomplete): ' + d.draf.join(', '));
     if (d.stale) notes.push('Allowances or deductions changed after this was generated. Generate again so they are included.');
     if (d.keputusan && d.status === 'Ditolak') notes.push('Rejected by ' + d.keputusan.oleh + ': ' + d.keputusan.catatan + '. Fix it, then Generate again.');
-    var rows = d.rows.map(function (r) {
-      return '<tr><td class="name">' + h(r.nama) + '<div class="muted" style="font-weight:400">' + h(r.id) + ' · ' + h(r.cawangan) + '</div></td>' +
-        '<td>' + h(r.hadir) + '/' + h(r.dijadual) + (Number(r.ot) ? '<div class="muted">OT ' + h(r.ot) + 'j</div>' : '') + (Number(r.upl) + Number(r.tidakHadir) ? '<div class="muted">UPL/absen ' + (Number(r.upl) + Number(r.tidakHadir)) + '</div>' : '') + '</td>' +
-        '<td class="n">' + rm(r.kasar) + '</td><td>' + rm(r.potongan) + '<div class="muted">KWSP ' + r.kwsp.toFixed(0) + ' · PCB ' + r.pcb.toFixed(2) + '</div></td>' +
-        '<td><b>' + rm(r.bersih + 0) + '</b>' + (r.tuntutan ? '<div class="muted">incl. claims ' + rm(r.tuntutan) + '</div>' : '') + '</td>' +
-        '<td class="semakan">' + h(r.amaran) + '</td><td><button class="btn ghost small" data-act="paySlip" data-id="' + h(r.id) + '">Slip</button></td></tr>';
-    }).join('');
+    var br = {}; d.rows.forEach(function (r) { br[r.cawangan] = 1; });
+    S.pgF = S.pgF || { q: '', b: '' };
+    var tools = '<div class="pg-tools">' + (d.boleh ? '<label class="pg-sd">Payslip date for all<input type="date" id="pg-sd" value="' + h(dmyToYmd(d.tarikhSlip)) + '"><button class="btn ghost small" data-act="pgSlipDate">Apply</button></label>' : '<span class="muted">Payslip date ' + h(d.tarikhSlip || '-') + '</span>') +
+      '<input class="pg-q" id="pg-q" type="search" placeholder="Find staff" value="' + h(S.pgF.q) + '" aria-label="Find staff"><select id="pg-b" aria-label="Branch"><option value="">All branches</option>' + Object.keys(br).sort().map(function (b) { return '<option' + (S.pgF.b === b ? ' selected' : '') + '>' + h(b) + '</option>'; }).join('') + '</select></div>';
     $('pay-body').innerHTML = '<section class="card"><div class="between wrap"><div><h2 style="font-size:17px">' + h(d.label) + '</h2><div class="muted">' + h(PST[d.status] || d.status) + (d.dijana ? ' · generated ' + h(d.dijana) + ' by ' + h(d.oleh) : '') + (d.keputusan && d.status !== 'Ditolak' ? ' · ' + h({ 'Diluluskan oleh': 'approved by', 'Dibuka semula oleh': 'unlocked by' }[d.keputusan.tajuk] || d.keputusan.tajuk) + ' ' + h(d.keputusan.oleh) : '') + (d.tarikhBayar ? ' · paid ' + h(d.tarikhBayar) : '') + '</div></div><div class="row wrap">' + act + '</div></div>' +
       (notes.length ? '<div class="err">' + notes.map(h).join('<br>') + '</div>' : '') +
-      '<div class="tiles">' + tiles + '</div><div id="pay-files"></div>' +
-      '<div class="table-box"><table><thead><tr><th>Staff</th><th>Present</th><th>Gross</th><th>Deductions</th><th>Net</th><th>Warnings</th><th></th></tr></thead><tbody>' + (rows || '<tr><td colspan="7" class="empty">No staff processed.</td></tr>') + '</tbody></table></div></section>';
+      '<div class="tiles">' + tiles + '</div><div id="pay-files"></div></section>' +
+      '<section class="card pg-card">' + tools + '<div id="pg-list">' + pgRows(d) + '</div>' +
+      '<p class="hint">' + (d.boleh ? 'Type a new basic pay, days or hours, or a payslip date, and the row is worked out again straight away for this month only. Use + to add an allowance, bonus or deduction for one staff. Claims are paid on the 15th, not in the payslip.' : 'This month is ' + h((PST[d.status] || d.status).toLowerCase()) + '. Unlock it to make changes.') + '</p></section>';
+    pgBind();
+  }
+  function dmyToYmd(v) { var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(v || '')); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; }
+  /* Baris gaya QuickHR (1.10.0): Payslip Date · Basic Pay · Working Hours · Working Days · Total Salary · PCB · HRDF │ Net Pay
+     dan Overtime Pay · Claim · Allowances · Deductions · EPF · SOCSO · EIS · Zakat │ + */
+  function pgRow(r, d) {
+    var q = r.q, ed = d.boleh, jam = q.jenis === 'Jam', hari = q.jenis === 'Harian', mon = !jam && !hari;
+    var cell = function (lab, val, cls) { return '<div class="pg-c' + (cls ? ' ' + cls : '') + '"><span class="pg-l">' + lab + '</span>' + val + '</div>'; };
+    var num = function (v) { return '<b class="pg-v">' + Number(v || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '</b>'; };
+    var inp = function (f, v, on, step, ph) { return '<input class="pg-in" data-f="' + f + '" data-id="' + h(r.id) + '" type="number" min="0" step="' + step + '" inputmode="decimal" value="' + h(v) + '"' + (on && ed ? '' : ' disabled') + (ph ? ' placeholder="' + h(ph) + '"' : '') + ' aria-label="' + h(f) + ' for ' + h(r.nama) + '">'; };
+    var warn = r.amaran ? r.amaran.split('; ').length : 0;
+    return '<article class="pg-row' + (q.diubah ? ' ed' : '') + '" data-id="' + h(r.id) + '"><header class="pg-who">' + avatar(r.nama) + '<span class="grow"><b>' + h(titleCase(r.nama)) + '</b><small>' + h(r.id) + ' · ' + h(r.cawangan) + ' · ' + h({ Bulanan: 'Monthly', Harian: 'Daily', Jam: 'Hourly' }[q.jenis] || q.jenis) + '</small></span>' +
+      (q.diubah ? '<span class="chip violet">Edited</span>' : '') + (warn ? '<button class="chip orange" data-act="pgWarn" data-id="' + h(r.id) + '">' + warn + ' warning' + (warn > 1 ? 's' : '') + '</button>' : '') +
+      '<button class="btn ghost small" data-act="pgNote" data-id="' + h(r.id) + '"' + (ed ? '' : ' disabled') + '>' + (q.catatan ? 'Remarks ✓' : 'Remarks') + '</button><button class="btn ghost small" data-act="pgSlip" data-id="' + h(r.id) + '">Payslip</button></header>' +
+      '<div class="pg-grid"><div class="pg-top">' +
+      cell('Payslip Date', '<input class="pg-in pg-date' + (q.tarikhSendiri ? ' own' : '') + '" data-f="tarikh" data-id="' + h(r.id) + '" type="date" value="' + h(dmyToYmd(q.tarikh)) + '"' + (ed ? '' : ' disabled') + ' aria-label="Payslip date for ' + h(r.nama) + '">', 'pg-hd') +
+      cell('Basic Pay (RM)', mon ? inp('pokok', q.pokok.toFixed(2), true, '0.01') : num(q.pokok), 'pg-hd') +
+      cell('No. of Working Hours', inp('jam', q.jam === '' ? 0 : q.jam, jam, '0.25'), 'pg-hd') +
+      cell('No. of Working Days', inp('hari', q.hari, hari, '0.5'), 'pg-hd') +
+      cell('Total Salary (RM)', num(q.jumlah), 'pg-hd') + cell('PCB (RM)', num(q.pcb), 'pg-hd') + cell('HRDF (RM)', num(q.hrdf), 'pg-hd') + '</div>' +
+      '<div class="pg-net"><span class="pg-l">Net Pay (RM)</span><b>' + Number(q.bersih).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '</b>' + (ed ? '<button class="pg-add" data-act="pgAdd" data-id="' + h(r.id) + '" aria-label="Add allowance or deduction for ' + h(r.nama) + '">+</button>' : '') + '</div>' +
+      '<div class="pg-bot">' + cell('Overtime Pay', '<button class="pg-link" data-act="pgOt" data-id="' + h(r.id) + '">' + Number(q.ot).toFixed(2) + '</button>', 'pg-sm') + cell('Claim', num(q.tuntutan), 'pg-sm') + cell('Allowances', num(q.elaun), 'pg-sm') + cell('Deductions', num(q.potongan), 'pg-sm') +
+      cell('EPF', num(q.epf), 'pg-sm') + cell('SOCSO', num(q.socso), 'pg-sm') + cell('EIS', num(q.eis), 'pg-sm') + cell('Zakat', num(q.zakat), 'pg-sm') +
+      '</div></div></article>';
+  }
+  function pgRows(d) {
+    var F = S.pgF || {}, q = String(F.q || '').toLowerCase();
+    var list = d.rows.filter(function (r) { return (!F.b || r.cawangan === F.b) && (!q || (r.nama + ' ' + r.id).toLowerCase().indexOf(q) >= 0); });
+    return list.length ? list.map(function (r) { return pgRow(r, d); }).join('') : '<div class="empty">' + (d.rows.length ? 'No staff match.' : 'No staff processed.') + '</div>';
+  }
+  function pgBind() {
+    var q = $('pg-q'), b = $('pg-b');
+    if (q) q.addEventListener('input', function () { S.pgF.q = q.value; $('pg-list').innerHTML = pgRows(S.data.pay); pgBind2(); });
+    if (b) b.addEventListener('change', function () { S.pgF.b = b.value; $('pg-list').innerHTML = pgRows(S.data.pay); pgBind2(); });
+    pgBind2();
+  }
+  function pgBind2() {
+    [].forEach.call(document.querySelectorAll('.pg-in'), function (el) {
+      if (el.dataset.bound) return; el.dataset.bound = 1;
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } });
+      el.addEventListener('change', function () { pgSave(el.dataset.id, (function () { var o = {}; o[el.dataset.f] = el.value; return o; })(), el); });
+    });
+  }
+  function pgSave(id, ch, el) {
+    var d = S.data.pay, art = document.querySelector('.pg-row[data-id="' + id + '"]');
+    if (art) art.classList.add('busy');
+    return call('payRow', Object.assign({ bulan: d.bulan, id: id }, ch)).then(function (r) {
+      var x = r.view.rows.filter(function (y) { return y.id === id; })[0];
+      if ($('pay-body')) renderPayMonth(r.view); else S.data.pay = r.view;
+      var n = document.querySelector('.pg-row[data-id="' + id + '"]'); if (n) { n.classList.add('flash'); setTimeout(function () { n.classList.remove('flash'); }, 1200); }
+      toast(titleCase(x ? x.nama : id) + ': net pay ' + rm(x ? x.q.bersih : 0));
+      return r;
+    }).catch(function (e) { if (art) art.classList.remove('busy'); fail(e); if (el) loadPayMonth(d.bulan); });
   }
 
   /** Muat turun fail: Blob + objectURL (data: URL + download tidak dipercayai di Safari iOS / Chrome). */
@@ -8586,6 +8880,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<p class="loc-sub">Staff still clocked in but more than 10 km from where they clocked in. Call them, then record your decision.</p>' +
       '<div class="loc-list">' + rows + '</div>' + more + '</section>';
   }
+  Object.assign(ACT, TS_ACT); // 1.10.0 Timesheet
   Object.assign(ACT, {
     locAll: function () { S.locAll = !S.locAll; uRingkasan(); },
     locDecide: function (el) {
@@ -9997,20 +10292,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         .catch(function (e) { busy(el, false); fail(e); });
     },
     empOpen: function (el) {
-      var id = el.dataset.v;
+      var id = el.dataset.v; S.empTab = S.empTab || 'pro';
       modal('Employee', '<div class="card">' + SKEL + '</div>', 'wide');
-      call('empDetail', { id: id }).then(function (d) {
-        S.empCur = d;
-        var a = d.asas, v = d.nilai, n = d.tahunDepan;
-        var row = function (l, x) { return '<div><dt>' + l + '</dt><dd>' + (x ? h(x) : '<span class="muted">Not set</span>') + '</dd></div>'; };
-        $('modal-title').textContent = titleCase(a.nama);
-        $('modal-body').innerHTML = '<div class="emp-head">' + avatar(a.nama, 'av-lg') + '<div><b>' + h(titleCase(a.nama)) + '</b><small>' + h(a.jawatan || '-') + ' · ' + h(a.cawangan) + ' · ' + h(a.id) + '</small><small>' + h(a.jenis || '') + (a.masuk ? ' · joined ' + sdate(a.masuk) + ' ' + a.masuk.slice(0, 4) : '') + '</small></div>' +
-          '<span class="chip ' + (d.lengkap >= 100 ? 'green">Complete' : 'orange">' + d.lengkap + '%') + '</span></div>' +
-          '<dl class="facts">' + d.medan.map(function (m) { return row(m.l, v[m.k]); }).join('') + '</dl>' +
-          '<span class="eyebrow" style="margin-top:12px">Documents</span>' + (d.dokumen.length ? '<div class="er-docs">' + d.dokumen.map(function (x) { return safeUrl(x.url) ? '<a class="chip blue" href="' + h(safeUrl(x.url)) + '" target="_blank" rel="noopener">' + h(x.kat) + (x.tarikh ? ' · ' + sdate(x.tarikh) : '') + '</a>' : ''; }).join('') + '</div>' : '<p class="muted">No documents yet.</p>') +
-          '<span class="eyebrow" style="margin-top:12px">' + n.tahun + ' entitlements</span><p>Annual leave <b>' + n.al + '</b> · sick leave <b>' + n.mc + '</b> · hospital <b>' + n.hospital + '</b>' + (n.bersalin ? ' · maternity <b>' + n.bersalin + '</b>' : '') + (n.isteri ? ' · paternity <b>' + n.isteri + '</b>' : '') + ' · ' + (n.faedah || []).length + ' benefits</p>' +
-          '<button class="btn block" data-act="empEditOpen">Edit information</button>';
-      }).catch(function (e) { $('modal-body').innerHTML = errBox(e); });
+      Promise.all([call('empDetail', { id: id }), call('empProfile', { id: id })]).then(function (r) { S.empCur = r[0]; S.empPro = r[1]; empRender(); })
+        .catch(function (e) { $('modal-body').innerHTML = errBox(e); });
+    },
+    empTab: function (el) { S.empTab = el.dataset.v; empRender(); },
+    empSecEdit: function (el) { empSecForm(Number(el.dataset.v)); },
+    empBack: function () { empRender(); },
+    empSalOpen: function () { empSalForm(); },
+    empSalCancel: function (el) {
+      if (!window.confirm('Cancel this salary change? It has not taken effect yet.')) return;
+      busy(el, true);
+      call('empSalaryCancel', { ruj: el.dataset.v }).then(function (r) { S.empPro = r.profil; toast(r.mesej); empRender(); }).catch(function (e) { busy(el, false); fail(e); });
     },
     empEditOpen: function () {
       var d = S.empCur; if (!d) return;
@@ -10028,6 +10322,133 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       csvDl('NARA-Entitlements-' + d.tahun + '.csv', [['Staff ID', 'Name', 'Branch', 'Type', 'Joined', 'Service (yrs) on 1 Jan', 'Annual leave', 'Sick leave', 'Service level up on', 'Annual leave after', 'Benefits', 'Created']].concat(d.staf.map(function (s) {
         return [s.id, s.nama, s.cawangan, s.jenis, s.masuk, s.khidmat, s.al, s.mc, s.naik, s.naik ? s.alNaik : '', s.faedah, s.ada ? 'Yes' : 'No'];
       })));
+    }
+  });
+  /* ---------- 1.10.0: profil staf penuh gaya QuickHR (Personal · Statutory · Employment · Salary) ---------- */
+  var INC_EN = { 'Gaji permulaan': 'Starting salary', 'Kenaikan tahunan': 'Annual increment', 'Kenaikan pangkat': 'Promotion', 'Pengesahan jawatan': 'Confirmation', 'Pelarasan': 'Adjustment', 'Penurunan': 'Reduction' };
+  var KOMP_EN = { 'Gaji pokok (RM)': ['Basic pay', 'month'], 'Kadar harian (RM)': ['Daily rate', 'day'], 'Kadar sejam (RM)': ['Hourly rate', 'hour'] };
+  var GRP_ICO = { Personal: 'M16 19v-1a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v1M10 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7', Statutory: 'M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z', Employment: 'M4 7h16v12H4zM9 7V5h6v2M4 12h16', Salary: 'M3 7h18v11H3zM3 11h18M7 15h3' };
+  function epShow(f, P) {
+    if (!f.ada) return '<span class="muted">Not set</span>';
+    var v = f.v;
+    if (f.o) { var o = f.o.filter(function (x) { return (x instanceof Array ? x[0] : x) === v; })[0]; return h(o ? (o instanceof Array ? o[1] : o) : v); }
+    if (f.t === 'date') return h(sdate(v) + ' ' + v.slice(0, 4));
+    if (f.t === 'money') return h(rm(v));
+    if (f.t === 'months') return h(v + ' month' + (Number(v) === 1 ? '' : 's'));
+    if (f.t === 'hours') return h(v + ' hours');
+    if (f.t === 'staff') return h(P.asas.penyeliaNama ? P.asas.penyeliaNama + ' · ' + v : v);
+    return h(v);
+  }
+  function empRender() {
+    var d = S.empCur, P = S.empPro; if (!d || !P) return;
+    var a = d.asas, n = d.tahunDepan, tab = S.empTab || 'pro';
+    var tabs = [['pro', 'Profile'], ['gaji', 'Salary'], ['kontak', 'Contact & family'], ['tahun', n.tahun + ' entitlements']];
+    var body = '';
+    if (tab === 'pro') {
+      body = (!P.payroll.ok ? '<div class="pq-warn">' + svg('M12 9v4M12 17h.01') + '<span>NARA Payroll is not set up yet. Date of birth, IC, EPF, tax, zakat and salary fields can be filled once it is.</span></div>' : '') +
+        '<div class="ep-id"><span><small>Employee ID</small><b>' + h(a.id) + '</b></span><span><small>Status</small><b>' + h(P.asas.status || '-') + '</b></span></div>' +
+        P.groups.filter(function (g) { return g.t !== 'Salary'; }).map(function (g) {
+          var gi = P.groups.indexOf(g);
+          return '<section class="ep-sec"><div class="ep-sh"><span class="ep-ic">' + svg(GRP_ICO[g.t] || GRP_ICO.Personal) + '</span><b>' + h(g.t) + '</b><button class="btn ghost small" data-act="empSecEdit" data-v="' + gi + '">Edit</button></div>' +
+            '<dl class="ep-dl">' + g.f.map(function (f) { return '<div><dt>' + h(f.l) + '</dt><dd>' + epShow(f, P) + '</dd></div>'; }).join('') + '</dl></section>';
+        }).join('');
+    } else if (tab === 'gaji') {
+      var g = P.gaji, K = KOMP_EN[g.komponen] || ['Basic pay', 'month'], sg = P.groups.filter(function (x) { return x.t === 'Salary'; })[0], gi = P.groups.indexOf(sg);
+      var hist = P.sejarah.map(function (x) {
+        var up = x.beza > 0, st = x.status === 'Akan datang' ? '<span class="chip orange">From ' + h(monTitle(x.eff)) + '</span>' : x.status === 'Dibatal' ? '<span class="chip">Cancelled</span>' : '<span class="chip green">In effect</span>';
+        return '<tr' + (x.status === 'Dibatal' ? ' class="ep-x"' : '') + '><td><b>' + h(monTitle(x.eff)) + '</b><small>' + h(x.masa) + ' · ' + h(x.oleh) + '</small></td><td>' + h(INC_EN[x.jenis] || x.jenis) + '<small>' + h((KOMP_EN[x.komponen] || [x.komponen])[0]) + '</small></td>' +
+          '<td class="num">' + rm(x.lama) + ' → <b>' + rm(x.baharu) + '</b></td><td class="num ' + (up ? 'up' : x.beza < 0 ? 'down' : '') + '">' + (x.beza > 0 ? '+' : '') + rm(x.beza) + (x.pct !== '' ? '<small>' + (x.pct > 0 ? '+' : '') + x.pct + '%</small>' : '') + '</td>' +
+          '<td>' + h(x.sebab || '') + '</td><td>' + st + (x.status === 'Akan datang' ? ' <button class="btn ghost small" data-act="empSalCancel" data-v="' + h(x.ruj) + '">Cancel</button>' : '') + '</td></tr>';
+      }).join('');
+      body = '<section class="ep-sec ep-pay"><div class="ep-sh"><span class="ep-ic">' + svg(GRP_ICO.Salary) + '</span><b>Salary</b><button class="btn ghost small" data-act="empSecEdit" data-v="' + gi + '">Change salary type</button></div>' +
+        '<div class="ep-big"><div><small>' + h(K[0]) + '</small><b>' + (g.semasa === null ? '<span class="muted">Not set</span>' : rm(g.semasa) + '<i>/ ' + K[1] + '</i>') + '</b><span>' + h(epShow(sg.f[0], P).replace(/<[^>]+>/g, '')) + ' salary' + (g.elaun ? ' · fixed allowances ' + rm(g.elaun) : '') + '</span></div>' +
+        (P.payroll.ok ? '<button class="btn" data-act="empSalOpen">' + svg('M12 5v14M5 12h14') + ' Salary change</button>' : '') + '</div>' +
+        '<span class="eyebrow">Salary increment record</span>' + (hist ? '<div class="st-wrap" style="display:block"><table class="st-tbl ep-hist"><thead><tr><th>Effective</th><th>Type</th><th class="num">Old → new</th><th class="num">Change</th><th>Reason</th><th></th></tr></thead><tbody>' + hist + '</tbody></table></div>'
+          : '<p class="muted">No salary changes recorded yet. Use <b>Salary change</b> for increments, promotions and confirmations so payroll and payslips follow the right amount each month.</p>') +
+        '<p class="hint">A change takes effect on the 1st of the month you choose. Payroll for earlier months keeps the old amount. Salary is visible to HR only.</p></section>';
+    } else if (tab === 'kontak') {
+      var v = d.nilai, row = function (l, x) { return '<div><dt>' + l + '</dt><dd>' + (x ? h(x) : '<span class="muted">Not set</span>') + '</dd></div>'; };
+      body = '<section class="ep-sec"><dl class="ep-dl">' + d.medan.map(function (m) { return row(m.l, v[m.k]); }).join('') + '</dl></section>' +
+        '<span class="eyebrow" style="margin-top:12px">Documents</span>' + (d.dokumen.length ? '<div class="er-docs">' + d.dokumen.map(function (x) { return safeUrl(x.url) ? '<a class="chip blue" href="' + h(safeUrl(x.url)) + '" target="_blank" rel="noopener">' + h(x.kat) + (x.tarikh ? ' · ' + sdate(x.tarikh) : '') + '</a>' : ''; }).join('') + '</div>' : '<p class="muted">No documents yet.</p>') +
+        '<button class="btn block" data-act="empEditOpen" style="margin-top:12px">Edit contact & family</button>';
+    } else {
+      body = '<section class="ep-sec"><p>Annual leave <b>' + n.al + '</b> · sick leave <b>' + n.mc + '</b> · hospital <b>' + n.hospital + '</b>' + (n.bersalin ? ' · maternity <b>' + n.bersalin + '</b>' : '') + (n.isteri ? ' · paternity <b>' + n.isteri + '</b>' : '') + '</p>' +
+        (n.naik ? '<p class="muted">Service level goes up on ' + h(sdate(n.naik)) + ': annual leave ' + n.alNaik + ', sick leave ' + n.mcNaik + '.</p>' : '') +
+        ((n.faedah || []).length ? '<span class="eyebrow">Benefits</span><ul class="ep-ben">' + n.faedah.map(function (f) { return '<li>' + h(f.t) + (f.v ? ' <small>' + h(f.v) + '</small>' : '') + '</li>'; }).join('') + '</ul>' : '') + '</section>';
+    }
+    $('modal-title').textContent = titleCase(a.nama);
+    $('modal-body').innerHTML = '<div class="emp-head">' + avatar(a.nama, 'av-lg') + '<div><b>' + h(titleCase(a.nama)) + '</b><small>' + h(a.jawatan || '-') + ' · ' + h(a.cawangan) + ' · ' + h(a.id) + '</small><small>' + h(a.jenis || '') + (a.masuk ? ' · joined ' + sdate(a.masuk) + ' ' + a.masuk.slice(0, 4) : '') + '</small></div>' +
+      '<span class="chip ' + (d.lengkap >= 100 ? 'green">Complete' : 'orange">' + d.lengkap + '%') + '</span></div>' +
+      '<div class="ep-tabs" role="tablist">' + tabs.map(function (t) { return '<button role="tab" aria-selected="' + (t[0] === tab) + '" class="' + (t[0] === tab ? 'on' : '') + '" data-act="empTab" data-v="' + t[0] + '">' + h(t[1]) + '</button>'; }).join('') + '</div>' + body;
+  }
+  function epInput(f, P, staff) {
+    var nm = 'name="' + f.k + '"', v = f.sulit ? '' : f.v, req = ['masuk', 'jenis', 'cawangan', 'jenisGaji'].indexOf(f.k) >= 0;
+    var opts = function (list, cur, blank) { return (blank ? '<option value="">' + blank + '</option>' : '') + list.map(function (o) { var k = o instanceof Array ? o[0] : o, l = o instanceof Array ? o[1] : o; return '<option value="' + h(k) + '"' + (k === cur ? ' selected' : '') + '>' + h(l) + '</option>'; }).join(''); };
+    var inp;
+    if (f.t === 'select') inp = '<select ' + nm + '>' + opts(f.o, v, req ? '' : 'Not set') + '</select>';
+    else if (f.t === 'branch') inp = '<select ' + nm + '>' + opts(P.pilihan.cawangan, v) + '</select>';
+    else if (f.t === 'staff') inp = '<select ' + nm + '>' + opts(staff.filter(function (x) { return x.id !== P.asas.id; }).map(function (x) { return [x.id, titleCase(x.nama) + ' · ' + x.cawangan]; }), v, 'No supervisor') + '</select>';
+    else if (f.t === 'date') inp = '<input type="date" ' + nm + ' value="' + h(v) + '">';
+    else if (f.t === 'email') inp = '<input type="email" ' + nm + ' value="' + h(v) + '" autocomplete="off">';
+    else if (f.t === 'money') inp = '<input type="number" min="0" max="5000" step="0.01" inputmode="decimal" ' + nm + ' value="' + h(v) + '" placeholder="0.00">';
+    else if (f.t === 'months') inp = '<input type="number" min="0" max="12" step="1" ' + nm + ' value="' + h(v) + '" placeholder="e.g. 3">';
+    else if (f.t === 'hours') inp = '<input type="number" min="1" max="12" step="0.5" ' + nm + ' value="' + h(v) + '" placeholder="' + P.jamLalai + ' (company default)">';
+    else if (f.sulit) inp = '<input ' + nm + ' value="" autocomplete="off" inputmode="' + (f.t === 'ic' ? 'numeric' : 'text') + '" placeholder="' + (f.ada ? h(f.v) + ' · type to replace' : 'Not set') + '">';
+    else if (f.k === 'jabatan') inp = '<input ' + nm + ' value="' + h(v) + '" list="ep-jab" maxlength="60"><datalist id="ep-jab">' + P.pilihan.jabatan.map(function (x) { return '<option value="' + h(x) + '">'; }).join('') + '</datalist>';
+    else inp = '<input ' + nm + ' value="' + h(v) + '" maxlength="60">';
+    var hint = f.k === 'percubaan' ? '<small>Probation end is worked out from the joining date unless you set it.</small>' : f.k === 'jamSehari' ? '<small>Used for the hourly rate (OT, hourly pay). Empty = company default.</small>' : f.k === 'jenisGaji' ? '<small>Monthly = basic pay; Daily = daily rate × days; Hourly = hourly rate × hours worked.</small>' : f.sulit ? '<small>Saved in NARA Payroll. Only the last 4 digits are shown.</small>' : f.src === 'P' ? '<small>Saved in NARA Payroll.</small>' : '';
+    return '<label class="' + (f.t === 'select' || f.t === 'branch' || f.t === 'staff' || f.k === 'jabatan' || f.k === 'jawatan' || f.k === 'email' ? '' : '') + '">' + h(f.l) + inp + hint + '</label>';
+  }
+  function empSecForm(gi) {
+    var P = S.empPro, g = P && P.groups[gi]; if (!g) return;
+    payPicker(function (staff) {
+      $('modal-body').innerHTML = '<form class="ep-form" data-form="empProSave" data-g="' + gi + '"><div class="ep-fh"><button type="button" class="btn ghost small" data-act="empBack">' + svg('M15 6l-6 6 6 6') + ' Back</button><b>' + h(g.t) + '</b></div>' +
+        '<div class="ep-grid">' + g.f.map(function (f) { return epInput(f, P, staff); }).join('') + '</div>' +
+        (g.t === 'Statutory' || g.t === 'Personal' ? '<p class="hint">Numbers are never shown in full here or in the log.</p>' : '') +
+        '<button class="btn block" type="submit">Save ' + h(g.t.toLowerCase()) + '</button></form>';
+    });
+  }
+  function empSalForm() {
+    var P = S.empPro, g = P.gaji, K = KOMP_EN[g.komponen] || ['Basic pay', 'month'], t = today(), cur = ymd(t).slice(0, 7);
+    $('modal-body').innerHTML = '<form class="ep-form" data-form="empSalSave"><div class="ep-fh"><button type="button" class="btn ghost small" data-act="empBack">' + svg('M15 6l-6 6 6 6') + ' Back</button><b>Salary change</b></div>' +
+      '<div class="ep-now"><small>Current ' + h(K[0].toLowerCase()) + '</small><b>' + (g.semasa === null ? 'Not set' : rm(g.semasa) + ' / ' + K[1]) + '</b></div>' +
+      '<div class="ep-grid"><label>New ' + h(K[0].toLowerCase()) + ' (RM per ' + K[1] + ')<input name="baharu" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal" required></label>' +
+      '<label>Takes effect from<input name="bulan" type="month" value="' + h(cur) + '" required></label>' +
+      '<label>Type<select name="jenis">' + P.pilihan.kenaikan.map(function (k) { return '<option value="' + h(k) + '"' + (k === (g.semasa ? 'Kenaikan tahunan' : 'Gaji permulaan') ? ' selected' : '') + '>' + h(INC_EN[k] || k) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="span2">Reason<input name="sebab" maxlength="200" placeholder="e.g. Annual review 2027, promoted to Supervisor"></label></div>' +
+      '<div class="ep-prev" id="ep-prev"></div>' +
+      '<button class="btn block" type="submit">Save salary change</button></form>';
+    var f = document.querySelector('[data-form=empSalSave]'), pv = $('ep-prev');
+    var paint = function () {
+      var nb = Number(f.elements.baharu.value), m = f.elements.bulan.value;
+      if (!(nb > 0) || g.semasa === null) { pv.innerHTML = ''; return; }
+      var bz = nb - g.semasa, pc = g.semasa ? Math.round(bz / g.semasa * 1000) / 10 : 0;
+      pv.innerHTML = '<span>' + rm(g.semasa) + ' → <b>' + rm(nb) + '</b></span><span class="' + (bz >= 0 ? 'up' : 'down') + '">' + (bz >= 0 ? '+' : '') + rm(bz) + ' (' + (pc >= 0 ? '+' : '') + pc + '%)</span><span>' + (m ? (m <= cur ? 'From ' + monTitle(m) + ', saved to payroll now' : 'From 1 ' + monTitle(m)) : '') + '</span>';
+    };
+    f.elements.baharu.addEventListener('input', paint); f.elements.bulan.addEventListener('change', paint);
+  }
+  Object.assign(FORMS, {
+    pgNoteSave: function (f, btn) {
+      var id = f.dataset.id;
+      pgSave(id, { catatan: f.elements.catatan.value }).then(function (r) { if (r) closeModal(); else busy(btn, false); });
+    },
+    pgAddSave: function (f, btn) {
+      var id = f.dataset.id, t = S.pgTypes[Number(f.elements.jenis.value)], el = t[2] === 'elaun';
+      var tambah = { kumpulan: t[2], jenis: t[0], rm: f.elements.rm.value, catatan: f.elements.catatan.value };
+      if (el) ['kwsp', 'perkeso', 'pcb'].forEach(function (k) { tambah[k] = f.elements[k].checked ? 'Ya' : 'Tidak'; });
+      pgSave(id, { tambah: tambah }).then(function (r) { if (r) closeModal(); else busy(btn, false); });
+    },
+    empProSave: function (f, btn) {
+      var P = S.empPro, g = P.groups[Number(f.dataset.g)], ubah = {};
+      g.f.forEach(function (x) { var el = f.elements[x.k]; if (!el) return; var v = String(el.value || '').trim(); if (x.sulit) { if (v) ubah[x.k] = v; } else if (v !== String(x.v || '')) ubah[x.k] = v; });
+      if (!Object.keys(ubah).length) { toast('Nothing changed.'); busy(btn, false); return; }
+      call('empProfileSave', { id: P.asas.id, ubah: ubah }).then(function (r) { S.empPro = r.profil; S.empBoard = null; toast(r.mesej); empRender(); })
+        .catch(function (e) { busy(btn, false); fail(e); });
+    },
+    empSalSave: function (f, btn) {
+      var P = S.empPro;
+      call('empSalaryChange', { id: P.asas.id, baharu: f.elements.baharu.value, bulan: f.elements.bulan.value, jenis: f.elements.jenis.value, sebab: f.elements.sebab.value })
+        .then(function (r) { S.empPro = r.profil; S.empTab = 'gaji'; toast(r.mesej); empRender(); }).catch(function (e) { busy(btn, false); fail(e); });
     }
   });
   Object.assign(FORMS, {
@@ -10229,7 +10650,43 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (st ? '<section class="card st-card">' + (d.rows.length ? '<div class="st-wrap"><table class="st-tbl"><thead><tr><th>Staff</th><th class="num">Claims</th><th class="num">Amount</th><th>Details</th></tr></thead><tbody>' + rows + '</tbody></table></div><div class="st-cards">' + cards + '</div>' : '<div class="empty">No approved claims in this run.</div>') + '</section>' : ''));
     }).catch(urusErr);
   }
+  function pgFind(id) { return ((S.data.pay || {}).rows || []).filter(function (r) { return r.id === id; })[0]; }
   Object.assign(ACT, {
+    pgSlipDate: function (el) {
+      var v = ($('pg-sd') || {}).value || '', d = S.data.pay;
+      busy(el, true);
+      call('paySlipDate', { bulan: d.bulan, tarikh: v }).then(function (r) { renderPayMonth(r); toast('Payslip date set for ' + monTitle(d.bulan) + '.'); }).catch(function (e) { busy(el, false); fail(e); });
+    },
+    pgWarn: function (el) { var r = pgFind(el.dataset.id); if (!r) return; modal(titleCase(r.nama) + ' · warnings', '<ul class="pg-warns">' + r.amaran.split('; ').map(function (w) { return '<li>' + h(w) + '</li>'; }).join('') + '</ul><p class="hint">Fix the staff data in Employee › Directory or NARA Payroll, then Generate again.</p>'); },
+    pgOt: function (el) {
+      var r = pgFind(el.dataset.id); if (!r) return;
+      modal(titleCase(r.nama) + ' · overtime', '<div class="pq-nums"><span><small>OT hours</small><b>' + h(r.q.otJam) + '</b></span><span><small>Overtime pay</small><b>' + rm(r.otRm) + '</b></span><span><small>Rest day & public holiday pay</small><b>' + rm(r.rehatPh) + '</b></span><span><small>Total</small><b>' + rm(r.q.ot) + '</b></span></div>' +
+        '<p class="hint">OT counts only hours a manager approved in Attendance. Rates: 1.5× normal day, 2× rest day, 3× public holiday (Employment Act). The payslip shows the hours by type.</p>');
+    },
+    pgSlip: function (el) {
+      var id = el.dataset.id, d = S.data.pay;
+      modal('Payslip', '<div class="card">' + SKEL + '</div>', 'wide');
+      call('payrollPayslip', { bulan: d.bulan, id: id, fmt: 'html' }).then(function (r) {
+        $('modal-title').textContent = r.nama + (r.status === 'Draf' || r.status === 'Ditolak' ? ' (preview)' : '');
+        $('modal-body').innerHTML = '<iframe class="pg-slip" title="Payslip preview" sandbox="" referrerpolicy="no-referrer"></iframe><div class="row" style="margin-top:10px"><button class="btn grow" data-act="paySlip" data-id="' + h(id) + '">Download PDF</button></div>';
+        document.querySelector('.pg-slip').srcdoc = r.html;
+      }).catch(function (e) { $('modal-body').innerHTML = errBox(e); });
+    },
+    pgNote: function (el) {
+      var r = pgFind(el.dataset.id); if (!r) return;
+      modal('Remarks · ' + titleCase(r.nama), '<form data-form="pgNoteSave" data-id="' + h(r.id) + '"><label>Remarks on the payslip<textarea name="catatan" rows="3" maxlength="300" placeholder="e.g. Includes arrears for November">' + h(r.q.catatan || '') + '</textarea></label><p class="hint">Shown in the REMARKS box of this month’s payslip only.</p><button class="btn block" type="submit">Save remarks</button></form>');
+    },
+    pgAdd: function (el) {
+      var r = pgFind(el.dataset.id), d = S.data.pay; if (!r) return;
+      var types = [['Elaun sekali', 'One-off allowance', 'elaun', [1, 1, 1]], ['Bonus', 'Bonus', 'elaun', [1, 0, 1]], ['Tunggakan', 'Arrears', 'elaun', [1, 1, 1]], ['Potongan', 'Deduction', 'potong', [0, 0, 0]], ['Pendahuluan', 'Salary advance', 'potong', [0, 0, 0]]];
+      S.pgTypes = types;
+      modal('Add to ' + titleCase(r.nama), '<form data-form="pgAddSave" data-id="' + h(r.id) + '"><div class="pq-grid"><label>Type<select name="jenis" id="pg-type">' + types.map(function (t, i) { return '<option value="' + i + '">' + h(t[1]) + '</option>'; }).join('') + '</select></label>' +
+        '<label>Amount (RM)<input name="rm" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal" required></label><label class="span2">Note<input name="catatan" maxlength="120" placeholder="e.g. Best branch December"></label></div>' +
+        '<div class="pq-flags" id="pg-flags">' + ['kwsp', 'perkeso', 'pcb'].map(function (f, i) { return '<label><input type="checkbox" name="' + f + '"' + (types[0][3][i] ? ' checked' : '') + '> ' + ['EPF', 'SOCSO', 'PCB'][i] + '</label>'; }).join('') + '<small>Ticks follow the type. Change only if Finance says so.</small></div>' +
+        '<p class="hint">For ' + h(monTitle(d.bulan)) + ' only. Net pay is worked out again when you save.</p><button class="btn block" type="submit">Add and recalculate</button></form>');
+      var sel = $('pg-type'), fl = $('pg-flags');
+      sel.addEventListener('change', function () { var t = types[Number(sel.value)]; fl.hidden = t[2] !== 'elaun'; ['kwsp', 'perkeso', 'pcb'].forEach(function (f, i) { fl.querySelector('[name=' + f + ']').checked = !!t[3][i]; }); });
+    },
     payOpen: function (el) { S.payMonth = el.dataset.v; uPayGen(); },
     payMonNav: function (el) { S.payMonth = monShift(payMon(), Number(el.dataset.v)); S.payUp = null; loadUrus(); },
     clmMonNav: function (el) { S.clmMonth = monShift(clmMon(), Number(el.dataset.v)); loadUrus(); },
