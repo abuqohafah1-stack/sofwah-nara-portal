@@ -3214,6 +3214,10 @@ button.dz-kp{cursor:pointer;border-color:#D3D7D8;background:#fff}button.dz-kp.on
 .dz-img{max-width:100%;border-radius:4px}.qh-form select[size]{background-image:none;padding:6px;min-height:130px}
 @media (max-width:1099px){.dz-g{grid-template-columns:1fr}}
 @media (max-width:759px){.qh-bar{flex-direction:column;align-items:stretch}.qh-bar .qh-tools .qh-b{flex:1}.dz-k{grid-template-columns:1fr 1fr}.dz-t select{flex:1 1 45%}}
+/* ===== Import from QuickHR (1.15.0) ===== */
+.iq-ol{margin:0;padding-left:20px;line-height:1.7}.iq-file{max-width:520px}.iq-file input{min-height:42px}
+.iq-p i{display:block;height:10px;background:#EFEFEF;border-radius:5px;overflow:hidden}.iq-p i b{display:block;height:100%;background:#7A3EFF;transition:width .3s}.iq-w{color:#8A4B00}.iq-ok{border-left:4px solid #4A9E57}.iq-ok .qh-b{align-self:flex-start}
+#iq-b{display:flex;flex-direction:column;gap:12px}#iq-b .qh-tbl td{height:auto}
 </style>
 
 </head>
@@ -3312,11 +3316,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function isHR() { return S.me && (S.me.role === 'HR' || S.me.role === 'Admin'); }
 
   var AUTH_ACTIONS = { loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, pushRegister: 1, pushTest: 1, pkLogin: 1, pkRegister: 1 };
-  var WRITE_ACTIONS = { dashTaskAdd: 1, dashTaskSet: 1, pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1, applyLeaveFor: 1, submitClaimFor: 1, bdWish: 1, infoRequest: 1, infoCancel: 1, empDecide: 1, empEdit: 1, empNextYearCreate: 1, payAdjAdd: 1, payAdjDelete: 1, payUpload: 1, payDecide: 1, payUnlock: 1, claimRunGenerate: 1, claimRunPaid: 1, empProfileSave: 1, empSalaryChange: 1, empSalaryCancel: 1, payRow: 1, paySlipDate: 1, urSave: 1, urDel: 1, wfSave: 1, wfDel: 1, disSave: 1, disFile: 1, disCancel: 1, lvManageSave: 1, leaveEdit: 1, claimEdit: 1, delRecord: 1, payAdjEdit: 1 };
+  var WRITE_ACTIONS = { dashTaskAdd: 1, dashTaskSet: 1, pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1, applyLeaveFor: 1, submitClaimFor: 1, bdWish: 1, infoRequest: 1, infoCancel: 1, empDecide: 1, empEdit: 1, empNextYearCreate: 1, payAdjAdd: 1, payAdjDelete: 1, payUpload: 1, payDecide: 1, payUnlock: 1, claimRunGenerate: 1, claimRunPaid: 1, empProfileSave: 1, empSalaryChange: 1, empSalaryCancel: 1, payRow: 1, paySlipDate: 1, urSave: 1, urDel: 1, wfSave: 1, wfDel: 1, disSave: 1, disFile: 1, disCancel: 1, impStaff: 1, impFamily: 1, impLeave: 1, impLeaveSum: 1, impFile: 1, lvManageSave: 1, leaveEdit: 1, claimEdit: 1, delRecord: 1, payAdjEdit: 1 };
   // Tindakan payroll boleh ambil beberapa minit (slip PDF setiap staf): had masa klien dipanjangkan
   // Log masuk: had 20 s (bukan 45 s), rangkaian tergantung (cth. tukar Wi-Fi → 4G) dicuba semula sekali secara automatik
   var SHORT_ACTIONS = { loginEmail: 20000, logout: 15000, ping: 15000, pkLogin: 20000, pkLoginOptions: 15000 };
-  var LONG_ACTIONS = { disFile: 120000, disOpen: 90000, urFile: 90000, urSave: 120000, payrollRun: 300000, payrollFiles: 330000, exportPayroll: 120000, payrollSetup: 120000, staffing: 120000, staffingRefresh: 180000, lcMonitor: 300000, lcScan: 120000, lcDashboard: 90000, lcApproveSeeds: 120000, lcDecide: 90000, autoDraft: 240000, autoApprove: 240000, autoBoard: 90000, claimRunGenerate: 120000, claimCimb: 90000, payUpload: 120000, payRuns: 60000, report: 180000, payRow: 120000, timesheet: 60000, payrollPayslip: 90000 };
+  var LONG_ACTIONS = { impStaff: 240000, impFamily: 120000, impLeave: 240000, impLeaveSum: 120000, impFile: 120000, disFile: 120000, disOpen: 90000, urFile: 90000, urSave: 120000, payrollRun: 300000, payrollFiles: 330000, exportPayroll: 120000, payrollSetup: 120000, staffing: 120000, staffingRefresh: 180000, lcMonitor: 300000, lcScan: 120000, lcDashboard: 90000, lcApproveSeeds: 120000, lcDecide: 90000, autoDraft: 240000, autoApprove: 240000, autoBoard: 90000, claimRunGenerate: 120000, claimCimb: 90000, payUpload: 120000, payRuns: 60000, report: 180000, payRow: 120000, timesheet: 60000, payrollPayslip: 90000 };
 
   /** Mod PWA (nara.sofwah.my/hr): panggil API JSON Apps Script terus dengan fetch, tanpa iframe. */
   var PWA = !!window.NARA_API;
@@ -5286,7 +5290,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     // 1.6.0: modul kumpulan gaya QuickHR (setiap satu ada tab dalaman)
     { k: 'kalendar', l: 'Calendar', d: 'Leave, holidays, birthdays, staff dates', c: 'sky', hr: true, i: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M8 13h2M12 13h2M16 13h2M8 17h2M12 17h2' },
     { k: 'pekerja', l: 'Employee', d: 'Staff details, update requests, year ahead', c: 'sky', hr: true, i: 'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M17 11h4M19 9v4',
-      grp: [['empReq', 'Update requests'], ['empDir', 'Directory'], ['empNext', 'Next year']] },
+      grp: [['empReq', 'Update requests'], ['empDir', 'Directory'], ['empNext', 'Next year'], ['empImp', 'Import from QuickHR']] },
     { k: 'cuti', l: 'Leave', d: 'Apply, status, types and approvals', c: 'ember', i: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M9 14.5l2 2 4-4',
       tiles: 1, grp: [['lvApply', 'Apply'], ['lvStatus', 'Status'], ['lvManage', 'Manage'], ['lvTypes', 'Types'], ['lvPending', 'Pending approval'], ['lvHol', 'Holidays'], ['lvPhg', 'PH Replacement Allocation']] },
     { k: 'tuntutan', l: 'Claim', d: 'Apply, claim status and approvals', c: 'mint', i: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3',
@@ -5392,7 +5396,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var fn = { ringkasan: uRingkasan, liputan: uLiputan, kelulusan: uKelulusan, jadual: uJadual, tugasan: uTugasan,
       cuti: function () { uHub('cuti'); }, lvApply: function () { bhPick('lv'); }, lvStatus: uLvStatus, lvTypes: function () { if (isHR()) uCrud('lvTypes'); else uLvTypes(); },
       lvManage: uLvManage, lvHol: function () { uCrud('lvHol'); }, lvPhg: function () { uCrud('lvPhg'); }, lvPending: function () { uKelulusan('cuti'); },
-      empReq: uEmpReq, empDir: uEmpDir, empNext: uEmpNext, tsWeek: function () { uTimesheet('minggu'); }, tsMonth: function () { uTimesheet('bulan'); },
+      empReq: uEmpReq, empDir: uEmpDir, empNext: uEmpNext, empImp: uImport, tsWeek: function () { uTimesheet('minggu'); }, tsMonth: function () { uTimesheet('bulan'); },
       payGen: uPayGen, payAlw: function () { uPayAdj('elaun'); }, payDed: function () { uPayAdj('potong'); }, payApr: function () { uPayQueue('apr'); }, payRej: function () { uPayQueue('rej'); },
       payUnl: function () { uPayQueue('unl'); }, payUp: uPayUp, payClm: uPayClm,
       rpPay: function () { uReports('pay'); }, rpFin: function () { uReports('fin'); }, rpSocso: function () { uReports('socso'); }, rpLhdn: function () { uReports('lhdn'); }, rpYe: function () { uReports('ye'); },
@@ -10618,7 +10622,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var sel = '<label class="qh-f wide"><span>' + (lv ? 'Leave type' : 'Claim type') + '</span><select name="jenis">' + types.map(function (j) { return '<option value="' + h(j) + '"' + (j === x.jenis ? ' selected' : '') + '>' + h(lv ? (LV_EN[j] || tr(j)) : j) + '</option>'; }).join('') + '</select></label>';
       modal((lv ? 'Edit leave · ' : 'Edit claim · ') + x.nama, '<form data-form="stForm" data-kind="' + kind + '" data-row="' + x.row + '" data-id="' + h(x.id) + '" class="qh-form">' + sel +
         (lv ? '<label class="qh-f"><span>From date</span><input type="date" name="mula" required value="' + x.mula + '"></label><label class="qh-f"><span>To date</span><input type="date" name="tamat" required value="' + x.tamat + '"></label>' +
-              '<label class="qh-f wide"><span>Sessions</span><select name="tempoh">' + [x.tempoh || 'Penuh', 'Penuh', 'Separuh (Pagi)', 'Separuh (Petang)'].filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (v) { return '<option value="' + h(v) + '">' + h(tr(v)) + '</option>'; }).join('') + '</select></label>' +
+              '<label class="qh-f wide"><span>Sessions</span><select name="tempoh">' + [x.tempoh || 'Penuh', 'Penuh', 'Separuh (pagi)', 'Separuh (petang)'].filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (v) { return '<option value="' + h(v) + '">' + h(tr(v)) + '</option>'; }).join('') + '</select></label>' +
               '<label class="qh-f wide"><span>Remarks</span><textarea name="sebab" rows="3">' + h(x.sebab) + '</textarea></label>'
             : '<label class="qh-f"><span>Receipt date</span><input type="date" name="tarikh" required value="' + x.tarikh + '"></label><label class="qh-f"><span>Amount (RM)</span><input type="number" step="0.01" min="0" name="amaun" required value="' + x.amaun + '"></label><label class="qh-f wide"><span>Remarks</span><textarea name="ket" rows="3">' + h(x.ket) + '</textarea></label>') +
         '<div class="qh-fbtn"><button type="button" class="qh-b" data-act="closeModal">Cancel</button><button type="submit" class="qh-b dark">Save</button></div></form>', 'qh-modal');
@@ -10914,6 +10918,97 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   ACT.urView = function (el) { var o = crudFind(el); if (!o) return; busy(el, true); call('urFile', { r: el.dataset.r, id: o._, k: el.dataset.k }).then(function (r) { busy(el, false); fileView(o.n || o.r || 'File', r); }).catch(function (e) { busy(el, false); fail(e); }); };
   ACT.dzCancel = function (el) { var o = dzFind(el); if (!o) return; modal('Cancel record · ' + o.r, '<form data-form="dzCancelForm" data-row="' + o.row + '" data-r="' + h(o.r) + '" class="qh-form"><p class="wide">The record stays on file as cancelled, so the reference number is never used twice.</p><label class="qh-f wide"><span>Reason <i>*</i></span><input name="sebab" required maxlength="160"></label><div class="qh-fbtn"><button type="button" class="qh-b" data-act="closeModal">Keep it</button><button type="submit" class="qh-b red">Cancel record</button></div></form>', 'qh-modal'); };
   FORMS.dzCancelForm = function (f, btn) { busy(btn, true); call('disCancel', { row: Number(f.dataset.row), r: f.dataset.r, sebab: f.elements.sebab.value }).then(function (d) { DZ.d = d; closeModal(); toast(d.mesej); dzRender(); }).catch(function (e) { busy(btn, false); fail(e); }); };
+
+  /* ======================= Employee › Import from QuickHR (1.15.0) ======================= */
+  var IQ = {};
+  /** Buka zip (Excel ialah zip): { nama: function → Promise<Uint8Array> }. */
+  function unzip(buf) {
+    var u = new Uint8Array(buf), dv = new DataView(buf), e = u.length - 22, F = {}; while (e > 0 && dv.getUint32(e, true) !== 0x06054b50) e--; if (e <= 0) throw new Error('This file cannot be read.');
+    var n = dv.getUint16(e + 10, true), p = dv.getUint32(e + 16, true), T = new TextDecoder();
+    for (var i = 0; i < n; i++) {
+      (function () {
+        var m = dv.getUint16(p + 10, true), cs = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), lo = dv.getUint32(p + 42, true), s = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), d = u.slice(s, s + cs);
+        F[T.decode(u.subarray(p + 46, p + 46 + nl))] = function () { return m === 0 ? Promise.resolve(d) : new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then(function (b) { return new Uint8Array(b); }); };
+        p += 46 + nl + dv.getUint16(p + 30, true) + dv.getUint16(p + 32, true);
+      })();
+    }
+    return F;
+  }
+  /** Helaian pertama Excel → tatasusunan baris. */
+  function xlsxRows(F) {
+    var txt = function (k) { return F[k] ? F[k]().then(function (b) { return new DOMParser().parseFromString(new TextDecoder().decode(b), 'text/xml'); }) : Promise.resolve(null); }, tags = function (x, t) { return [].slice.call(x.getElementsByTagName(t)); };
+    var sh = Object.keys(F).filter(function (k) { return /^xl\/worksheets\/sheet\d*\.xml$/.test(k); }).sort()[0]; if (!sh) return Promise.reject(new Error('No sheet found in this Excel file.'));
+    return Promise.all([txt('xl/sharedStrings.xml'), txt(sh)]).then(function (r) {
+      var ss = r[0] ? tags(r[0], 'si').map(function (s) { return tags(s, 't').map(function (t) { return t.textContent; }).join(''); }) : [], R = [];
+      tags(r[1], 'row').forEach(function (w) {
+        var o = []; tags(w, 'c').forEach(function (c) { var ci = 0; c.getAttribute('r').replace(/\d/g, '').split('').forEach(function (ch) { ci = ci * 26 + ch.charCodeAt(0) - 64; }); var v = tags(c, 'v')[0], t = c.getAttribute('t'), is = tags(c, 'is')[0]; o[ci - 1] = t === 's' ? ss[Number(v.textContent)] : is ? is.textContent : v ? v.textContent : ''; });
+        for (var i = 0; i < o.length; i++) if (o[i] === undefined) o[i] = ''; R.push(o);
+      }); return R;
+    });
+  }
+  function iqTake(name, buf) {
+    var F = unzip(buf);
+    if (!F['xl/workbook.xml']) return Object.keys(F).filter(function (k) { return /\.(xlsx|json)$/i.test(k); }).reduce(function (P, k) { return P.then(function () { return F[k](); }).then(function (b) { return /\.json$/i.test(k) ? iqJson(k, JSON.parse(new TextDecoder().decode(b))) : iqTake(k, b.buffer); }); }, Promise.resolve());
+    return xlsxRows(F).then(function (R) {
+      var h = -1; for (var i = 0; i < Math.min(12, R.length); i++) if (String(R[i][0] || '').trim().toUpperCase() === 'EMP ID') { h = i; break; } if (h < 0) { IQ.lain.push(name); return; }
+      var head = R[h].map(function (x) { return String(x || '').trim(); }), up = head.map(function (x) { return x.toUpperCase().replace(/\s+/g, ' '); }), rows = R.slice(h + 1).filter(function (r) { return /^'?SA/i.test(String(r[0] || '').trim()); });
+      if (up.indexOf('BASIC PAY') >= 0 && up.indexOf('IC NO') >= 0) { var known = rows.filter(function (r) { return IQ.aktif[String(r[0]).replace(/^'/, '').trim().toUpperCase()]; }).length, ina = /inactive|former|resign/i.test(name) || known < rows.length / 2; IQ[ina ? 'henti' : 'staf'] = { head: head, rows: rows }; }
+      else if (up.indexOf('NO OF CHILDREN') >= 0) IQ.fam = { head: head, rows: rows }; else IQ.lain.push(name);
+    });
+  }
+  function iqJson(k, o) { if (o.cuti) IQ.cuti = o.cuti; if (o.henti) IQ.tarikh = o.henti; if (!o.cuti && !o.henti) IQ.lain.push(k); }
+  function uImport() {
+    urusBody('<section class="qh-panel"><b class="wf-h">Bring staff data from QuickHR</b><ol class="iq-ol"><li>Choose the QuickHR file. It can be the <b>QuickHR to NARA</b> zip, or the Excel from QuickHR › Employees › Excel (current and former staff) and Reports › Employee Info › Dependents.</li><li>NARA shows what will be added. Nothing is saved yet.</li><li>Press Import. You can repeat this any time, nothing is added twice.</li></ol>' +
+      '<label class="qh-f iq-file"><span>QuickHR file</span><input type="file" id="iq-f" multiple accept=".zip,.xlsx"></label><p class="qh-note">IC numbers, bank accounts and salary go only to the confidential NARA Payroll file. They are never shown on this page.</p></section><div id="iq-b"></div>');
+    $('iq-f').onchange = function () {
+      var L = [].slice.call($('iq-f').files); if (!L.length) return; if (typeof DecompressionStream !== 'function') { toast('Use an up-to-date Chrome, Edge or Safari for this.', true); return; }
+      IQ = { lain: [], aktif: {}, fail: L, ganti: false }; iqBusy('Reading the file');
+      call('staffPicker').then(function (s) { s.forEach(function (x) { IQ.aktif[x.id.toUpperCase()] = 1; }); return L.reduce(function (P, f) { return P.then(function () { return readBuf(f); }).then(function (b) { return iqTake(f.name, b); }); }, Promise.resolve()); })
+        .then(function () { if (!IQ.staf && !IQ.henti && !IQ.fam && !IQ.cuti) throw new Error('No QuickHR staff data was found in this file.'); return iqCheck(); }).catch(function (e) { $('iq-b').innerHTML = errBox(e).replace(/<button[\s\S]*<\/button>/, ''); });
+    };
+  }
+  function readBuf(f) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = function () { no(new Error('Couldn’t read the file.')); }; r.readAsArrayBuffer(f); }); }
+  function iqBusy(t, a, b) { var x = $('iq-b'); if (x) x.innerHTML = '<section class="qh-panel iq-p"><span>' + h(t) + (b ? ' · ' + a + ' of ' + b : '') + '</span><i><b style="width:' + (b ? Math.round(a / b * 100) : 8) + '%"></b></i></section>'; }
+  /** Hantar baris kakitangan 15 sekali, berturut-turut. */
+  function iqStaff(src, ina, cuba, t) {
+    var out = [], i = 0, next = function () { if (!src || i >= src.rows.length) return Promise.resolve(out); iqBusy(t, i, src.rows.length); return call('impStaff', { head: src.head, rows: src.rows.slice(i, i + 15), cuba: cuba, ganti: IQ.ganti, tidakAktif: ina, henti: ina ? IQ.tarikh || {} : null }).then(function (r) { out = out.concat(r.staf); i += 15; return next(); }); }; return next();
+  }
+  function iqLeave(cuba) {
+    var L = IQ.cuti || [], i = 0, T = { baharu: 0, ada: 0, langkau: 0, isu: {}, app: [] }, next = function () { if (i >= L.length) return Promise.resolve(T); iqBusy(cuba ? 'Checking leave records' : 'Importing leave records', i, L.length); return call('impLeave', { rows: L.slice(i, i + 400), cuba: cuba }).then(function (r) { ['baharu', 'ada', 'langkau'].forEach(function (k) { T[k] += r[k]; }); Object.keys(r.isu).forEach(function (k) { T.isu[k] = (T.isu[k] || 0) + r.isu[k]; }); T.app = T.app.concat(r.app); i += 400; return next(); }); }; return next();
+  }
+  function iqCheck() {
+    return iqStaff(IQ.staf, false, true, 'Checking current staff').then(function (r) { IQ.r1 = r; return iqStaff(IQ.henti, true, true, 'Checking former staff'); }).then(function (r) { IQ.r2 = r; return IQ.fam ? call('impFamily', { head: IQ.fam.head, rows: IQ.fam.rows, cuba: true }) : null; })
+      .then(function (r) { IQ.r3 = r; return IQ.cuti ? iqLeave(true) : null; }).then(function (r) { IQ.r4 = r; iqShow(); });
+  }
+  function iqShow() {
+    var A = IQ.r1 || [], B = IQ.r2 || [], sum = function (L, k) { return L.reduce(function (a, x) { return a + x[k].length; }, 0); }, all = A.concat(B), beza = sum(all, 'beza'), isu = all.filter(function (x) { return x.isu.length; }).length, bh = function (L) { return L.filter(function (x) { return x.baharu; }).length; };
+    var card = function (t, n, s) { return '<div class="dz-kp"><small>' + t + '</small><b>' + n + '</b><span>' + s + '</span></div>'; };
+    var row = function (x) { return ['<b>' + h(x.n) + '</b><small>' + h(x.id) + '</small>', h(x.c), x.baharu ? '<span class="chip green">New record</span>' : x.isi.length ? x.isi.length + ' field' + (x.isi.length > 1 ? 's' : '') + '<small>' + h(x.isi.join(', ')) + '</small>' : 'Complete', x.beza.length ? '<span class="iq-w">' + h(x.beza.join(', ')) + '</span>' : '-', x.isu.length ? '<span class="iq-w">' + h(x.isu.join('. ')) + '</span>' : '-']; };
+    $('iq-b').innerHTML = '<section class="qh-panel"><div class="dz-k">' + card('Current staff', A.length, bh(A) + ' new, ' + sum(A, 'isi') + ' fields to fill') + card('Former staff', B.length, bh(B) + ' new records') + card('Family', IQ.r3 ? IQ.r3.n : 0, IQ.r3 ? 'people, from ' + IQ.r3.staf.length + ' staff' : 'not in this file') + card('Leave records', IQ.r4 ? IQ.r4.baharu : 0, IQ.r4 ? IQ.r4.ada + ' already in NARA' : 'not in this file') + '</div>' +
+      (beza ? '<fieldset class="wf-s"><legend>' + beza + ' differences between NARA and QuickHR</legend><div class="wf-rs"><label class="wf-r"><input type="radio" name="iqg" value="0"' + (IQ.ganti ? '' : ' checked') + '><span>Keep what NARA has<small>Only empty fields are filled.</small></span></label><label class="wf-r"><input type="radio" name="iqg" value="1"' + (IQ.ganti ? ' checked' : '') + '><span>Use QuickHR<small>Branch, position, department and supervisor stay as in NARA.</small></span></label></div></fieldset>' : '') +
+      (IQ.r4 && Object.keys(IQ.r4.isu).length ? '<p class="qh-note bad">Leave records left out: ' + Object.keys(IQ.r4.isu).map(function (k) { return h(k) + ' (' + IQ.r4.isu[k] + ')'; }).join(', ') + '</p>' : '') + (IQ.lain.length ? '<p class="qh-note">Kept in the archive only: ' + h(IQ.lain.join(', ')) + '</p>' : '') +
+      '<div class="qh-fbtn"><button class="qh-b" data-act="iqStop">Cancel</button><button class="qh-b dark" data-act="iqGo">Import now</button></div></section><section class="qh-panel"><b class="wf-h">' + all.length + ' staff' + (isu ? ' · ' + isu + ' to check' : '') + '</b>' + qhTable(['Employee', 'Branch', 'Will be filled', 'Different in NARA', 'Check in QuickHR'], A.map(row).concat(B.map(row))) + '</section>';
+    [].forEach.call(document.querySelectorAll('[name=iqg]'), function (r) { r.onchange = function () { IQ.ganti = r.value === '1'; }; });
+  }
+  ACT.iqStop = function () { IQ = {}; uImport(); };
+  /** Jumlah hari cuti QuickHR ikut tahun, staf dan jenis; tolak rekod yang sudah dimohon terus dalam NARA. */
+  function iqSum(app) {
+    var J = {}, map = { 'ANNUAL': 'Cuti Tahunan', 'AL/EMERGENCY': 'Cuti Tahunan', 'MEDICAL': 'Cuti Sakit', 'HOSPITALISATION': 'Cuti Hospital' };
+    (IQ.cuti || []).forEach(function (x) { var j = map[String(x.j).replace(/\s+/g, ' ').trim().toUpperCase()], s = String(x.s).toUpperCase(), n = s === 'APPROVED' ? 0 : s === 'PENDING' ? 1 : -1; if (!j || n < 0) return; var k = x.a.slice(0, 4) + '|' + String(x.i).toUpperCase() + '|' + j; (J[k] = J[k] || [0, 0])[n] += Number(x.h) || 0; });
+    Object.keys(IQ.aktif).forEach(function (id) { var ys = {}; (IQ.cuti || []).forEach(function (x) { ys[x.a.slice(0, 4)] = 1; }); Object.keys(ys).forEach(function (y) { ['Cuti Tahunan', 'Cuti Sakit'].forEach(function (j) { var k = y + '|' + id + '|' + j; if (!J[k]) J[k] = [0, 0]; }); }); });
+    app.forEach(function (a) { if (J[a[0]]) J[a[0]][a[1]] = Math.max(0, J[a[0]][a[1]] - a[2]); }); return J;
+  }
+  ACT.iqGo = function (el) {
+    busy(el, true); var P = Promise.resolve();
+    IQ.fail.forEach(function (f, i) { P = P.then(function () { iqBusy('Saving the original file to the payroll folder', i, IQ.fail.length); return readFile(f); }).then(function (u) { return call('impFile', { n: f.name, m: f.type, b: u.split(',')[1] }); }); });
+    P.then(function () { return iqStaff(IQ.staf, false, false, 'Importing current staff'); }).then(function (r) { IQ.d1 = r; return iqStaff(IQ.henti, true, false, 'Importing former staff'); }).then(function (r) { IQ.d2 = r; if (IQ.fam) { iqBusy('Importing family records', 0, 1); return call('impFamily', { head: IQ.fam.head, rows: IQ.fam.rows }); } })
+      .then(function (r) { IQ.d3 = r; return IQ.cuti ? iqLeave(false) : null; }).then(function (r) { IQ.d4 = r; if (r) { iqBusy('Updating leave balances', 0, 1); return call('impLeaveSum', { jum: iqSum(r.app) }); } })
+      .then(function (r) {
+        var n = IQ.d1.concat(IQ.d2), f = n.reduce(function (a, x) { return a + x.n1 + x.n2; }, 0); S.empBoard = null; S.staffPick = null; S.stData = null; S.lvM = null;
+        $('iq-b').innerHTML = '<section class="qh-panel iq-ok"><b class="wf-h">Import finished</b><p>' + n.length + ' staff checked, ' + n.filter(function (x) { return x.baharu; }).length + ' added, ' + f + ' fields filled.' + (IQ.d3 ? ' ' + IQ.d3.n + ' family members.' : '') + (IQ.d4 ? ' ' + IQ.d4.baharu + ' leave records, ' + (r ? r.n : 0) + ' balances updated.' : '') + '</p><button class="qh-b dark" data-act="iqAgain">Check again</button></section>'; toast('Import finished.');
+      }).catch(function (e) { $('iq-b').innerHTML = '<section class="qh-panel"><p class="qh-note bad">Import stopped: ' + h(e.message) + ' What was already imported is kept. Press Continue to finish the rest, nothing is added twice.</p><div class="qh-fbtn"><button class="qh-b dark" data-act="iqGo">Continue</button></div></section>'; });
+  };
+  ACT.iqAgain = function () { iqCheck().catch(fail); };
 
   /* ---------- Calendar (modul penuh) ---------- */
   function uKalendar() { urusBody('<div id="hr-cal" class="hc-wrap"></div>'); hcMount(); }
