@@ -2689,7 +2689,7 @@ button.kpi:hover{transform:translateY(-2px);border-color:#CDBFFF;box-shadow:0 14
 .lt-f small{font-size:11px;color:var(--haze);text-transform:uppercase;letter-spacing:.04em}
 .lt-f span{font-size:13px;font-weight:600;line-height:1.35}
 .lt-use{font-size:12.5px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:8px}
-.icon-round .bell-n{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ember);color:#fff;font-size:10.5px;font-weight:700;font-style:normal;display:grid;place-items:center;box-shadow:0 0 0 2px var(--paper)}
+.icon-round .bell-n{position:absolute;top:-4px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ember);color:#fff;font-size:10.5px;font-weight:700;font-style:normal;display:grid;place-items:center;box-shadow:0 0 0 2px var(--paper)}
 .modal.nf .modal-card{max-width:480px}
 .nf-list{display:flex;flex-direction:column;gap:6px}
 .nf-i{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}
@@ -2943,6 +2943,161 @@ button.kpi:hover{transform:translateY(-2px);border-color:#CDBFFF;box-shadow:0 14
   .ts-c{min-width:76px}
 }
 .ts-c b.ts-on{color:var(--mint);font-size:11px;font-weight:600}
+
+/* ======================= Dashboard (1.11.0) ======================= */
+.dq-swb{display:flex;justify-content:flex-start;margin:0 0 12px}
+.dq-swb .seg.mini{padding:4px}.dq-swb .seg.mini button{min-height:36px;padding:0 18px;font-size:13.5px}
+.dq{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;--c-cuti:#2D9CFF;--c-sakit:#E5484D;--c-kecemasan:#F08C00;--c-keluarga:#D6409F;--c-khas:#8E4EC6;--c-tanpagaji:#6B7280;--c-ganti:#12A594}
+.dq .card{padding:16px}
+.dq .link{white-space:nowrap}
+.dq-hi{position:relative;overflow:hidden;background:linear-gradient(120deg,#121638,#1B1F4B 58%,#3A2A8C);color:#fff;gap:16px}
+.dq-hi::before{content:"";position:absolute;inset:0;background-image:var(--corak);background-size:92px 240px;background-position:right 0 top -60px;opacity:.34;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000);mask-image:linear-gradient(90deg,transparent 30%,#000);pointer-events:none}
+.dq-hi>div{position:relative}
+.dq-hi-m{display:flex;gap:14px;align-items:center;min-width:0}
+.dq-hi-logo{width:56px;height:56px;border-radius:18px;background:#fff;display:grid;place-items:center;flex:0 0 auto}.dq-hi-logo .nara-mark{width:36px}
+.dq-hi-e{font-size:13px;color:rgba(255,255,255,.76)}
+.dq-hi h2{font-size:22px;margin:1px 0 4px}
+.dq-hi-m b{font-size:13.5px;font-weight:600}.dq-hi p{margin:1px 0 0;font-size:12px;line-height:1.4;color:rgba(255,255,255,.74)}
+.dq-hi-r{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.dq-hi-d{display:flex;align-items:center;gap:10px}.dq-hi-d>b{font:700 38px/1 Montserrat,Inter,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.dq-hi-d span{font-size:14px;font-weight:600;line-height:1.2}.dq-hi-d small{display:block;font-size:12px;font-weight:400;color:rgba(255,255,255,.74)}
+.dq-hi-b{display:flex;flex-wrap:wrap;gap:8px}
+.dq-pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:500;cursor:pointer}
+.dq-pill:hover{background:rgba(255,255,255,.2)}.dq-pill b{font-size:15px;font-variant-numeric:tabular-nums}
+.dq-star{display:grid;place-items:center}.dq-star svg{width:18px;height:18px}.dq-star.on{color:#FFD166}.dq-star.on svg{fill:#FFD166;animation:dqStar 1.6s ease-in-out infinite}
+@keyframes dqStar{50%{transform:scale(.72) rotate(18deg);opacity:.55}}
+.dq-dot{width:8px;height:8px;border-radius:50%;background:#33D6C6;box-shadow:0 0 0 3px rgba(51,214,198,.28)}
+/* Donut */
+.dq-dn{display:flex;align-items:center;gap:16px;margin:auto 0}
+.dq-ring{position:relative;width:108px;height:108px;flex:0 0 auto}.dq-ring svg{width:100%;height:100%}
+.dq-ring circle{fill:none;stroke-width:12}.dq-ring .dq-trk{stroke:#E4DFF7}
+.dq-ring .dn-a{stroke:var(--teal)}.dq-ring .dn-w{stroke:#F5A524}.dq-ring .dn-r{stroke:var(--error)}
+.dq-ring span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.dq-ring span b{font:700 26px/1 Montserrat,Inter,sans-serif;font-variant-numeric:tabular-nums}.dq-ring span small{font-size:11.5px;color:var(--haze);margin-top:4px}
+.dq-lg{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.dq-lg div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2)}
+.dq-lg b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.dq-lg i{display:inline-block;width:10px;height:10px;border-radius:4px;margin-right:8px;background:var(--slate)}.dq-lg .dn-a{background:var(--teal)}.dq-lg .dn-w{background:#F5A524}.dq-lg .dn-r{background:var(--error)}
+.dq-foot{color:var(--haze);font-size:12px}
+/* Slip gaji */
+.dq-sl{display:flex;flex-direction:column;gap:8px}
+.dq-sl>*{display:flex;align-items:center;gap:10px;padding:9px 12px 9px 9px;border-radius:14px;background:var(--paper);border:1px solid var(--line);text-align:left;width:100%;font:inherit;color:inherit}
+.dq-sl button{cursor:pointer}.dq-sl button:hover{border-color:var(--ember-2)}
+.dq-sl i{width:34px;height:34px;border-radius:10px;background:var(--ember-soft);color:var(--ember-ink);display:grid;place-items:center;flex:0 0 auto}.dq-sl i svg{width:18px;height:18px}
+.dq-sl span{flex:1;min-width:0}.dq-sl b{display:block;font-size:13.5px}.dq-sl small{font-size:12px;color:var(--haze)}.dq-sl em{font-style:normal;font-weight:600;font-size:13px;color:var(--ember-ink)}
+.dq-sl div{opacity:.72}.dq-sl div i{background:var(--mist-2);color:var(--slate-3)}
+/* Clock */
+.dq-led{display:flex;align-items:baseline;justify-content:center;gap:6px;padding:12px 0 2px;color:var(--slate)}
+.dq-led b{font:700 46px/1 Montserrat,Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dq-led i{font:600 20px/1 Montserrat,Inter,sans-serif;font-style:normal;color:var(--ember);font-variant-numeric:tabular-nums;min-width:28px}
+.dq-cd{text-align:center;font-size:12.5px;color:var(--haze)}
+.dq-cb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.dq-ck{min-height:62px;border:0;border-radius:16px;color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;transition:transform .15s}
+.dq-ck:active{transform:scale(.97)}.dq-ck span{font-size:12.5px;font-weight:600;letter-spacing:.02em}.dq-ck b{font-size:16px;font-variant-numeric:tabular-nums}
+.dq-ck.in{background:#0B8F61}.dq-ck.out{background:#CF3A3F}
+.dq-ck:disabled{cursor:default;background:var(--paper);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
+/* Kalendar */
+.dq .dq-calc{gap:12px}
+.dq-ch{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.dq-ch h3{font-size:19px;margin-right:auto}
+.dq-nav{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.dq-nav button{border:0;background:none;min-width:38px;height:38px;font-size:17px;line-height:1;cursor:pointer;border-right:1px solid var(--line);color:var(--ink)}.dq-nav button:last-child{border-right:0}.dq-nav .t{font-size:13px;font-weight:600;padding:0 14px}
+.dq-nav button:hover{background:var(--cloud)}.dq-nav button:disabled{color:#A9AECB;cursor:default;background:none}
+.dq-ch .st-sel{height:38px;min-height:38px;width:auto;padding:0 30px 0 12px;border-color:var(--line)}
+.dq-cw{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.dq .hc-wk{min-height:108px;row-gap:2px}.dq .hc.narrow .hc-wk,.dq .narrow .hc-wk{min-height:52px}
+.dq .hc-day.out{background:#F4F5FA;opacity:1}.dq .hc-day.out .hc-n{color:#A3A9C6}
+.dq .hc-day.today{background:#E9F4FF}.dq .hc-day.today .hc-n{background:var(--ember)}
+.dq .hc-day.sel{box-shadow:inset 0 0 0 2px var(--ember)}
+.dq .hc-bar{font-size:11.5px;font-weight:600;padding:0 7px}
+.hc-bar.k-cu,.dq-it.k-cu{--k:#C2410C!important}.hc-bar.k-tugas{--k:#7A3EFF}.hc-bar.g-lain{--k:#2D9CFF}
+.dq-more{pointer-events:auto;border:0;background:none;cursor:pointer;text-align:left;font:600 11px/1 Inter,sans-serif;z-index:2}.dq-more:hover{color:var(--ember-ink);text-decoration:underline}
+.dq .narrow .dq-more{padding:0;text-align:center;font-size:10px;justify-self:center}
+.dq-day{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dq-dl{display:flex;flex-direction:column;gap:8px;max-height:520px;overflow:auto;flex:1}
+.hc .dq-it.hc-bar,.dq-it.hc-bar{pointer-events:auto;margin:0;padding:8px;border-radius:12px;border-left:0;height:auto;align-items:center;gap:10px;background:color-mix(in srgb,var(--k) 8%,var(--paper));color:var(--ink);font-weight:400;overflow:visible;flex:0 0 auto}
+.dq-blk{width:50px;height:50px;border-radius:12px;background:var(--k);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 auto;line-height:1.1}
+.dq-blk b{font-size:18px}.dq-blk small{font-size:10px;font-weight:600;letter-spacing:.02em}
+.dq-it .grow{min-width:0}.dq-it .grow b{display:block;font-size:13.5px;line-height:1.3;overflow-wrap:anywhere}.dq-it .grow small{display:block;font-size:12px;color:var(--ink-2)}.dq-it .grow small.k{color:color-mix(in srgb,var(--k) 78%,#000);font-weight:600}.dq-st1{font-weight:600;color:var(--mint)}.dq-st1.wt{color:#B45309}
+.dq-cols{display:contents}
+.dq-key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-2)}.dq-key>span{display:inline-flex;align-items:center;gap:6px}
+.dq .dq-key .hc-bar{width:11px;height:11px;padding:0;margin:0;border:0;border-radius:4px;background:var(--k)}
+/* Senarai */
+.dq-ls{display:flex;flex-direction:column;gap:4px;max-height:356px;overflow:auto;margin:0 -6px;padding:0 6px}.dq-ls.free{max-height:none}
+.dq-p{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:12px;text-align:left;width:100%;border:0;background:none;font:inherit;color:inherit;flex:0 0 auto}
+button.dq-p{cursor:pointer}button.dq-p:hover{background:var(--paper)}
+.dq-p .grow{min-width:0}.dq-p .grow b{display:block;font-size:13.5px;line-height:1.3;overflow-wrap:anywhere}.dq-p .grow small{display:block;font-size:12px;color:var(--haze);line-height:1.35}
+.dq-p .chip{flex:0 0 auto}
+.dq-di{background:var(--mist-2)!important;color:var(--ember-ink)!important}.dq-di svg{width:18px;height:18px}
+.dq-bdd{text-align:right;flex:0 0 auto;line-height:1.2}.dq-bdd b{font-size:13.5px;display:block;font-variant-numeric:tabular-nums}.dq-bdd small{font-size:11.5px;color:var(--haze)}.dq-bdd.soon b{color:var(--ember-ink)}.dq-bdd.now b{color:var(--mint)}
+.dq-tk{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:14px;background:var(--paper);border:1px solid var(--line);flex:0 0 auto;margin-bottom:4px}
+.dq-chk{width:26px;height:26px;border-radius:9px;border:2px solid #BDB4E6;background:none;display:grid;place-items:center;cursor:pointer;flex:0 0 auto;padding:0;color:transparent;position:relative}.dq-chk::after{content:"";position:absolute;inset:-9px}
+.dq-chk svg{width:16px;height:16px}.dq-tk.done .dq-chk{background:var(--mint);border-color:var(--mint);color:#fff}.dq-tk.done b{text-decoration:line-through;color:var(--haze)}
+.dq-tk .grow{min-width:0}.dq-tk b{display:block;font-size:13.5px;line-height:1.35;overflow-wrap:anywhere}.dq-tk small{display:block;font-size:12px;color:var(--haze)}.dq-tk small.bad{color:var(--error);font-weight:600}
+.dq-dots{border:0;background:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--haze);flex:0 0 auto;margin:-3px -4px 0 0}.dq-dots svg{width:20px;height:20px;stroke-width:3}.dq-dots:hover{background:var(--mist)}
+.dq-oth{display:flex;align-items:center;gap:8px;border:0;border-radius:14px;background:var(--mist-2);padding:12px 14px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink);margin-top:auto}.dq-oth b{background:var(--ember);color:#fff;border-radius:999px;min-width:24px;padding:2px 7px;font-size:12px;text-align:center}.dq-oth em{font-style:normal;font-weight:600;color:var(--ember-ink);margin-left:auto}
+.dq-wh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:2px 4px}.dq-wh .btn svg{width:17px;height:17px}
+/* Borang & tetingkap */
+.dq-tm b{display:block;font-size:16px;line-height:1.35}.dq-tm small{color:var(--haze)}
+.dq-rs{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}.dq-rs label{position:relative;display:block;margin:0}.dq-rs input{position:absolute;opacity:0;inset:0;width:100%;height:100%;min-height:0;margin:0;cursor:pointer}
+.dq-rs span{display:grid;place-items:center;min-height:46px;border-radius:14px;border:1px solid var(--line);font-size:14px;font-weight:500;text-align:center;padding:4px 8px}.dq-rs input:checked+span{background:var(--slate);color:#fff;border-color:var(--slate)}.dq-rs input:focus-visible+span{outline:3px solid rgba(122,62,255,.45)}
+.fld{display:flex;flex-direction:column;gap:6px}.fld-l{font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.mp{border:1px solid var(--line);border-radius:16px;padding:10px;background:var(--paper);display:flex;flex-direction:column;gap:8px}
+.mp-h{display:flex;align-items:center;gap:10px}.mp-h .mp-q{flex:1;min-width:0;min-height:42px}.mp-h .link{font-size:12.5px;white-space:nowrap}
+.mp-l{max-height:210px;overflow:auto;display:flex;flex-direction:column}
+.modal .mp-i,.mp-i{display:flex;flex-direction:row;align-items:center;gap:10px;padding:8px 6px;margin:0;border-radius:10px;cursor:pointer}.mp-i[hidden]{display:none}.mp-i:hover{background:var(--cloud)}
+.mp-i input{width:20px;height:20px;min-height:0;flex:0 0 auto;accent-color:var(--ember);margin:0}.mp-i span{min-width:0}.mp-i b{display:block;font-size:13.5px;font-weight:500;color:var(--ink)}.mp-i small{font-size:12px;color:var(--haze)}
+.dq-wn{margin:0 0 16px;padding:0;list-style:none;counter-reset:w;display:flex;flex-direction:column;gap:12px}.dq-wn li{counter-increment:w;position:relative;padding-left:40px}.dq-wn li::before{content:counter(w);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:10px;background:var(--ember-soft);color:var(--ember-ink);display:grid;place-items:center;font-weight:700;font-size:13px}
+.dq-wn b{font-size:15px}.dq-wn p{margin:2px 0 0;font-size:13.5px;color:var(--ink-2)}
+.dq-al{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.modal .dq-tgl,.dq-tgl{display:flex;flex-direction:row;align-items:center;gap:10px;margin:0;font-size:14px;color:var(--ink);cursor:pointer}.dq-tgl input{width:20px;height:20px;min-height:0;accent-color:var(--ember);margin:0;flex:0 0 auto}
+.dq-al-n{display:flex;align-items:center;gap:6px;flex:0 0 auto}.dq-al-n input{width:72px;min-height:40px;text-align:center;padding:0 6px}.dq-al-n small{font-size:12px;color:var(--haze);width:68px}
+.dq-sq{width:100%;min-height:48px;margin-bottom:12px}
+.dq-tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.dq-st tr.go{cursor:pointer}.dq-st .nw{white-space:nowrap}.dq-st td{overflow-wrap:anywhere}
+.dq-at{display:flex;gap:8px;align-items:center;margin-bottom:12px}.dq-at .dq-sq{margin:0;flex:1;min-width:0}.dq-at .st-sel{height:48px;width:auto;flex:0 0 auto;padding-right:28px}
+.dq-pg{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px}.dq-pg .muted{margin-right:auto}
+.dq-hp{display:flex;flex-direction:column;gap:10px}.dq-hp>div{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:16px}.dq-hp i{width:40px;height:40px;border-radius:12px;background:var(--ember-soft);color:var(--ember-ink);display:grid;place-items:center;flex:0 0 auto}.dq-hp i svg{width:20px;height:20px}.dq-hp span{flex:1;min-width:0}.dq-hp b{display:block;font-size:14.5px}.dq-hp small{font-size:12.5px;color:var(--haze);overflow-wrap:anywhere}
+.nf-i.ann{cursor:default}.nf-i.ann p{margin:4px 0 6px;font-size:13px;color:var(--ink-2);white-space:pre-line}
+.btn.ghost.warn{background:var(--paper);color:var(--error);border:1px solid #F1C4C2}.btn.ghost.warn:hover{background:var(--error-soft)}
+/* Apps & quick items */
+.modal.apps .modal-card{max-width:460px}
+.ap-find{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--mist);padding:0 14px;font:inherit;font-size:14px;color:var(--haze);cursor:pointer;margin-bottom:14px;text-align:left}.ap-find svg{width:19px;height:19px;flex:0 0 auto}
+.ap-g{margin-bottom:12px}.ap-r{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.ap-i{border:0;background:none;padding:8px 2px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;font:inherit;color:var(--ink);text-align:center}.ap-i:hover{background:var(--mist)}
+.ap-i i{width:46px;height:46px;border-radius:15px;background:var(--ember-soft);color:var(--ember-ink);display:grid;place-items:center}.ap-i i svg{width:21px;height:21px}.ap-i b{font-size:11.5px;font-weight:500;line-height:1.25;letter-spacing:-.01em}.ap-q{font-size:16px;margin:18px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+/* Carta organisasi */
+.dq-org{display:flex;flex-direction:column;gap:8px}
+.og summary,.og-l{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper);list-style:none}
+.og summary{cursor:pointer}.og summary::-webkit-details-marker{display:none}.og summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--haze);border-bottom:2px solid var(--haze);transform:rotate(45deg);margin:0 4px 4px 2px;transition:transform .2s}.og[open]>summary::after{transform:rotate(-135deg);margin:4px 4px 0 2px}
+.og[open]>summary{background:var(--mist)}.og .grow{min-width:0}.og b{display:block;font-size:14px;line-height:1.3}.og small{font-size:12px;color:var(--haze)}
+.og-k{display:flex;flex-direction:column;gap:8px;margin:8px 0 2px 18px;padding-left:12px;border-left:2px solid var(--mist-2)}
+@media (max-width:599px){
+  .top .actions .me-chip{display:none}
+  .dq{grid-template-columns:repeat(2,minmax(0,1fr))}.dq>*,.dq-cols>*{grid-column:1/-1;order:9}
+  .dq>.dq-hi{order:0}.dq>.dq-clk{order:1}.dq>.dq-leave,.dq>.dq-claim{order:2;grid-column:auto}.dq>.dq-slip{order:3}.dq>.dq-calc{order:4}.dq-cols>.dq-task{order:5}.dq-cols>.dq-wid{order:6}.dq>.dq-wh{order:7}.dq-cols>.dq-bday{order:8}
+  .dq-leave .dq-dn,.dq-claim .dq-dn{flex-direction:column;gap:12px}.dq-leave .dq-lg,.dq-claim .dq-lg{width:100%}
+  .dq-leave .card-h,.dq-claim .card-h{flex-direction:column;align-items:flex-start;gap:4px}
+  .dq-foot{display:none}
+  .dq-ch .st-sel{flex:1 1 100%}.dq-ch h3{flex:1 1 100%}.dq-nav{flex:1}.dq-nav button{flex:1}
+  .dq-dl{max-height:none}
+  .dq-st thead{display:none}.dq-st tr{display:block;padding:10px 12px;border-top:1px solid var(--line)}.dq-st tbody tr:first-child{border-top:0}.dq-st td{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:10px;border:0;padding:3px 0;font-size:13.5px}.dq-st td::before{content:attr(data-l);grid-row:1/9;color:var(--haze);font-size:12.5px}.dq-st td>*{grid-column:2;justify-self:start}.dq-st td:not([data-l]){display:flex;gap:8px}.dq-st td:not([data-l])::before{content:none}.dq-st td:empty{display:none}
+}
+@media (min-width:600px){
+  .dq{grid-template-columns:repeat(12,minmax(0,1fr))}.dq>*{grid-column:1/-1}.dq>.dq-q{grid-column:span 6}
+  .dq-cols{display:block;columns:2;column-gap:12px}.dq-cols>.card{break-inside:avoid;margin:0 0 12px;width:100%}
+  .dq-hi{flex-direction:row;align-items:center;justify-content:space-between}.dq-hi-r{flex-direction:column;align-items:flex-end}
+}
+@media (min-width:900px){.dq-cw{grid-template-columns:minmax(0,1fr) 310px}.dq-dl{max-height:560px}}
+@media (min-width:1200px){
+  .shell.ws .icon-round.dk-only{display:grid}
+  .shell.ws .dq{gap:18px}.shell.ws .dq .card{padding:20px}.shell.ws .dq>.dq-q{grid-column:span 3}.shell.ws .dq-cols{columns:3;column-gap:18px}.shell.ws .dq-cols>.card{margin-bottom:18px}
+  .shell.ws .dq-hi h2{font-size:26px}.dq-hi-r{flex-direction:row;gap:26px}
+  .shell.ws .dq-ring{width:104px;height:104px}.shell.ws .dq-dn{gap:14px}
+  .dq .hc-wk{min-height:122px}
+}
+@media (prefers-reduced-motion:reduce){.dq-star.on svg{animation:none}}
+.dial-wrap.ask .dial{animation:dqAsk 1s ease-in-out 4}
+@keyframes dqAsk{50%{box-shadow:0 0 0 14px rgba(122,62,255,.22)}}
 </style>
 
 </head>
@@ -3041,7 +3196,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function isHR() { return S.me && (S.me.role === 'HR' || S.me.role === 'Admin'); }
 
   var AUTH_ACTIONS = { loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, pushRegister: 1, pushTest: 1, pkLogin: 1, pkRegister: 1 };
-  var WRITE_ACTIONS = { pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1, applyLeaveFor: 1, submitClaimFor: 1, bdWish: 1, infoRequest: 1, infoCancel: 1, empDecide: 1, empEdit: 1, empNextYearCreate: 1, payAdjAdd: 1, payAdjDelete: 1, payUpload: 1, payDecide: 1, payUnlock: 1, claimRunGenerate: 1, claimRunPaid: 1, empProfileSave: 1, empSalaryChange: 1, empSalaryCancel: 1, payRow: 1, paySlipDate: 1 };
+  var WRITE_ACTIONS = { dashTaskAdd: 1, dashTaskSet: 1, pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1, applyLeaveFor: 1, submitClaimFor: 1, bdWish: 1, infoRequest: 1, infoCancel: 1, empDecide: 1, empEdit: 1, empNextYearCreate: 1, payAdjAdd: 1, payAdjDelete: 1, payUpload: 1, payDecide: 1, payUnlock: 1, claimRunGenerate: 1, claimRunPaid: 1, empProfileSave: 1, empSalaryChange: 1, empSalaryCancel: 1, payRow: 1, paySlipDate: 1 };
   // Tindakan payroll boleh ambil beberapa minit (slip PDF setiap staf): had masa klien dipanjangkan
   // Log masuk: had 20 s (bukan 45 s), rangkaian tergantung (cth. tukar Wi-Fi → 4G) dicuba semula sekali secara automatik
   var SHORT_ACTIONS = { loginEmail: 20000, logout: 15000, ping: 15000, pkLogin: 20000, pkLoginOptions: 15000 };
@@ -3298,6 +3453,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     jadual: 'M5.5 5h13A1.5 1.5 0 0 1 20 6.5v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-12A1.5 1.5 0 0 1 5.5 5zM4 10h16M8.5 3v4M15.5 3v4M8 14h2M14 14h2',
     mohon: 'M7 3.5h7l5 5v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1zM13.5 3.5V9H19M9.5 13h5M9.5 16.5h5',
     urus: 'M4 4.5h6.5V11H4zM13.5 4.5H20V11h-6.5zM4 14h6.5v6.5H4zM13.5 14H20v6.5h-6.5z',
+    papan: 'M4 4.5h6.5V11H4zM13.5 4.5H20V11h-6.5zM4 14h6.5v6.5H4zM13.5 14H20v6.5h-6.5z',
     lagi: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.8-3.6 3.9-6 7.5-6s6.7 2.4 7.5 6'
   };
   var ICON = {
@@ -3741,7 +3897,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!S.token) return;
     call('logout').catch(function () { /* token tamat di pelayan */ });
     camStop(); $('modal').hidden = true; $('modal-body').innerHTML = ''; S.gate = false;
-    swrClear(); S.prefetched = false; S.wkHtml = S.statHtml = S.wkData = null; S.wkSel = null; S.dashHtml = null; S.hra = null; S.branch = null; S.urus = null; S.date = null; S.rp = null; S.tk = null; S.cv = null; S.cvCache = {}; S.cvPf = {};
+    swrClear(); S.prefetched = false; S.wkHtml = S.statHtml = S.wkData = null; S.wkSel = null; S.dashHtml = null; S.dqHtml = null; S.dq = null; S.dqC = { m: '', sel: '', dp: '', cache: {} }; S.hra = null; S.branch = null; S.urus = null; S.date = null; S.rp = null; S.tk = null; S.cv = null; S.cvCache = {}; S.cvPf = {};
     S.token = null; S.me = null; S.data = {}; S.onbShown = false; S.greetShown = false;
     LS.del('nara_token'); LS.del('nara_me'); LS.del('nara_left');
     try { var del = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('nara_c_') === 0) del.push(k); } del.forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* abaikan */ }
@@ -3751,7 +3907,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   function logoutLocal() {
-    swrClear(); S.prefetched = false; S.wkHtml = S.statHtml = S.wkData = null; S.wkSel = null; S.dashHtml = null; S.hra = null; S.branch = null; S.urus = null; S.date = null; S.rp = null; S.tk = null; S.cv = null; S.cvCache = {}; S.cvPf = {};
+    swrClear(); S.prefetched = false; S.wkHtml = S.statHtml = S.wkData = null; S.wkSel = null; S.dashHtml = null; S.dqHtml = null; S.dq = null; S.dqC = { m: '', sel: '', dp: '', cache: {} }; S.hra = null; S.branch = null; S.urus = null; S.date = null; S.rp = null; S.tk = null; S.cv = null; S.cvCache = {}; S.cvPf = {};
     S.token = null; S.me = null; S.data = {};
     LS.del('nara_token'); LS.del('nara_me');
     renderLogin('Session expired. Please sign in again.');
@@ -3761,7 +3917,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* ======================= Kerangka ======================= */
   function tabsFor() {
     var t = [{ k: 'hari', l: 'Today' }, { k: 'jadual', l: 'Schedule' }, { k: 'mohon', l: 'Requests' }];
-    if (isMgr()) t.push({ k: 'urus', l: isHR() ? 'HR' : 'Team' });
+    if (isMgr()) t.push({ k: 'urus', l: isHR() ? 'HR' : 'Team' }); else t.push({ k: 'papan', l: 'Dashboard' });
     t.push({ k: 'lagi', l: 'Me' });
     return t;
   }
@@ -3770,7 +3926,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* Tanda NARA HR: reben 'N' + titik 'orang' (People · Technology · Growth) */
   var MARK = '<i class="nara-mark" aria-hidden="true"></i>';
   var BELL = 'M6 9a6 6 0 1 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15.5 6 9M10.2 20.5a2 2 0 0 0 3.6 0';
-  var TAB_TITLE = { jadual: 'Schedule', mohon: 'Requests', urus: '', lagi: 'Me' };
+  var TAB_TITLE = { jadual: 'Schedule', mohon: 'Requests', urus: '', papan: 'Dashboard', lagi: 'Me' };
   function roleName() { return isHR() ? (S.me.role === 'Admin' ? 'Admin' : 'HR') : isMgr() ? 'Manager' : 'Crew'; }
   /* ---------- Desktop (>= 1200 px, pengurus / HR): bar sisi kekal, modul dibuka sebagai halaman penuh ---------- */
   function sideHtml() {
@@ -3812,7 +3968,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<div class="shell dense t-' + S.tab + (isMgr() ? ' ws' : '') + '">' + (isMgr() ? sideHtml() : '') +
       '<header class="top' + (S.tab !== 'hari' ? ' compact' : '') + '">' +
       '<div class="top-row"><div class="brand"><span class="nara-lockup" role="img" aria-label="NARA HR"></span><small class="brand-sub">Sofwah Arabic Grill</small></div>' +
-      '<div class="actions"><button class="icon-round" data-act="notifOpen" aria-label="Notifications" id="bell">' + svg(BELL) + notifBadge(unread) + '</button>' +
+      '<div class="actions"><button class="icon-round dk-only" data-act="dqSearch" aria-label="Search staff" title="Search staff">' + svg(DQ_I.find) + '</button><button class="icon-round dk-only" data-act="dqQuick" aria-label="Quick items" title="Quick items">' + svg(DQ_I.plus) + '</button>' +
+      '<button class="icon-round" data-act="annOpen" id="ann-b" aria-label="Announcements" title="Announcements">' + svg(DQ_I.horn) + annBadge() + '</button><button class="icon-round" data-act="notifOpen" aria-label="Notifications" title="Notifications" id="bell">' + svg(BELL) + notifBadge(unread) + '</button>' +
+      '<button class="icon-round ap-b" data-act="appsOpen" aria-label="Apps" title="Apps">' + svg(GRID_ICO) + '</button>' +
       '<button class="me-chip" data-act="goto" data-v="lagi" aria-label="Profile">' + avatar(me.nama, 'av-lg', '#1B1F4B') + '<span class="me-txt"><b>' + h(titleCase(me.nama)) + '</b><small>' + roleName() + ', ' + h(me.cawangan) + '</small></span></button></div></div>' +
       (S.tab === 'hari'
         ? '<div class="hello"><span class="sub">Assalamualaikum,</span><h1>' + h(titleCase(me.nama)) + '</h1>' +
@@ -3827,7 +3985,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     // Skrin dimuat selepas pintu (privasi / PIN sementara) dilepasi supaya tiada ralat "sila tukar PIN" di latar
     if (!me.privasi) privacyGate();
     else if (me.tukarPin) pinGate();
-    else { route(); if (!deepLink()) onboarding(); setTimeout(clockFlush, 1200); setTimeout(notifLoad, 1800); } // clock tertangguh (offline / sesi tamat) dihantar; 1.6.0: loceng + hari jadi
+    else { route(); if (!deepLink()) onboarding(); setTimeout(clockFlush, 1200); setTimeout(notifLoad, 1800); setTimeout(annPaint, 3000); } // clock tertangguh (offline / sesi tamat) dihantar; 1.6.0: loceng + hari jadi
   }
   /** Pautan dari notifikasi telefon (cth. /hr/#cuti-umum) → buka terus skrin berkaitan. */
   function deepLink() {
@@ -3836,6 +3994,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* abaikan */ }
       S.tab = 'urus'; S.urus = null; renderShell();
       setTimeout(function () { var c = $('loc-card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 1200);
+      return true;
+    }
+    if (hsh === '#clock' || hsh === '#papan') { // QR Clock In di cawangan → Today; notifikasi tugasan → Dashboard
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* abaikan */ }
+      if (hsh === '#papan' && isMgr()) LS.set('nara_dqv', 'dash');
+      var want = hsh === '#clock' ? 'hari' : isMgr() ? 'urus' : 'papan';
+      if (S.tab !== want || S.urus) { S.tab = want; S.urus = null; renderShell(); }
+      if (hsh === '#clock') setTimeout(function () { var w = document.querySelector('.dial-wrap'); if (w) { w.classList.add('ask'); setTimeout(function () { w.classList.remove('ask'); }, 4200); } }, 900);
       return true;
     }
     if (hsh !== '#cuti-umum') return false;
@@ -3925,7 +4091,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var top = document.querySelector('.top'); if (top) top.classList.toggle('compact', S.tab !== 'hari');
     var m = $('main'); if (m) { m.classList.remove('enter'); void m.offsetWidth; m.classList.add('enter'); }
     if (S.tab === 'bara' || S.tab === 'game') S.tab = 'hari';
-    var r = { hari: loadToday, jadual: loadWeek, mohon: loadMohon, urus: loadUrus, lagi: loadLagi }[S.tab] || loadToday;
+    var r = { hari: loadToday, jadual: loadWeek, mohon: loadMohon, urus: loadUrus, papan: loadPapan, lagi: loadLagi }[S.tab] || loadToday;
     r(); sideSync();
   }
 
@@ -4262,7 +4428,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var r = {}; Object.keys(d.rekod || {}).forEach(function (k) { r[k] = d.rekod[k]; });
     r[step] = hm(at);
     d.rekod = r; d.langkah = clockNext(r, (d.syif || {}).kategori); d.langkahLabel = STEP_LBL[d.langkah];
-    S.data.today = d; renderToday(d);
+    S.data.today = d; renderToday(d); dqClockPaint();
   }
   function clockApply(res) {
     var d = S.data.today || {};
@@ -4273,6 +4439,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     } else if (res) d = res;
     S.data.today = d; cacheSet('today', d);
     if (S.tab === 'hari' && $('dial-ring') && !document.querySelector('.dial.hold') && $('modal').hidden) renderToday(d);
+    dqClockPaint();
   }
   function clockRefresh() {
     delete FRESH[swrKey('today')];
@@ -4282,6 +4449,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       // Jangan lukis semula semasa staf menekan dial / kamera terbuka
       var holding = document.querySelector('.dial.hold') || !$('modal').hidden || S.cam;
       if (S.tab === 'hari' && $('dial-ring') && !holding) renderToday(t);
+      dqClockPaint();
     }).catch(function () { /* pilihan */ });
   }
   function clockSend(item, sheet) {
@@ -4289,7 +4457,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       clockQDel(item.p.cid);
       clockApply(res);
       var after = res && res.lokasi ? function () { locNotice(res.lokasi, true); } : res && res.langkah === 'selesai' ? plAsk : null; // Shift Pulse selepas clock out terakhir
-      if (sheet && res && res.baru && S.tab === 'hari') clockSheet(res.baru, sheet, after);
+      if (sheet && res && res.baru && (S.tab === 'hari' || $('dq-cb'))) clockSheet(res.baru, sheet, after);
       else if (after) setTimeout(after, res.lokasi ? 1200 : 1600);
       setTimeout(clockRefresh, 2500); // status lewat, rakan sesyif: segar di latar
       return res;
@@ -5051,12 +5219,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<div class="modwin-body">' + (gmod ? subTabs(gmod) : '') + sel + '<div id="urus-body"><div class="card">' + SKEL + '</div></div></div></div></div>';
     }
     S.urusAnim = false;
-    setMain('<div class="mod-hub hub2' + (mod ? ' behind' : '') + '">' + quick + '<div id="hub-dash">' + (S.dashHtml || '<section class="card">' + SKEL + '</section><section class="card">' + SKEL + '</section>') + '</div>' +
+    setMain('<div class="mod-hub hub2' + (mod ? ' behind' : '') + '">' + quick + dqSwitch() + '<div id="hub-dash">' + (dqView() === 'dash' ? S.dqHtml || dqSkel() : S.dashHtml || '<section class="card">' + SKEL + '</section><section class="card">' + SKEL + '</section>') + '</div>' +
       '<div class="hub-all" id="hub-all"><h2 class="hub-h">All modules</h2>' + groups + '</div></div>' + win);
     document.documentElement.classList.toggle('modal-open', !!mod);
     var stOn = document.querySelector('.subtabs .on'); if (stOn) { var stP = stOn.parentNode; stP.scrollLeft = Math.max(0, stOn.offsetLeft - (stP.clientWidth - stOn.offsetWidth) / 2); }
     sideSync();
-    if (!mod) { uRingkasan(); return; }
+    if (!mod) { hubHome(); return; }
     var fn = { ringkasan: uRingkasan, liputan: uLiputan, kelulusan: uKelulusan, jadual: uJadual, tugasan: uTugasan,
       lvApply: function () { bhPick('lv'); }, lvStatus: uLvStatus, lvTypes: uLvTypes, lvPending: function () { uKelulusan('cuti'); },
       empReq: uEmpReq, empDir: uEmpDir, empNext: uEmpNext, tsWeek: function () { uTimesheet('minggu'); }, tsMonth: function () { uTimesheet('bulan'); },
@@ -5179,7 +5347,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function uRingkasan() {
     swr([{ a: 'dashboard', mem: true }], function (res) {
       var d = res[0];
-      var box = S.urus === 'ringkasan' ? $('urus-body') : (!S.urus && S.tab === 'urus' ? $('hub-dash') : null);
+      var box = S.urus === 'ringkasan' ? $('urus-body') : (!S.urus && S.tab === 'urus' && dqView() === 'ops' ? $('hub-dash') : null);
       if (!box) return;
       var t = d.jumlah;
       var sched = Number(t.dijadual || 0), inn = Number(t.hadir || 0), late = Math.min(inn, Number(t.lewat || 0));
@@ -8142,7 +8310,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     },
     ack: function (el) {
       busy(el, true);
-      call('ackNotice', { row: Number(el.dataset.row) }).then(function () { toast('Thank you.'); loadLagi(); }).catch(function (e) { busy(el, false); fail(e); });
+      call('ackNotice', { row: Number(el.dataset.row) }).then(function () { toast('Thank you.'); if (S.tab === 'lagi') loadLagi(); if (!$('modal').hidden) ACT.annOpen(); annPaint(); }).catch(function (e) { busy(el, false); fail(e); });
     },
     decide: function (el) {
       var kind = el.dataset.kind, v = el.dataset.v;
@@ -10826,6 +10994,425 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
 
   /* ======================= Mula ======================= */
+  /* ======================= Dashboard (NARA HR 1.11.0, arahan CEO 30/12/2026) =======================
+     Fungsi sama seperti Dashboard QuickHR dengan rekaan NARA: kad Leave / Claim / Payslips / Clock, Calendar + senarai hari,
+     Department, Direct subordinates, Task, Birthdays dan widget tamat tempoh. Manager / HR: suis Dashboard | Operations. */
+  var DQ_I = {
+    find: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L20 20', plus: 'M12 5v14M5 12h14', horn: 'M4 10v4h3l7 4V6l-7 4zM17.5 9a4 4 0 0 1 0 6',
+    apps: 'M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01', star: 'M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.6l6.1-.8z',
+    gift: 'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7zM12 7c1.5-3 5-3.5 5-1.5S14 7 12 7z', cal: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4',
+    task: 'M4.5 4.5h15v15h-15zM8.5 12.5l2.5 2.5 4.5-5.5', slip: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6', clk: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2',
+    org: 'M9 3.5h6v5H9zM3 15.5h6v5H3zM15 15.5h6v5h-6zM12 8.5v3.5M6 15.5V12h12v3.5', log: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7', help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M9.3 9.3a2.7 2.7 0 0 1 5.3.8c0 1.8-2.6 2.2-2.6 3.7M12 16.8v.1',
+    out: 'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10', me: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.8-3.6 3.9-6 7.5-6s6.7 2.4 7.5 6', team: 'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M21 19v-1a4 4 0 0 0-3-3.8M15.5 3.2a3.5 3.5 0 0 1 0 6.6',
+    doc: 'M6 3h9l4 4v14H6zM14 3v5h5', gear: 'M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19 12a7 7 0 0 0-.1-1.3l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2.2-1.3L14 3h-4l-.4 2.4a7 7 0 0 0-2.2 1.3l-2.3-.9-2 3.4 2 1.5a7 7 0 0 0 0 2.6l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2.2 1.3L10 21h4l.4-2.4a7 7 0 0 0 2.2-1.3l2.3.9 2-3.4-2-1.5c.1-.4.1-.9.1-1.3z',
+    dots: 'M12 5.5h.01M12 12h.01M12 18.5h.01', new: 'M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1'
+  };
+  S.dqC = { m: '', sel: '', dp: '', cache: {} };
+  /* What's new (gaya Enhancements): tajuk, senarai, I acknowledge */
+  var WHATS_NEW = { v: '1.11.0', t: 'What’s new · December 2026', i: [
+    ['New Dashboard', 'Leave, Claim, Payslips and Clock cards, a full calendar with a day list, department, direct subordinates, birthdays and expiry reminders on one page.'],
+    ['Tasks', 'Add your own to do list. Managers and HR can assign tasks to staff, and everyone can update the status with a remark.'],
+    ['Quick items and Apps', 'Search staff, open any form in one tap, see the organisation chart, announcements and, for HR, the audit log.'],
+    ['Clock from the Dashboard', 'Clock in and clock out with your selfie and location without leaving the page.']
+  ] };
+  function dqView() { return LS.get('nara_dqv') === 'ops' ? 'ops' : 'dash'; }
+  function dqSwitch() {
+    if (!isMgr()) return '';
+    var v = dqView();
+    return '<div class="dq-swb"><div class="seg mini" role="group" aria-label="Dashboard view">' + [['dash', 'Dashboard'], ['ops', 'Operations']].map(function (x) {
+      return '<button data-act="dqView" data-v="' + x[0] + '" aria-pressed="' + (v === x[0]) + '">' + x[1] + '</button>';
+    }).join('') + '</div></div>';
+  }
+  function dqBox() { return S.tab === 'papan' || (S.tab === 'urus' && !S.urus && dqView() === 'dash') ? $('hub-dash') : null; }
+  function dqSkel() { return '<div class="dq"><section class="card dq-hi">' + SKEL + '</section><section class="card dq-q">' + SKEL + '</section><section class="card dq-q">' + SKEL + '</section><section class="card dq-calc">' + SKEL + '</section></div>'; }
+  function hubHome() { if (dqView() === 'ops') uRingkasan(); else dqLoad(); }
+  function loadPapan() { setMain('<div class="mod-hub hub2"><div id="hub-dash">' + (S.dqHtml || dqSkel()) + '</div></div>'); dqLoad(); }
+  function dqLoad() {
+    if (!S.data.today) { var ct = cacheGet('today'); if (ct && ct.tarikh === ymd(today())) S.data.today = ct; }
+    if (S.dqHtml && S.dq) { dqCalDraw(); dqTick(); dqClockPaint(); }
+    swr([{ a: 'dash', mem: true }], function (r) { dqTake(r[0]); dqRender(); }, function (e) { var b = dqBox(); if (b && !S.dq) b.innerHTML = '<section class="card">' + errBox(e) + '</section>'; });
+    if (!S.data.today || S.data.today.tarikh !== ymd(today())) call('today').then(function (t) { S.data.today = t; cacheSet('today', t); dqClockPaint(); }).catch(function () { /* kad clock kekal */ });
+  }
+  function dqTake(d) { S.dq = d; S.dqC.cache = {}; S.dqC.cache[d.cal.bulan] = d.cal; if (!S.dqC.m) S.dqC.m = d.cal.bulan; if (!S.dqC.sel) S.dqC.sel = d.hariIni; }
+  function dqRender() {
+    var box = dqBox(); if (!box || !S.dq) return;
+    var d = S.dq, keep = ['dq-t', 'dq-bd', 'dq-dp', 'dq-sb'].map(function (i) { var x = $(i); return x ? x.scrollTop : 0; });
+    box.innerHTML = '<div class="dq">' + dqHi(d) + dqClockCard() + dqDonut('leave', d) + dqDonut('claim', d) + dqSlips(d) + dqCalCard(d) + '<div class="dq-cols">' + dqDeptCard(d) + dqTaskCard(d) + dqBdCard(d) + dqSubCard(d) + dqWidCards(d) + '</div>' + dqGear(d) + '</div>';
+    S.dqHtml = box.innerHTML;
+    ['dq-t', 'dq-bd', 'dq-dp', 'dq-sb'].forEach(function (i, n) { var x = $(i); if (x && keep[n]) x.scrollTop = keep[n]; });
+    dqCalDraw(); dqTick(); dqClockPaint(); annPaint();
+  }
+  /* ---------- Kad atas ---------- */
+  function dqHi(d) {
+    var n = d.kira.acara + d.kira.widget, dt = parseYmdL(d.hariIni), wn = LS.get('nara_wn') !== WHATS_NEW.v;
+    return '<section class="card dq-hi"><div class="dq-hi-m"><span class="dq-hi-logo">' + MARK + '</span><div><span class="dq-hi-e">Assalamualaikum</span><h2>' + h(d.nama) + '</h2><b>' + h(d.syarikat) + '</b><p>' + h(d.alamat) + '</p></div></div>' +
+      '<div class="dq-hi-r"><div class="dq-hi-d"><b>' + dt.getDate() + '</b><span>' + h(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][dt.getDay()]) + '<small>' + h(MON_L[dt.getMonth()] + ' ' + dt.getFullYear()) + '</small></span></div>' +
+      '<div class="dq-hi-b"><button class="dq-pill" data-act="dqToday"><i class="dq-star' + (n ? ' on' : '') + '">' + svg(DQ_I.star) + '</i>Today’s notifications <b>' + n + '</b></button>' +
+      '<button class="dq-pill" data-act="dqNew">' + (wn ? '<i class="dq-dot"></i>' : '') + 'What’s new</button></div></div></section>';
+  }
+  function dqDonut(kind, d) {
+    var lv = kind === 'leave', x = lv ? d.cuti : d.tuntutan, R = 40, C = 2 * Math.PI * R, tot = x.mohon, off = 0;
+    var seg = [['a', x.lulus], ['w', x.tunggu], ['r', x.tolak]].map(function (s) {
+      if (!s[1] || !tot) return ''; var len = C * s[1] / tot, o = '<circle cx="50" cy="50" r="' + R + '" class="dn-' + s[0] + '" stroke-dasharray="' + Math.max(1, len - (s[1] === tot ? 0 : 3)).toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="' + (-off).toFixed(1) + '"/>'; off += len; return o;
+    }).join('');
+    var row = function (c, l, v) { return '<div><span><i class="dn-' + c + '"></i>' + l + '</span><b>' + v + '</b></div>'; };
+    return '<section class="card dq-q dq-' + kind + '"><div class="card-h"><h3>' + (lv ? 'Leave' : 'Claim') + '</h3><button class="link" data-act="dqGo" data-v="' + (lv ? 'cuti' : 'tuntutan') + '">' + (lv ? 'Apply leave' : 'New claim') + '</button></div>' +
+      '<div class="dq-dn"><div class="dq-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="' + R + '" class="dq-trk"/><g transform="rotate(-90 50 50)">' + seg + '</g></svg><span><b>' + tot + '</b><small>' + (lv ? (tot === 1 ? 'day' : 'days') : (tot === 1 ? 'claim' : 'claims')) + '</small></span></div>' +
+      '<div class="dq-lg">' + row('t', 'Applied', tot) + row('a', 'Approved', x.lulus) + row('w', 'Pending', x.tunggu) + (x.tolak ? row('r', 'Rejected', x.tolak) : '') + '</div></div><small class="dq-foot">Your own ' + (lv ? 'leave' : 'claims') + ', ' + d.hariIni.slice(0, 4) + '</small></section>';
+  }
+  function dqSlips(d) {
+    return '<section class="card dq-q dq-slip"><div class="card-h"><h3>Payslips</h3><button class="link" data-act="goto" data-v="lagi">All payslips</button></div><div class="dq-sl">' + d.slip.map(function (s) {
+      var m = s.b.split('-'), t = MON_L[+m[1] - 1] + ' ' + m[0];
+      return s.ada ? '<button data-act="dqSlip" data-v="' + s.b + '"><i>' + svg(DQ_I.slip) + '</i><span><b>' + t + '</b><small>Ready to view</small></span><em>View</em></button>'
+        : '<div><i>' + svg(DQ_I.slip) + '</i><span><b>' + t + '</b><small>Not ready yet</small></span></div>';
+    }).join('') + '</div></section>';
+  }
+  function dqClockCard() {
+    return '<section class="card dq-q dq-clk" id="dq-clk"><div class="card-h"><h3>Clock</h3><button class="link" data-act="myAtt">My attendance</button></div><div class="dq-led"><b id="dq-led">--:--</b><i id="dq-led-s">--</i></div><span class="dq-cd" id="dq-cd"></span>' +
+      '<div class="dq-cb" id="dq-cb"></div></section>';
+  }
+  function dqTick() {
+    clearInterval(S.dqTimer);
+    var f = function () {
+      var a = $('dq-led'), b = $('dq-led-s'); if (!a) { clearInterval(S.dqTimer); return; }
+      var n = new Date(); a.textContent = pad2(n.getHours()) + ':' + pad2(n.getMinutes()); b.textContent = pad2(n.getSeconds());
+    };
+    f(); S.dqTimer = setInterval(f, 1000);
+  }
+  function dqClockPaint() {
+    var cb = $('dq-cb'); if (!cb) return;
+    var d = S.data.today, r = d && d.rekod || {}, sy = d && d.syif || {}, st = d ? d.langkah : '', leave = d && d.cuti && !r.masuk;
+    var two = r.masuk2 || r.keluar2 || st === 'masuk2' || st === 'keluar2';
+    var btn = function (kind, l, on, t1, t2) {
+      return '<button class="dq-ck ' + kind + '" data-act="dqClock"' + (on ? '' : ' disabled') + '><span>' + l + '</span><b>' + h(t1 || '--:--') + (two ? ' · ' + h(t2 || '--:--') : '') + '</b></button>';
+    };
+    cb.innerHTML = btn('in', 'Clock in', !!d && !leave && (st === 'masuk' || st === 'masuk2'), r.masuk, r.masuk2) + btn('out', 'Clock out', !!d && !leave && (st === 'keluar' || st === 'keluar2'), r.keluar, r.keluar2);
+    var c = $('dq-cd'); if (c) c.textContent = fmtDay(today()) + (!d ? '' : leave ? ' · On leave' : st === 'selesai' ? ' · Done for today' : sy.kategori === 'Rehat' ? ' · Rest day' : sy.kod ? ' · ' + sy.kod + ' ' + splitInline(sy.teks || '') : ' · No shift set');
+  }
+  /* ---------- Kalendar ---------- */
+  function dqDeptName(k) { var o = (S.dq.pilihan.jabatan || []).filter(function (x) { return x.k === k; })[0]; return o ? o.n : k; }
+  function dqCalCard(d) {
+    return '<section class="card dq-calc hc" id="dq-calc"><div class="dq-ch"><h3 id="dq-ct"></h3><div class="dq-nav"><button data-act="dqCal" data-v="-12" aria-label="Previous year">«</button><button data-act="dqCal" data-v="-1" aria-label="Previous month">‹</button><button class="t" data-act="dqCal" data-v="0" id="dq-now">Today</button><button data-act="dqCal" data-v="1" aria-label="Next month">›</button><button data-act="dqCal" data-v="12" aria-label="Next year">»</button></div>' +
+      '<select id="dq-dep" class="st-sel" aria-label="Department"><option value="">All departments</option>' + d.pilihan.jabatan.map(function (x) { return '<option value="' + h(x.k) + '"' + (S.dqC.dp === x.k ? ' selected' : '') + '>' + h(x.n) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="dq-cw"><div id="dq-cal" class="dq-calb"></div><div class="dq-day" id="dq-day"></div></div>' +
+      '<div class="dq-key">' + [['g-tahunan', 'Annual'], ['g-sakit', 'Medical'], ['g-tanpagaji', 'No pay'], ['g-ganti', 'Replacement'], ['g-khas', 'Other leave'], ['k-cu', 'Public holiday'], ['k-hj', 'Birthday'], ['k-tugas', 'Task']].map(function (x) { return '<span class="hc-bar ' + x[0] + '"></span>' + x[1]; }).map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div></section>';
+  }
+  function dqEv(d) { var dp = S.dqC.dp; return d.ev.filter(function (e) { return !dp || e.k === 'cu' || (e.k === 'tugas' && !e.w) || e.dp === dp; }); }
+  function dqEvT(e) { return e.k === 'cuti' ? (e.j ? LV_EN[e.j] || tr(e.j) : 'On leave') : e.k === 'hj' ? 'Birthday' : e.k === 'cu' ? 'Public holiday' + (e.tutup ? ' · branches closed' : '') : 'Task' + (e.w ? ' · ' + e.w : ''); }
+  function dqCalGo(m) {
+    S.dqC.m = m; if (S.dqC.sel.slice(0, 7) !== m) S.dqC.sel = S.dq.hariIni.slice(0, 7) === m ? S.dq.hariIni : m + '-01';
+    dqCalDraw();
+    if (S.dqC.cache[m]) return;
+    call('dashCal', { bulan: m }).then(function (c) { S.dqC.cache[m] = c; if (S.dqC.m === m) dqCalDraw(); }).catch(fail);
+  }
+  function dqCalDraw() {
+    var box = $('dq-cal'), C = S.dqC; if (!box || !S.dq) return;
+    var t = $('dq-ct'), now = $('dq-now'), ym = C.m.split('-'); if (t) t.textContent = MON_L[+ym[1] - 1] + ' ' + ym[0]; if (now) now.disabled = C.m === S.dq.hariIni.slice(0, 7);
+    var dep = $('dq-dep'); if (dep) dep.onchange = function () { C.dp = dep.value; dqCalDraw(); };
+    var d = C.cache[C.m]; if (!d) { box.innerHTML = SKEL; var dy = $('dq-day'); if (dy) dy.innerHTML = ''; return; }
+    var narrow = window.innerWidth < 760, ev = dqEv(d), first = hcD(d.mula), last = hcD(d.akhir), lead = (first.getDay() + 6) % 7, start = addDays(first, -lead), weeks = Math.ceil((lead + last.getDate()) / 7), MAXL = narrow ? 3 : 4, wk = '';
+    var card = $('dq-calc'); if (card) card.classList.toggle('narrow', narrow);
+    for (var w = 0; w < weeks; w++) {
+      var ws = addDays(start, w * 7), wsY = ymd(ws), weY = ymd(addDays(ws, 6)), lanes = [], more = [0, 0, 0, 0, 0, 0, 0], placed = [];
+      ev.filter(function (e) { return e.a <= weY && e.b >= wsY; }).forEach(function (e) {
+        var a = e.a < wsY ? wsY : e.a, b = e.b > weY ? weY : e.b, c0 = Math.round((hcD(a) - ws) / 864e5), c1 = Math.round((hcD(b) - ws) / 864e5), c, L;
+        for (L = 0; L < MAXL; L++) {
+          var free = true; for (c = c0; c <= c1; c++) if (lanes[L] && lanes[L][c]) { free = false; break; }
+          if (free) { lanes[L] = lanes[L] || []; for (c = c0; c <= c1; c++) lanes[L][c] = 1; placed.push({ e: e, c0: c0, c1: c1, L: L, l: e.a < wsY, r: e.b > weY }); return; }
+        }
+        for (c = c0; c <= c1; c++) more[c]++;
+      });
+      var nL = Math.max(1, lanes.length), hasM = more.some(function (x) { return x; });
+      wk += '<div class="hc-wk" style="grid-template-rows:' + (narrow ? '24px' : '30px') + ' repeat(' + nL + ',' + (narrow ? '6px' : '22px') + ')' + (hasM ? (narrow ? ' 14px' : ' 20px') : '') + ' 1fr">';
+      for (var i = 0; i < 7; i++) {
+        var dd = addDays(ws, i), dy2 = ymd(dd), hol = ev.some(function (e) { return e.k === 'cu' && e.a === dy2; });
+        wk += '<button type="button" class="hc-day' + (dy2.slice(0, 7) !== d.bulan ? ' out' : '') + (dy2 === d.hariIni ? ' today' : '') + (dy2 === C.sel ? ' sel' : '') + (hol ? ' hol' : '') + '" style="grid-column:' + (i + 1) + ';grid-row:1/-1" data-act="dqDay" data-v="' + dy2 + '" aria-label="' + h(fmtDay(dd)) + '"><span class="hc-n">' + dd.getDate() + '</span></button>';
+      }
+      wk += placed.map(function (p) {
+        var e = p.e, g = e.k === 'cuti' ? ' g-' + e.g : '';
+        return '<span class="hc-bar k-' + e.k + g + (e.st === 'Menunggu' ? ' pend' : '') + (p.l ? ' cl' : '') + (p.r ? ' cr' : '') + '" style="grid-column:' + (p.c0 + 1) + '/' + (p.c1 + 2) + ';grid-row:' + (p.L + 2) + '" title="' + h(e.n + ' · ' + dqEvT(e)) + '">' + (narrow ? '' : '<em>' + h(e.n) + '</em>') + '</span>';
+      }).join('') + (hasM ? more.map(function (n, i) { return n ? '<button type="button" class="hc-more dq-more" style="grid-column:' + (i + 1) + ';grid-row:' + (nL + 2) + '" data-act="dqMore" data-v="' + ymd(addDays(ws, i)) + '">+' + n + (narrow ? '' : ' more') + '</button>' : ''; }).join('') : '') + '</div>';
+    }
+    box.innerHTML = '<div class="hc-cal"><div class="hc-head">' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(function (x) { return '<span>' + (narrow ? x.charAt(0) : x) + '</span>'; }).join('') + '</div>' + wk + '</div>';
+    dqDayDraw();
+  }
+  function dqDayItems(day) {
+    var d = S.dqC.cache[day.slice(0, 7)]; if (!d) return [];
+    return dqEv(d).filter(function (e) { return e.a <= day && e.b >= day; });
+  }
+  function dqTp(tp) { return tp === 'Separuh (pagi)' ? 'Half day · A.M.' : tp === 'Separuh (petang)' ? 'Half day · P.M.' : ''; }
+  function dqDayHtml(day, max) {
+    var dd = parseYmdL(day), L = dqDayItems(day), rest = max && L.length > max + 1 ? L.length - max : 0, blk = pad2(dd.getDate()) + ' ' + MON[dd.getMonth()].toUpperCase();
+    if (rest) L = L.slice(0, max);
+    return L.length ? L.map(function (e) {
+      var when = e.k === 'cuti' ? (e.a === e.b ? dmyL(e.a) + (dqTp(e.tp) ? ' · ' + dqTp(e.tp) : '') : dmyL(e.a) + ' to ' + dmyL(e.b)) : e.k === 'tugas' ? ({ Belum: 'To do', Sedang: 'In progress' }[e.st] || '') : dmyL(e.a);
+      return '<div class="dq-it hc-bar k-' + e.k + (e.g ? ' g-' + e.g : '') + '"><span class="dq-blk"><b>' + h(initials(e.n).charAt(0)) + '</b><small>' + blk + '</small></span><span class="grow"><b>' + h(e.n) + '</b><small>' + h(when) + '</small><small class="k">' + h(dqEvT(e)) + '</small>' + (e.c || (e.k === 'cuti' && e.j) ? '<small>' + (e.k === 'cuti' && e.j ? '<span class="dq-st1 ' + (e.st === 'Lulus' ? 'ok">Approved' : 'wt">Pending') + '</span>' : '') + (e.c ? (e.k === 'cuti' && e.j ? ' · ' : '') + h(e.c) : '') + '</small>' : '') + '</span></div>';
+    }).join('') + (rest ? '<button class="btn ghost small block" data-act="dqMore" data-v="' + day + '">See ' + rest + ' more</button>' : '') : '<div class="hc-empty">Nothing on this day.</div>';
+  }
+  function dmyL(v) { var p = String(v).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+  function dqDayDraw() {
+    var b = $('dq-day'); if (!b) return; var day = S.dqC.sel, n = dqDayItems(day).length;
+    b.innerHTML = '<div class="hc-ag-h"><b>' + h(fmtDay(parseYmdL(day))) + '</b><span>' + (n ? n + ' item' + (n > 1 ? 's' : '') : '') + '</span></div><div class="dq-dl">' + dqDayHtml(day, window.innerWidth < 760 ? 4 : 0) + '</div>' +
+      '<button class="btn ghost small block" data-act="dqTaskNew" data-v="' + day + '">+ Add to do list</button>';
+  }
+  /* ---------- Tugasan ---------- */
+  var DQ_TS = { Belum: ['To do', 'orange'], Sedang: ['In progress', 'blue'], Selesai: ['Done', 'green'] };
+  function dqOrd(n) { return n + (n % 100 > 10 && n % 100 < 14 ? 'th' : { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'); }
+  function dqDue(day) {
+    var n = Math.round((parseYmdL(day) - parseYmdL(S.dq.hariIni)) / 864e5);
+    return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : n < 0 ? -n + ' days late' : dqOrd(parseYmdL(day).getDate()) + ' ' + MON[parseYmdL(day).getMonth()];
+  }
+  function dqTaskCard(d) {
+    var t = parseYmdL(d.hariIni), L = d.tugas.saya;
+    return '<section class="card dq-3 dq-task"><div class="card-h"><div><h3>Task</h3><small class="muted">' + h(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][t.getDay()] + ' ' + dqOrd(t.getDate()) + ' ' + MON_L[t.getMonth()] + ', ' + t.getFullYear()) + '</small></div><button class="btn small" data-act="dqTaskNew">+ Add</button></div>' +
+      '<div class="dq-ls" id="dq-t">' + (L.length ? L.map(function (x) {
+        var late = x.st !== 'Selesai' && x.d < d.hariIni;
+        return '<div class="dq-tk' + (x.st === 'Selesai' ? ' done' : '') + '"><button class="dq-chk" data-act="dqTick" data-v="' + h(x.r) + '" aria-label="' + (x.st === 'Selesai' ? 'Mark as to do' : 'Mark as done') + '">' + svg('M5 12.5l4.5 4.5L19 7.5') + '</button><span class="grow"><b>' + h(x.t) + '</b><small' + (late ? ' class="bad"' : '') + '>' + h(dqDue(x.d)) + (x.by && x.by !== x.id ? ' · from ' + h(x.byn) : '') + (x.st === 'Sedang' ? ' · In progress' : '') + '</small>' + (x.c ? '<small>' + h(x.c) + '</small>' : '') + (x.sc ? '<small>Remark: ' + h(x.sc) + '</small>' : '') + '</span>' +
+          '<button class="dq-dots" data-act="dqTaskMenu" data-v="' + h(x.r) + '" aria-label="Task options">' + svg(DQ_I.dots) + '</button></div>';
+      }).join('') : '<div class="hc-empty">Your list is clear. Add what you need to do today.</div>') + '</div>' +
+      (d.boleh.agih || d.tugas.lain ? '<button class="dq-oth" data-act="dqTaskAll"><span>Other employee tasks</span><b>' + d.tugas.lain + '</b><em>View tasks</em></button>' : '') + '</section>';
+  }
+  function dqTaskTake(v) { if (S.dq) { S.dq.tugas = v; S.dqC.cache = {}; dqRender(); dqCalReload(); } }
+  function dqCalReload() { var m = S.dqC.m; call('dashCal', { bulan: m }).then(function (c) { S.dqC.cache[m] = c; if (S.dqC.m === m) dqCalDraw(); }).catch(function () { /* kekal */ }); }
+  /* Pemilih staf berbilang (carian + pilih semua) */
+  function mpHtml(list, note) {
+    return '<div class="mp"><div class="mp-h"><input type="search" class="mp-q" placeholder="Search name, ID or branch" aria-label="Search staff"><button type="button" class="link" data-act="mpAll">Select all shown</button></div><div class="mp-l">' + list.map(function (s) {
+      return '<label class="mp-i" data-q="' + h((s.namaPenuh + ' ' + s.nama + ' ' + s.id + ' ' + s.cawangan).toLowerCase()) + '"><input type="checkbox" name="ids" value="' + h(s.id) + '"' + (s.on ? ' checked' : '') + '><span><b>' + h(titleCase(s.namaPenuh || s.nama)) + '</b><small>' + h(s.cawangan) + ' · ' + h(s.id) + '</small></span></label>';
+    }).join('') + '</div><small class="hint mp-n">' + (note || '') + '</small></div>';
+  }
+  function mpVal(f) { return [].map.call(f.querySelectorAll('input[name=ids]:checked'), function (x) { return x.value; }); }
+  document.addEventListener('input', function (e) {
+    var q = e.target; if (!q.classList || !q.classList.contains('mp-q')) return;
+    var v = q.value.trim().toLowerCase();
+    [].forEach.call(q.closest('.mp').querySelectorAll('.mp-i'), function (x) { x.hidden = v && x.dataset.q.indexOf(v) < 0; });
+  });
+  document.addEventListener('change', function (e) {
+    if (!e.target || e.target.name !== 'ids') return; var m = e.target.closest('.mp'); if (!m) return;
+    var n = m.querySelectorAll('input[name=ids]:checked').length; m.querySelector('.mp-n').textContent = n ? n + ' selected' : '';
+  });
+  function dqTaskForm(day) {
+    var go = function (list) {
+      modal('Add to do list', '<form data-form="dqTask"><label>Task date<input type="date" name="d" required value="' + h(day || S.dq.hariIni) + '"></label><label>Task<input name="t" required maxlength="160" placeholder="What needs to be done?"></label>' +
+        (list ? '<div class="fld"><span class="fld-l">Employee <small class="muted">Leave empty for yourself</small></span>' + mpHtml(list) + '</div>' : '') +
+        '<label>Remarks<textarea name="c" rows="2" maxlength="300" placeholder="Optional details"></textarea></label><button class="btn block" type="submit">Add</button></form>');
+    };
+    if (!S.dq.boleh.agih) { go(null); return; }
+    if (S.staffPick) { go(S.staffPick); return; }
+    modal('Add to do list', SKEL); call('staffPicker').then(function (l) { S.staffPick = l; if (!$('modal').hidden) go(l); }).catch(function (e) { closeModal(); fail(e); });
+  }
+  function dqTaskFind(r) { return (S.dq.tugas.saya || []).concat(S.dqAll || []).filter(function (x) { return x.r === r; })[0]; }
+  /* ---------- Senarai staf: hari jadi, jabatan, orang bawahan ---------- */
+  function dqPerson(x, right, sub, flat) {
+    var hr = isHR() && !flat;
+    return '<' + (hr ? 'button data-act="dqEmp" data-v="' + h(x.id) + '"' : 'div') + ' class="dq-p">' + avatar(x.n) + '<span class="grow"><b>' + h(x.n) + '</b><small>' + h(sub || [x.j || '-', x.c].join(' · ')) + '</small></span>' + (right || '') + '</' + (hr ? 'button' : 'div') + '>';
+  }
+  function dqBdCard(d) {
+    var L = d.hariJadi;
+    return '<section class="card dq-3 dq-bday"><div class="card-h"><h3>Birthdays</h3><span class="chip">' + L.length + '</span></div><div class="dq-ls" id="dq-bd">' + (L.length ? L.map(function (x) {
+      var dt = parseYmdL(x.md);
+      if (x.h === 0 && x.id !== S.me.id) return dqPerson(x, '<button class="btn small" data-act="bdWish" data-v="' + h(x.id) + '">Send wishes</button>', 'Birthday today · ' + [x.j, x.c].filter(String).join(' · '), true);
+      return dqPerson(x, '<span class="dq-bdd' + (x.h === 0 ? ' now' : x.h <= 7 ? ' soon' : '') + '"><b>' + (x.h === 0 ? 'Today' : dqOrd(dt.getDate()) + ' ' + MON[dt.getMonth()]) + '</b><small>' + (x.h === 0 ? 'Happy birthday!' : x.h === 1 ? 'tomorrow' : 'in ' + x.h + ' days') + '</small></span>', [x.j, x.d, x.c].filter(String).join(' · ')).replace('</small></span>', '</small>' + (x.s ? '<small>Years of service: ' + h(x.s) + '</small>' : '') + '</span>');
+    }).join('') : '<div class="hc-empty">No birthdays on file. HR can fill date of birth in the employee profile.</div>') + '</div></section>';
+  }
+  function dqDeptCard(d) {
+    var j = d.jabatan, own = j.k && j.ahli.length;
+    var body = own ? j.ahli.map(function (x) { return dqPerson(x); }).join('') : (j.semua || []).map(function (x) {
+      return '<button class="dq-p" data-act="dqDept" data-v="' + h(x.k) + '"><span class="av dq-di" aria-hidden="true">' + svg(DQ_I.team) + '</span><span class="grow"><b>' + h(x.n) + '</b><small>' + x.b + ' employee' + (x.b === 1 ? '' : 's') + '</small></span><span class="chip">' + x.b + '</span></button>';
+    }).join('');
+    return '<section class="card dq-3 dq-dept"><div class="card-h"><div><h3>Department</h3><small class="muted">' + h(own ? j.n : 'All departments') + '</small></div><span class="chip">' + (own ? j.ahli.length + 1 : (j.semua || []).length) + '</span></div><div class="dq-ls" id="dq-dp">' + (body || '<div class="hc-empty">No department set yet.</div>') + '</div></section>';
+  }
+  function dqSubCard(d) {
+    var L = d.bawahan.l; if (!L.length && !d.boleh.agih) return '';
+    return '<section class="card dq-3 dq-sub"><div class="card-h"><div><h3>Direct subordinates</h3>' + (d.bawahan.tanpa ? '<small class="muted">Staff without a supervisor set</small>' : '') + '</div><span class="chip">' + L.length + '</span></div><div class="dq-ls" id="dq-sb">' + (L.length ? L.map(function (x) { return dqPerson(x, '', [x.d, x.j, x.c].filter(String).join(' · ')); }).join('') : '<div class="hc-empty">No one reports to you yet. HR sets the supervisor in Employee.</div>') + '</div></section>';
+  }
+  /* ---------- Widget tamat tempoh ---------- */
+  function dqLeft(k, it) { return k === 'lama' ? it.l : it.h < 0 ? (it.h === -1 ? '1 day ago' : -it.h + ' days ago') : it.h === 0 ? 'Today' : it.h === 1 ? 'Tomorrow' : 'in ' + it.h + ' days'; }
+  function dqWidRow(k, it) {
+    var hr = isHR() && it.id;
+    return '<' + (hr ? 'button data-act="dqEmp" data-v="' + h(it.id) + '"' : 'div') + ' class="dq-p">' + (it.id ? avatar(it.n) : '<span class="av dq-di" aria-hidden="true">' + svg(DQ_I.doc) + '</span>') + '<span class="grow"><b>' + h(it.n) + '</b><small>' + h(k === 'lama' ? 'Joined ' + dmyL(it.d) : (it.l ? it.l + ' · ' : '') + dmyL(it.d)) + '</small></span><span class="chip ' + (k === 'lama' ? 'blue' : it.h < 0 ? 'red' : it.h <= 14 ? 'orange' : '') + '">' + h(dqLeft(k, it)) + '</span></' + (hr ? 'button' : 'div') + '>';
+  }
+  function dqWidCards(d) {
+    if (window.innerWidth < 600) return d.widget.length ? '<section class="card dq-3 dq-wid"><div class="card-h"><h3>Reminders</h3><span class="chip">' + d.widget.reduce(function (n, w) { return n + w.n; }, 0) + '</span></div><div class="dq-ls free">' + d.widget.map(function (w) {
+      var x = w.items[0], bad = w.k !== 'lama' && w.items.some(function (i) { return i.h < 0; });
+      return '<button class="dq-p" data-act="dqWid" data-v="' + w.k + '"><span class="av dq-di" aria-hidden="true">' + svg(DQ_WI[w.k] || DQ_I.doc) + '</span><span class="grow"><b>' + h(w.t) + '</b><small>' + h(x.n + (w.k === 'lama' ? '' : ' · ' + dqLeft(w.k, x))) + '</small></span><span class="chip' + (bad ? ' red' : '') + '">' + w.n + '</span></button>';
+    }).join('') + '</div></section>' : '';
+    return d.widget.map(function (w) {
+      return '<section class="card dq-3 dq-wid"><div class="card-h"><h3>' + h(w.t) + '</h3><span class="chip' + (w.items.some(function (x) { return x.h < 0; }) && w.k !== 'lama' ? ' red' : '') + '">' + w.n + '</span></div><div class="dq-ls">' + w.items.map(function (x) { return dqWidRow(w.k, x); }).join('') + '</div></section>';
+    }).join('');
+  }
+  var DQ_WI = { kontrak: DQ_I.slip, sah: DQ_I.me, ph: DQ_I.cal, latihan: DQ_I.star, aset: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8', bersara: DQ_I.clk, lama: DQ_I.star, permit: DQ_I.org };
+  function dqGear(d) { return d.boleh.amaran ? '<div class="dq-wh"><span class="muted">' + (d.widget.length ? 'Reminders show only when something is due.' : 'No documents, contracts or confirmations are due right now.') + '</span><button class="btn ghost small" data-act="dqAlert">' + svg(DQ_I.gear) + 'Reminder settings</button></div>' : ''; }
+  /* ---------- Kepala: carian, quick items, pengumuman, apps ---------- */
+  function annData() { return swrGet({ a: 'notices' }) || (S.dq ? { senarai: S.dq.notis.senarai, dibaca: S.dq.notis.dibaca } : null); }
+  function annKey() { return 'nara_ann_' + (S.me ? S.me.id : ''); }
+  function annBadge() { var c = annData(), seen = Number(LS.get(annKey()) || 0), n = c ? c.senarai.filter(function (x) { return x.row > seen || (x.wajib && c.dibaca.indexOf(x.row) < 0); }).length : 0; return n ? '<i class="bell-n">' + (n > 9 ? '9+' : n) + '</i>' : ''; }
+  function annPaint() { var b = $('ann-b'); if (!b) return; [].forEach.call(b.querySelectorAll('.bell-n'), function (x) { x.remove(); }); b.insertAdjacentHTML('beforeend', annBadge()); }
+  function annSeen(L) { var m = L.reduce(function (a, x) { return Math.max(a, Number(x.row) || 0); }, 0); if (m) LS.set(annKey(), String(m)); annPaint(); }
+  function appBtn(act, v, ico, l, s) { return '<button class="ap-i" data-act="' + act + '"' + (v ? ' data-v="' + v + '"' : '') + '><i>' + svg(ico) + '</i><b>' + h(l) + '</b>' + (s ? '<small>' + h(s) + '</small>' : '') + '</button>'; }
+  function quickGroups() {
+    var g = [];
+    if (isHR()) g.push(['Employees', [['qmod', 'empDir', DQ_I.team, 'Employees']]]);
+    g.push(['Leave', [['dqGo', 'cuti', DQ_I.cal, 'Apply'], isMgr() ? ['qmod', 'lvStatus', DQ_I.log, 'Status'] : ['dqGo', 'cuti', DQ_I.log, 'Status']].concat(isMgr() ? [['qmod', 'lvPending', DQ_I.task, 'Pending approval']] : [])]);
+    g.push(['Claim', [['dqGo', 'tuntutan', DQ_I.slip, 'Apply'], isMgr() ? ['qmod', 'clStatus', DQ_I.log, 'Status'] : ['dqGo', 'tuntutan', DQ_I.log, 'Status']].concat(isMgr() ? [['qmod', 'clPending', DQ_I.task, 'Pending approval']] : [])]);
+    if (isHR()) { g.push(['Payroll', [['qmod', 'payAlw', DQ_I.plus, 'Allowances'], ['qmod', 'payDed', 'M5 12h14', 'Deductions'], ['qmod', 'payGen', DQ_I.slip, 'Generate']]]); g.push(['Reports', [['qmod', 'rpPay', DQ_I.log, 'Payroll'], ['qmod', 'rpPay', DQ_I.slip, 'Payslip'], ['qmod', 'rpFin', DQ_I.doc, 'EPF'], ['qmod', 'rpFin', DQ_I.out, 'Bank giro']]]); }
+    return g;
+  }
+  function quickHtml() { return quickGroups().map(function (g) { return '<div class="ap-g"><span class="hub-gl">' + g[0] + '</span><div class="ap-r">' + g[1].map(function (x) { return appBtn(x[0], x[1], x[2], x[3]); }).join('') + '</div></div>'; }).join(''); }
+  function appsHtml() {
+    var wn = LS.get('nara_wn') !== WHATS_NEW.v;
+    return '<button class="ap-find" data-act="dqSearch">' + svg(DQ_I.find) + 'Search staff</button>' +
+      '<div class="ap-g"><span class="hub-gl">General</span><div class="ap-r">' + appBtn('goto', 'lagi', DQ_I.me, 'Self service') + appBtn('dqTaskAll', '', DQ_I.task, 'Tasks') + appBtn('logout', '', DQ_I.out, 'Sign out') + '</div></div>' +
+      '<div class="ap-g"><span class="hub-gl">Resources</span><div class="ap-r">' + appBtn('annOpen', '', DQ_I.horn, 'Announcements') + appBtn('dqNew', '', DQ_I.new, wn ? 'What’s new •' : 'What’s new') + appBtn('mdOpen', '', DQ_I.help, 'FAQs') + appBtn('dqOrg', '', DQ_I.org, 'Organisation chart') + appBtn('dqHelp', '', 'M4 5h16v11H9l-5 4z', 'Support') + (isHR() ? appBtn('dqAudit', '', DQ_I.log, 'Audit logs') : '') + '</div></div>' +
+      '<h3 class="ap-q">Quick items</h3>' + quickHtml();
+  }
+  function annHtml(L, read) {
+    return L.length ? '<div class="nf-list">' + L.map(function (n) {
+      var nw = read.indexOf(n.row) < 0;
+      return '<div class="nf-i ann' + (nw ? ' new' : '') + '"><span class="nf-ico">' + svg(DQ_I.horn) + '</span><span class="grow"><b>' + h(n.tajuk) + '</b><small>' + h([n.oleh || 'HR', n.tarikh || n.tarikhTeks].filter(Boolean).join(' · ')) + '</small>' + (n.ringkasan ? '<p>' + h(n.ringkasan) + '</p>' : '') +
+        '<span class="row wrap" style="gap:6px"><span class="chip blue">' + h(tr(n.kategori)) + '</span>' + (n.wajib ? '<span class="chip ' + (nw ? 'orange">Must read' : 'green">Read') + '</span>' : '') + (safeUrl(n.pautan) ? '<a class="link" href="' + h(safeUrl(n.pautan)) + '" target="_blank" rel="noopener">View file</a>' : n.pautan === '#cuti-umum' ? '<button class="link" data-act="phOpen">View public holidays</button>' : '') + (nw && n.wajib ? '<button class="btn small" data-act="ack" data-row="' + n.row + '">I’ve read this</button>' : '') + '</span></span></div>';
+    }).join('') + '</div>' : '<div class="empty">No announcements.</div>';
+  }
+  function dqStaffTable(L) {
+    return L.length ? '<div class="dq-tw"><table class="st-tbl dq-st"><thead><tr>' + (isMgr() ? '<th>E. ID</th>' : '') + '<th>Name</th><th>Designation</th><th>Department</th><th>Branch</th></tr></thead><tbody>' + L.map(function (x) {
+      return '<tr' + (isHR() && x.id ? ' data-act="dqEmp" data-v="' + h(x.id) + '" class="go"' : '') + '>' + (isMgr() ? '<td data-l="E. ID">' + h(x.id) + '</td>' : '') + '<td data-l="Name"><b>' + h(x.n) + '</b>' + (x.st === 0 ? ' <span class="chip red">Inactive</span>' : '') + '</td><td data-l="Designation">' + h(x.j || '-') + '</td><td data-l="Department">' + h(x.d || '-') + '</td><td data-l="Branch">' + h(x.c) + '</td></tr>';
+    }).join('') + '</tbody></table></div>' : '<div class="empty">No staff found.</div>';
+  }
+  /* ---------- Carta organisasi ---------- */
+  function dqOrgHtml(d, q) {
+    var by = {}, m = {}, L = d.senarai; L.forEach(function (x) { m[x.id] = x; }); L.forEach(function (x) { var p = x.p && m[x.p] && x.p !== x.id ? x.p : ''; (by[p] = by[p] || []).push(x); });
+    var cnt = function (id, seen) { seen = seen || {}; if (seen[id]) return 0; seen[id] = 1; return (by[id] || []).reduce(function (n, c) { return n + 1 + cnt(c.id, seen); }, 0); };
+    var node = function (x, lv) {
+      var kids = by[x.id] || [], n = cnt(x.id), row = avatar(x.n) + '<span class="grow"><b>' + h(x.n) + '</b><small>' + h([x.j || '-', x.c].join(' · ')) + '</small></span>' + (n ? '<span class="chip blue">' + n + '</span>' : '');
+      return kids.length && lv < 8 ? '<details class="og"' + (lv < 1 ? ' open' : '') + '><summary>' + row + '</summary><div class="og-k">' + kids.sort(function (a, b) { return cnt(b.id) - cnt(a.id) || (a.n < b.n ? -1 : 1); }).map(function (k) { return node(k, lv + 1); }).join('') + '</div></details>' : '<div class="og og-l">' + row + '</div>';
+    };
+    if (q) { var f = L.filter(function (x) { return (x.n + ' ' + x.id + ' ' + x.j + ' ' + x.c + ' ' + x.d).toLowerCase().indexOf(q) >= 0; }); return f.length ? f.map(function (x) { return '<div class="og og-l">' + avatar(x.n) + '<span class="grow"><b>' + h(x.n) + '</b><small>' + h([x.j || '-', x.c].join(' · ')) + (m[x.p] ? ' · reports to ' + h(m[x.p].n) : '') + '</small></span></div>'; }).join('') : '<div class="empty">No staff found.</div>'; }
+    var roots = by[''] || [], tree = roots.filter(function (x) { return (by[x.id] || []).length; }).sort(function (a, b) { return cnt(b.id) - cnt(a.id); }), solo = roots.filter(function (x) { return !(by[x.id] || []).length; });
+    return tree.map(function (x) { return node(x, 0); }).join('') + (solo.length ? '<details class="og"' + (tree.length ? '' : ' open') + '><summary><span class="av dq-di">' + svg(DQ_I.team) + '</span><span class="grow"><b>No supervisor set</b><small>' + (d.boleh ? 'Set the supervisor in Employee to place them in the chart' : 'HR will place them in the chart') + '</small></span><span class="chip orange">' + solo.length + '</span></summary><div class="og-k">' + solo.map(function (x) { return node(x, 1); }).join('') + '</div></details>' : '');
+  }
+  function dqAuditDraw() {
+    var L = S.dqAud || [], q = (S.dqAq || '').toLowerCase(), F = L.filter(function (x) { return !q || (x.t + ' ' + x.u + ' ' + x.m + ' ' + x.e + ' ' + x.a).toLowerCase().indexOf(q) >= 0; }), per = S.dqAn || 25, pg = Math.min(S.dqAp || 0, Math.max(0, Math.ceil(F.length / per) - 1)), v = F.slice(pg * per, pg * per + per), b = $('dq-aud'); if (!b) return;
+    S.dqAp = pg;
+    b.innerHTML = '<div class="dq-tw"><table class="st-tbl dq-st"><thead><tr><th>#</th><th>Date</th><th>User</th><th>Module</th><th>Event</th><th>Action</th></tr></thead><tbody>' + v.map(function (x, i) {
+      return '<tr><td data-l="#">' + (pg * per + i + 1) + '</td><td data-l="Date" class="nw">' + h(x.t) + '</td><td data-l="User">' + h(x.u) + '</td><td data-l="Module">' + h(x.m || '-') + '</td><td data-l="Event"><b>' + h(x.e) + '</b></td><td data-l="Action">' + h(x.a || '-') + '</td></tr>';
+    }).join('') + '</tbody></table></div>' + (F.length ? '<div class="dq-pg"><span class="muted">' + (pg * per + 1) + ' to ' + Math.min(F.length, pg * per + per) + ' of ' + F.length + '</span><button class="btn ghost small" data-act="dqAudP" data-v="-1"' + (pg ? '' : ' disabled') + '>‹</button><button class="btn ghost small" data-act="dqAudP" data-v="1"' + ((pg + 1) * per < F.length ? '' : ' disabled') + '>›</button></div>' : '<div class="empty">Nothing matches.</div>');
+  }
+  function dqMod(k) { closeModal(); if (S.dirty && !window.confirm('Leave without saving your changes?')) return; S.dirty = false; S.urus = urusResolve(k); S.urusAnim = true; S.date = null; if (S.tab !== 'urus') { S.tab = 'urus'; renderShell(); } else loadUrus(); }
+  Object.assign(ACT, {
+    dqView: function (el) { LS.set('nara_dqv', el.dataset.v); loadUrus(); },
+    dqGo: function (el) { closeModal(); S.mohon = el.dataset.v; S.tab = 'mohon'; S.urus = null; renderShell(); },
+    qmod: function (el) { dqMod(el.dataset.v); },
+    dqEmp: function (el) { ACT.empOpen(el); },
+    dqSlip: function (el) { showPayslip(el.dataset.v, S.me.id, true); },
+    dqClock: function () { if (S.me && S.me.cb === 1 && !S.me.cbSkip) { cbOpen('gate'); return; } warmGps(); startClock(); },
+    dqCal: function (el) {
+      var v = Number(el.dataset.v), d = v ? hcD(S.dqC.m + '-01') : parseYmdL(S.dq.hariIni); if (v) d.setMonth(d.getMonth() + v); if (!v) S.dqC.sel = S.dq.hariIni;
+      dqCalGo(hcYm(d));
+    },
+    dqDay: function (el) {
+      var v = el.dataset.v; if (v.slice(0, 7) !== S.dqC.m) { S.dqC.sel = v; dqCalGo(v.slice(0, 7)); return; }
+      S.dqC.sel = v; [].forEach.call(document.querySelectorAll('#dq-cal .hc-day.sel'), function (x) { x.classList.remove('sel'); }); el.classList.add('sel'); dqDayDraw();
+      if (window.innerWidth < 760) { var b = $('dq-day'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    },
+    dqMore: function (el) { var d = parseYmdL(el.dataset.v); modal(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()] + ', ' + MON_L[d.getMonth()] + ' ' + d.getDate(), '<div class="hc dq-dl">' + dqDayHtml(el.dataset.v) + '</div>'); },
+    dqToday: function () {
+      var d = S.dq, L = dqDayItems(d.hariIni);
+      modal('Today’s notifications', '<div class="hc"><span class="hub-gl">Calendar today (' + L.length + ')</span><div class="dq-dl">' + dqDayHtml(d.hariIni) + '</div>' + d.widget.map(function (w) { return '<span class="hub-gl">' + h(w.t) + ' (' + w.n + ')</span><div class="dq-ls free">' + w.items.slice(0, 20).map(function (x) { return dqWidRow(w.k, x); }).join('') + '</div>'; }).join('') + '</div>', 'nf');
+    },
+    dqWid: function (el) { var w = S.dq.widget.filter(function (x) { return x.k === el.dataset.v; })[0]; if (w) modal(w.t, '<div class="dq-ls free">' + w.items.map(function (x) { return dqWidRow(w.k, x); }).join('') + '</div>', 'nf'); },
+    dqNew: function () {
+      modal(WHATS_NEW.t, '<ol class="dq-wn">' + WHATS_NEW.i.map(function (x) { return '<li><b>' + h(x[0]) + '</b><p>' + h(x[1]) + '</p></li>'; }).join('') + '</ol><button class="btn block" data-act="dqAck">I acknowledge</button>');
+    },
+    dqAck: function () { LS.set('nara_wn', WHATS_NEW.v); closeModal(); [].forEach.call(document.querySelectorAll('.dq-hi .dq-dot'), function (x) { x.remove(); }); },
+    dqTaskNew: function (el) { dqTaskForm(el.dataset.v || ''); },
+    mpAll: function (el) { [].forEach.call(el.closest('.mp').querySelectorAll('.mp-i:not([hidden]) input'), function (x) { x.checked = true; }); var n = el.closest('.mp').querySelectorAll('input[name=ids]:checked').length; el.closest('.mp').querySelector('.mp-n').textContent = n + ' selected'; },
+    dqTick: function (el) {
+      var x = dqTaskFind(el.dataset.v); if (!x) return; var st = x.st === 'Selesai' ? 'Belum' : 'Selesai';
+      el.closest('.dq-tk').classList.toggle('done', st === 'Selesai'); buzz(15);
+      call('dashTaskSet', { r: x.r, st: st, c: x.sc }).then(dqTaskTake).catch(function (e) { fail(e); dqRender(); });
+    },
+    dqTaskMenu: function (el) {
+      var x = dqTaskFind(el.dataset.v); if (!x) return; var can = isHR() || x.by === S.me.id.toUpperCase();
+      modal('Update task', '<form data-form="dqTaskSt" data-v="' + h(x.r) + '"><div class="dq-tm"><b>' + h(x.t) + '</b><small>' + h((x.id !== S.me.id.toUpperCase() ? x.n + ' · ' : '') + dqDue(x.d) + (x.byn && x.by !== x.id ? ' · from ' + x.byn : '')) + '</small></div><div class="dq-rs" role="radiogroup" aria-label="Status">' + ['Belum', 'Sedang', 'Selesai'].map(function (s) {
+        return '<label><input type="radio" name="st" value="' + s + '"' + (x.st === s ? ' checked' : '') + '><span>' + DQ_TS[s][0] + '</span></label>';
+      }).join('') + '</div><label>Remarks<textarea name="c" rows="2" maxlength="300">' + h(x.sc) + '</textarea></label><button class="btn block" type="submit">Update status</button>' + (can ? '<button type="button" class="btn ghost warn block" data-act="dqTaskDel" data-v="' + h(x.r) + '">Delete task</button>' : '') + '</form>');
+    },
+    dqTaskDel: function (el) {
+      if (!el.dataset.sure) { el.dataset.sure = '1'; el.textContent = 'Tap again to delete'; return; }
+      busy(el, true); call('dashTaskSet', { r: el.dataset.v, padam: true }).then(function (v) { closeModal(); toast('Task deleted.'); dqTaskTake(v); }).catch(function (e) { busy(el, false); fail(e); });
+    },
+    dqTaskAll: function () {
+      modal('Tasks', SKEL, 'wide');
+      call('dashTaskAll').then(function (L) {
+        S.dqAll = L; if ($('modal').hidden) return;
+        $('modal-body').innerHTML = '<div class="row between"><span class="muted">' + L.length + ' task' + (L.length === 1 ? '' : 's') + ' given to other employees</span><button class="btn small" data-act="dqTaskNew">+ Add</button></div>' + (L.length ? '<div class="dq-tw"><table class="st-tbl dq-st"><thead><tr><th>Employee</th><th>Date</th><th>Task</th><th>Status</th><th></th></tr></thead><tbody>' + L.map(function (x) {
+          return '<tr><td data-l="Employee"><b>' + h(x.n) + '</b><small>' + h(x.id) + '</small></td><td data-l="Date" class="nw">' + dmyL(x.d) + '</td><td data-l="Task">' + h(x.t) + (x.c ? '<small>' + h(x.c) + '</small>' : '') + (x.sc ? '<small>Remark: ' + h(x.sc) + '</small>' : '') + '</td><td data-l="Status"><span class="chip ' + DQ_TS[x.st][1] + '">' + DQ_TS[x.st][0] + '</span></td><td>' + (x.padam ? '<button class="btn ghost small" data-act="dqTaskMenu" data-v="' + h(x.r) + '">Edit</button>' : '') + '</td></tr>';
+        }).join('') + '</tbody></table></div>' : '<div class="empty">No tasks for other employees yet.</div>');
+      }).catch(function (e) { closeModal(); fail(e); });
+    },
+    dqDept: function (el) {
+      var k = el.dataset.v, n = el.querySelector('b').textContent; modal(n, SKEL, 'wide');
+      call('dashOrg').then(function (d) { if ($('modal').hidden) return; var L = d.senarai.filter(function (x) { return k ? x.d === n : !x.d; }).sort(function (a, b) { return a.c < b.c ? -1 : a.c > b.c ? 1 : a.n < b.n ? -1 : 1; }); $('modal-body').innerHTML = dqStaffTable(L); }).catch(function (e) { closeModal(); fail(e); });
+    },
+    dqAlert: function () {
+      modal('Reminder settings', SKEL);
+      call('dashAlert').then(function (L) {
+        if ($('modal').hidden) return;
+        $('modal-body').innerHTML = '<form data-form="dqAlert"><p class="hint">Choose which reminders show on the Dashboard and how early they appear.</p>' + L.map(function (x) {
+          return '<div class="dq-al"><label class="dq-tgl"><input type="checkbox" name="on_' + x.k + '"' + (x.on ? ' checked' : '') + '><span>' + h(x.t) + '</span></label><span class="dq-al-n"><input type="number" name="d_' + x.k + '" min="1" max="730" value="' + x.d + '" aria-label="' + h(x.t + ' ' + x.unit) + '"><small>' + x.unit + '</small></span></div>';
+        }).join('') + '<button class="btn block" type="submit">Save</button></form>';
+      }).catch(function (e) { closeModal(); fail(e); });
+    },
+    dqSearch: function () {
+      modal('Search staff', '<input type="search" id="dq-sq" class="dq-sq" placeholder="Name, ID, job, department or branch" autocomplete="off"><div id="dq-sr"><div class="empty">Type at least 2 letters.</div></div>', 'wide');
+      var q = $('dq-sq'); q.oninput = function () {
+        clearTimeout(S.dqSt); var v = q.value.trim(); if (v.length < 2) { $('dq-sr').innerHTML = '<div class="empty">Type at least 2 letters.</div>'; return; }
+        S.dqSt = setTimeout(function () { call('dashSearch', { q: v }).then(function (L) { var r = $('dq-sr'); if (r && q.value.trim() === v) r.innerHTML = dqStaffTable(L); }).catch(fail); }, 300);
+      };
+    },
+    dqQuick: function () { modal('Quick items', quickHtml(), 'nf'); },
+    appsOpen: function () { modal('Apps', appsHtml(), 'nf apps'); var a = document.activeElement; if (a && a.blur) a.blur(); },
+    annOpen: function () {
+      var show = function (L, r) { annSeen(L); modal('Announcements', annHtml(L, r) + (isHR() ? '<button class="btn block" style="margin-top:12px" data-act="qmod" data-v="notis">Manage announcements</button>' : ''), 'nf'); };
+      var c = swrGet({ a: 'notices' }); if (c) show(c.senarai, c.dibaca); else modal('Announcements', SKEL, 'nf');
+      swrFetch({ a: 'notices' }).then(function (d) { if (!c && !$('modal').hidden) show(d.senarai, d.dibaca); }).catch(function (e) { if (!c) { closeModal(); fail(e); } });
+    },
+    dqOrg: function () {
+      modal('Organisation chart', SKEL, 'wide');
+      call('dashOrg').then(function (d) {
+        if ($('modal').hidden) return; $('modal-body').innerHTML = '<input type="search" id="dq-oq" class="dq-sq" placeholder="Search name, job or branch"><div id="dq-org" class="dq-org">' + dqOrgHtml(d, '') + '</div>';
+        $('dq-oq').oninput = function () { $('dq-org').innerHTML = dqOrgHtml(d, this.value.trim().toLowerCase()); };
+      }).catch(function (e) { closeModal(); fail(e); });
+    },
+    dqAudit: function () {
+      modal('Audit logs', SKEL, 'wide'); S.dqAq = ''; S.dqAp = 0;
+      call('dashAudit').then(function (L) {
+        S.dqAud = L; if ($('modal').hidden) return;
+        $('modal-body').innerHTML = '<div class="dq-at"><input type="search" id="dq-aq" class="dq-sq" placeholder="Search user, module or action"><select id="dq-an" class="st-sel" aria-label="Records per page"><option>25</option><option>50</option><option>100</option></select><button class="btn ghost small" data-act="dqAudCsv">Download</button></div><div id="dq-aud"></div>';
+        $('dq-aq').oninput = function () { S.dqAq = this.value.trim(); S.dqAp = 0; dqAuditDraw(); }; $('dq-an').onchange = function () { S.dqAn = Number(this.value); S.dqAp = 0; dqAuditDraw(); };
+        S.dqAn = 25; dqAuditDraw();
+      }).catch(function (e) { closeModal(); fail(e); });
+    },
+    dqAudP: function (el) { S.dqAp = Math.max(0, (S.dqAp || 0) + Number(el.dataset.v)); dqAuditDraw(); },
+    dqAudCsv: function () { csvDl('NARA-Audit-' + ymd(today()) + '.csv', [['Date', 'User', 'Module', 'Event', 'Action']].concat((S.dqAud || []).map(function (x) { return [x.t, x.u, x.m, x.e, x.a]; }))); },
+    dqHelp: function () {
+      modal('Support', '<div class="dq-hp"><div><i>' + svg('M4 6h16v12H4zM4 7l8 6 8-6') + '</i><span><b>HR Sofwah</b><small>hrsofwah@gmail.com</small></span></div><div><i>' + svg(DQ_I.help) + '</i><span><b>Common questions</b><small>Open FAQs and ask NARA in Bahasa Melayu</small></span><button class="btn small" data-act="mdOpen">Open</button></div>' +
+        '<div><i>' + svg(DQ_I.doc) + '</i><span><b>Help page</b><small>Sign in, camera and location problems</small></span><button class="btn ghost small" data-act="openLink" data-v="https://nara.sofwah.my/hr/support.html">Open</button></div></div>');
+    }
+  });
+  Object.assign(FORMS, {
+    dqTask: function (f, btn) {
+      busy(btn, true); call('dashTaskAdd', { t: f.t.value, d: f.d.value, c: f.c.value, ids: mpVal(f) }).then(function (v) { closeModal(); toast('Task added.'); if (S.dq) dqTaskTake(v); }).catch(function (e) { busy(btn, false); fail(e); });
+    },
+    dqTaskSt: function (f, btn) {
+      var st = (f.querySelector('[name=st]:checked') || {}).value; busy(btn, true);
+      call('dashTaskSet', { r: f.dataset.v, st: st, c: f.c.value }).then(function (v) { closeModal(); toast('Task updated.'); if (S.dq) dqTaskTake(v); }).catch(function (e) { busy(btn, false); fail(e); });
+    },
+    dqAlert: function (f, btn) {
+      var o = {}; [].forEach.call(f.querySelectorAll('[name^=d_]'), function (x) { var k = x.name.slice(2); o[k] = { on: f['on_' + k].checked, d: x.value }; });
+      busy(btn, true); call('dashAlert', { set: o }).then(function () { closeModal(); toast('Reminder settings saved.'); dqLoad(); }).catch(function (e) { busy(btn, false); fail(e); });
+    }
+  });
+
   function boot() {
     if (!FRAME_OK) {
       $('app').innerHTML = '<div class="login"><div class="card"><div class="row"><div class="logo nara">' + MARK + '</div><div><h1>NARA HR</h1><div class="muted">Sofwah Arabic Grill</div></div></div>' +
