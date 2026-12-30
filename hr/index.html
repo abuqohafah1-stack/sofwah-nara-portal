@@ -3148,7 +3148,7 @@ button.dq-p{cursor:pointer}button.dq-p:hover{background:var(--paper)}
 .qh-f.wide,.qh-fbtn{grid-column:1/-1}
 .qh-fbtn{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
 .qh-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}.qh-stats div{background:#F7F7F7;border-radius:4px;padding:8px 4px;text-align:center}.qh-stats small{display:block;font-size:10.5px;color:#666}.qh-stats b{font-size:16px}
-.modwin.qh .modwin-body .card,.modwin.qh .modwin-body .st-card{border-radius:4px;background:#fff;box-shadow:none}
+.modwin.qh .modwin-body .card,.modwin.qh .modwin-body .st-card{border-radius:4px;box-shadow:none}.modwin.qh .modwin-body .card:not(.au-top):not(.hero){background:#fff}
 .modwin.qh .st-tools select,.modwin.qh .st-tools input{min-height:40px;border-radius:4px;border:1px solid #D3D7D8;font-size:13px;background-color:#fff}
 .modwin.qh .st-tools .st-sel{width:auto;min-width:150px;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23555' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 .modwin.qh .st-tools{flex-wrap:wrap}
@@ -3218,6 +3218,17 @@ button.dz-kp{cursor:pointer;border-color:#D3D7D8;background:#fff}button.dz-kp.on
 .iq-ol{margin:0;padding-left:20px;line-height:1.7}.iq-file{max-width:520px}.iq-file input{min-height:42px}
 .iq-p i{display:block;height:10px;background:#EFEFEF;border-radius:5px;overflow:hidden}.iq-p i b{display:block;height:100%;background:#7A3EFF;transition:width .3s}.iq-w{color:#8A4B00}.iq-ok{border-left:4px solid #4A9E57}.iq-ok .qh-b{align-self:flex-start}
 #iq-b{display:flex;flex-direction:column;gap:12px}#iq-b .qh-tbl td{height:auto}
+/* ===== Employee gaya QuickHR (1.16.0) ===== */
+.em-show{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.em-show span{font-weight:600;margin-right:4px}.em-show button{min-height:38px;padding:7px 13px;border:1px solid #D3D7D8;background:#fff;border-radius:4px;font:500 13px/1.2 inherit;font-family:inherit;cursor:pointer;color:#222}.em-show button i{font-style:normal;color:#777;margin-left:3px}.em-show button.on{background:#383838;border-color:#383838;color:#fff}.em-show button.on i{color:#ddd}
+.em-az{display:flex;flex-wrap:wrap;gap:3px}.em-az button{min-width:30px;height:30px;padding:0 7px;border:1px solid #E1E4E6;border-radius:4px;background:#fff;font:500 12px/1 inherit;font-family:inherit;color:#2F6FB5;cursor:pointer}.em-az button.on{background:#2F80C4;border-color:#2F80C4;color:#fff}
+.em-c{font-size:13px;font-weight:600}.em-p{display:flex;align-items:center;gap:10px;min-width:0}.em-p>span:last-child{min-width:0}.em-n{border:0;background:none;padding:0;font:500 13px/1.35 inherit;font-family:inherit;color:#222;text-align:left;cursor:pointer}.em-n:hover{color:#2F6FB5;text-decoration:underline}.em-p .chip{margin-top:3px}
+.qh-ib.green{background:#4A9E57}.em-v{margin-top:6px;align-self:flex-start}.em-ck{grid-column:1/-1}.qh-form .qh-note.wide{grid-column:1/-1}
+.modwin.qh .subtabs{background:#fff;border-radius:4px;border:0;padding:0;gap:0;box-shadow:none;border-bottom:1px solid #DDD}.modwin.qh .subtabs button{border-radius:0;background:none;box-shadow:none;border:0;border-bottom:3px solid transparent;padding:12px 15px;font:500 13px/1.2 inherit;font-family:inherit;color:#444;flex:0 0 auto}.modwin.qh .subtabs button.on{border-bottom-color:#E8853D;color:#111;background:none}
+@media (max-width:759px){.em-p{flex-direction:row-reverse;text-align:right}.em-n{text-align:right}.em-az{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.em-az button{flex:0 0 auto;min-width:34px;height:34px}.modwin.qh .subtabs{overflow-x:auto}}
+.lv-miss{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:4px solid #E8853D}
+.modwin.qh .modwin-body .btn{border-radius:4px;font-family:inherit;font-size:13px;font-weight:500;min-height:40px;box-shadow:none}.modwin.qh .modwin-body .btn:not(.ghost):not(.green):not(.danger):not(.red){background:#383838;background-image:none;color:#fff}.modwin.qh .modwin-body .btn.ghost{border:1px solid #D3D7D8;background:#fff}.modwin.qh .modwin-body .btn.small{min-height:36px}.modwin.qh .modwin-body .au-top .btn:not(.ghost){background:#fff;color:#1B1F4B}
+.modwin.qh .modwin-body .au-top .btn.ghost{color:#1B1F4B}
+@media (max-width:759px){.modwin.qh .rp-top{flex-wrap:wrap}.modwin.qh .rp-wk,.modwin.qh .rp-tools{flex:1 1 100%}.modwin.qh .rp-wk{justify-content:space-between}.modwin.qh .rp-tools .seg{flex:1}.modwin.qh .rp-tools .seg button{flex:1}}
 </style>
 
 </head>
@@ -3316,11 +3327,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function isHR() { return S.me && (S.me.role === 'HR' || S.me.role === 'Admin'); }
 
   var AUTH_ACTIONS = { loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, pushRegister: 1, pushTest: 1, pkLogin: 1, pkRegister: 1 };
-  var WRITE_ACTIONS = { dashTaskAdd: 1, dashTaskSet: 1, pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1, applyLeaveFor: 1, submitClaimFor: 1, bdWish: 1, infoRequest: 1, infoCancel: 1, empDecide: 1, empEdit: 1, empNextYearCreate: 1, payAdjAdd: 1, payAdjDelete: 1, payUpload: 1, payDecide: 1, payUnlock: 1, claimRunGenerate: 1, claimRunPaid: 1, empProfileSave: 1, empSalaryChange: 1, empSalaryCancel: 1, payRow: 1, paySlipDate: 1, urSave: 1, urDel: 1, wfSave: 1, wfDel: 1, disSave: 1, disFile: 1, disCancel: 1, impStaff: 1, impFamily: 1, impLeave: 1, impClaim: 1, impLeaveSum: 1, impFile: 1, lvManageSave: 1, leaveEdit: 1, claimEdit: 1, delRecord: 1, payAdjEdit: 1 };
+  var WRITE_ACTIONS = { dashTaskAdd: 1, dashTaskSet: 1, pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1, applyLeaveFor: 1, submitClaimFor: 1, bdWish: 1, infoRequest: 1, infoCancel: 1, empDecide: 1, empEdit: 1, empNextYearCreate: 1, payAdjAdd: 1, payAdjDelete: 1, payUpload: 1, payDecide: 1, payUnlock: 1, claimRunGenerate: 1, claimRunPaid: 1, empProfileSave: 1, empSalaryChange: 1, empSalaryCancel: 1, payRow: 1, paySlipDate: 1, urSave: 1, urDel: 1, wfSave: 1, wfDel: 1, disSave: 1, disFile: 1, disCancel: 1, impStaff: 1, impFamily: 1, impLeave: 1, empNew: 1, empStop: 1, empBack: 1, impClaim: 1, impLeaveSum: 1, impFile: 1, lvManageSave: 1, leaveEdit: 1, claimEdit: 1, delRecord: 1, payAdjEdit: 1 };
   // Tindakan payroll boleh ambil beberapa minit (slip PDF setiap staf): had masa klien dipanjangkan
   // Log masuk: had 20 s (bukan 45 s), rangkaian tergantung (cth. tukar Wi-Fi → 4G) dicuba semula sekali secara automatik
   var SHORT_ACTIONS = { loginEmail: 20000, logout: 15000, ping: 15000, pkLogin: 20000, pkLoginOptions: 15000 };
-  var LONG_ACTIONS = { impStaff: 240000, impFamily: 120000, impLeave: 240000, impLeaveSum: 120000, impClaim: 240000, impFile: 120000, disFile: 120000, disOpen: 90000, urFile: 90000, urSave: 120000, payrollRun: 300000, payrollFiles: 330000, exportPayroll: 120000, payrollSetup: 120000, staffing: 120000, staffingRefresh: 180000, lcMonitor: 300000, lcScan: 120000, lcDashboard: 90000, lcApproveSeeds: 120000, lcDecide: 90000, autoDraft: 240000, autoApprove: 240000, autoBoard: 90000, claimRunGenerate: 120000, claimCimb: 90000, payUpload: 120000, payRuns: 60000, report: 180000, payRow: 120000, timesheet: 60000, payrollPayslip: 90000 };
+  var LONG_ACTIONS = { impStaff: 240000, impFamily: 120000, impLeave: 240000, impLeaveSum: 120000, impClaim: 240000, empStop: 120000, empStopFile: 90000, impFile: 120000, disFile: 120000, disOpen: 90000, urFile: 90000, urSave: 120000, payrollRun: 300000, payrollFiles: 330000, exportPayroll: 120000, payrollSetup: 120000, staffing: 120000, staffingRefresh: 180000, lcMonitor: 300000, lcScan: 120000, lcDashboard: 90000, lcApproveSeeds: 120000, lcDecide: 90000, autoDraft: 240000, autoApprove: 240000, autoBoard: 90000, claimRunGenerate: 120000, claimCimb: 90000, payUpload: 120000, payRuns: 60000, report: 180000, payRow: 120000, timesheet: 60000, payrollPayslip: 90000 };
 
   /** Mod PWA (nara.sofwah.my/hr): panggil API JSON Apps Script terus dengan fetch, tanpa iframe. */
   var PWA = !!window.NARA_API;
@@ -5289,14 +5300,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     { k: 'ringkasan', l: 'Dashboard', d: 'Today at a glance', c: 'slate', i: 'M4 14a8 8 0 1 1 16 0M12 14l4-5M5 19h14' },
     // 1.6.0: modul kumpulan gaya QuickHR (setiap satu ada tab dalaman)
     { k: 'kalendar', l: 'Calendar', d: 'Leave, holidays, birthdays, staff dates', c: 'sky', hr: true, i: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M8 13h2M12 13h2M16 13h2M8 17h2M12 17h2' },
-    { k: 'pekerja', l: 'Employee', d: 'Staff details, update requests, year ahead', c: 'sky', hr: true, i: 'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M17 11h4M19 9v4',
-      grp: [['empReq', 'Update requests'], ['empDir', 'Directory'], ['empNext', 'Next year'], ['empImp', 'Import from QuickHR']] },
+    { k: 'pekerja', l: 'Employee', d: 'View and manage all employees', c: 'sky', hr: true, i: 'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M17 11h4M19 9v4',
+      tabs: 1, grp: [['empDir', 'Employees'], ['empDep', 'Departments'], ['empGrp', 'Groups'], ['empReq', 'Update requests'], ['empOnb', 'Onboarding'], ['empImp', 'Import from QuickHR']] },
     { k: 'cuti', l: 'Leave', d: 'Apply, status, types and approvals', c: 'ember', i: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M9 14.5l2 2 4-4',
       tiles: 1, grp: [['lvApply', 'Apply'], ['lvStatus', 'Status'], ['lvManage', 'Manage'], ['lvTypes', 'Types'], ['lvPending', 'Pending approval'], ['lvHol', 'Holidays'], ['lvPhg', 'PH Replacement Allocation']] },
     { k: 'tuntutan', l: 'Claim', d: 'Apply, claim status and approvals', c: 'mint', i: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3',
-      grp: [['clApply', 'Apply'], ['clStatus', 'Claim status'], ['clPending', 'Pending approval']] },
+      tiles: 1, grp: [['clApply', 'Apply'], ['clStatus', 'Claim status'], ['clPending', 'Pending approval']] },
     { k: 'timesheet', l: 'Timesheet', d: 'Roster, auto schedule, swaps, duties, attendance, staffing', c: 'violet', i: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M12 12v3.5l2.5 1.5',
-      grp: [['jadual', 'Roster'], ['auto', 'Auto schedule'], ['swap', 'Shift swaps'], ['tugasan', 'Duties'], ['kehadiran', 'Attendance'], ['tsWeek', 'Weekly timesheet'], ['tsMonth', 'Monthly timesheet'], ['staffing', 'Staffing']] },
+      tiles: 1, grp: [['jadual', 'Roster'], ['auto', 'Auto schedule'], ['swap', 'Shift swaps'], ['tugasan', 'Duties'], ['kehadiran', 'Attendance'], ['tsWeek', 'Weekly timesheet'], ['tsMonth', 'Monthly timesheet'], ['staffing', 'Staffing']] },
     { k: 'liputan', l: 'Coverage', d: 'Who is on each shift', c: 'sky', i: 'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M21 19v-1a4 4 0 0 0-3-3.8M15.5 3.2a3.5 3.5 0 0 1 0 6.6' },
     { k: 'kelulusan', l: 'Approvals', d: 'Leave and claims to decide', c: 'ember', i: 'M8.5 12.5l2.5 2.5 4.5-5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18' },
     { k: 'jadual', l: 'Roster', d: 'Plan the week by shift', c: 'violet', i: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M8 13h2M14 13h2M8 17h2' },
@@ -5319,9 +5330,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     { k: 'cb', l: 'Comp & Benefits', d: 'Benefits and growth, by eligibility', c: 'ember', hr: true, i: 'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7zM12 7c1.5-3 5-3.5 5-1.5S14 7 12 7z' },
     { k: 'cutiumum', l: 'Public holidays', d: 'Company’s 11 days, open or closed', c: 'sky', hr: true, i: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M12 11.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z' },
     { k: 'payroll', l: 'Payroll', d: 'Generate, approve, bank file, payslips, claims on the 15th', c: 'slate', hr: true, i: 'M3 7h18v11H3zM3 11h18M7 15h3',
-      grp: [['payGen', 'Generate'], ['payAlw', 'Allowances'], ['payDed', 'Deductions'], ['payApr', 'Approve'], ['payRej', 'Rejected'], ['payUnl', 'Unlock'], ['payUp', 'Payroll Upload'], ['payClm', 'Claims (15th)']] },
+      tiles: 1, grp: [['payGen', 'Generate'], ['payAlw', 'Allowances'], ['payDed', 'Deductions'], ['payApr', 'Approve'], ['payRej', 'Rejected'], ['payUnl', 'Unlock'], ['payUp', 'Payroll Upload'], ['payClm', 'Claims (15th)']] },
     { k: 'laporan', l: 'Reports', d: 'Pay, finance, SOCSO & EIS, LHDN, year end, leave, claims, timesheet', c: 'mint', hr: true, i: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
-      grp: [['rpPay', 'Pay'], ['rpFin', 'Finance'], ['rpSocso', 'SOCSO & EIS'], ['rpLhdn', 'LHDN'], ['rpYe', 'Year End'], ['rpLv', 'Leave'], ['rpCl', 'Claims'], ['rpTs', 'Timesheet'], ['rpMs', 'Misc']] },
+      tiles: 1, grp: [['rpPay', 'Pay'], ['rpFin', 'Finance'], ['rpSocso', 'SOCSO & EIS'], ['rpLhdn', 'LHDN'], ['rpYe', 'Year End'], ['rpLv', 'Leave'], ['rpCl', 'Claims'], ['rpTs', 'Timesheet'], ['rpMs', 'Misc']] },
     { k: 'pematuhan', l: 'Compliance', d: 'Labour law checks', c: 'ember', hr: true, i: 'M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6zM9 12l2 2 4-4' }
   ];
   function urusMods() { return URUS.filter(function (u) { return !u.hr || isHR(); }); }
@@ -5378,13 +5389,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var sel = needBranch && brs.length > 1 ? '<label class="mod-branch">Branch<select data-act="branch">' + brs.map(function (b) {
         return '<option' + (b === S.branch ? ' selected' : '') + '>' + h(b) + '</option>';
       }).join('') + '</select></label>' : '';
-      var qh = !!(mod.tiles || mod.qh);
+      var qh = !!(mod.tiles || mod.tabs || mod.qh);
       win = '<div class="modwin' + (qh ? ' qh' : '') + (S.urusAnim ? ' in' : '') + '" id="modwin"><div class="modwin-panel c-' + mod.c + '" role="dialog" aria-modal="true" aria-label="' + mod.l + '">' +
         (qh ? qhHead(mod) :
         '<header class="modwin-head"><button class="mod-back" data-act="urusClose" aria-label="Back to all modules">' + svg('M15 6l-6 6 6 6') + '<span>Back</span></button>' +
         '<div class="modwin-title"><span class="emblem sm">' + svg(mod.i) + '</span><b>' + mod.l + '</b></div>' +
         '<button class="icon-btn" data-act="urusClose" aria-label="Close">✕</button></header>') +
-        '<div class="modwin-body">' + (gmod && !qh ? subTabs(gmod) : '') + sel + '<div id="urus-body"><div class="card">' + SKEL + '</div></div></div></div></div>';
+        '<div class="modwin-body">' + (gmod && (!qh || gmod.tabs) ? subTabs(gmod) : '') + sel + '<div id="urus-body"><div class="card">' + SKEL + '</div></div></div></div></div>';
     }
     S.urusAnim = false;
     setMain('<div class="mod-hub hub2' + (mod ? ' behind' : '') + '">' + quick + dqSwitch() + '<div id="hub-dash">' + (dqView() === 'dash' ? S.dqHtml || dqSkel() : S.dashHtml || '<section class="card">' + SKEL + '</section><section class="card">' + SKEL + '</section>') + '</div>' +
@@ -5394,15 +5405,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     sideSync();
     if (!mod) { hubHome(); return; }
     var fn = { ringkasan: uRingkasan, liputan: uLiputan, kelulusan: uKelulusan, jadual: uJadual, tugasan: uTugasan,
-      cuti: function () { uHub('cuti'); }, lvApply: function () { bhPick('lv'); }, lvStatus: uLvStatus, lvTypes: function () { if (isHR()) uCrud('lvTypes'); else uLvTypes(); },
+      cuti: function () { uHub('cuti'); }, tuntutan: function () { uHub('tuntutan'); }, timesheet: function () { uHub('timesheet'); }, payroll: function () { uHub('payroll'); }, laporan: function () { uHub('laporan'); }, lvApply: function () { bhPick('lv'); }, lvStatus: uLvStatus, lvTypes: function () { if (isHR()) uCrud('lvTypes'); else uLvTypes(); },
       lvManage: uLvManage, lvHol: function () { uCrud('lvHol'); }, lvPhg: function () { uCrud('lvPhg'); }, lvPending: function () { uKelulusan('cuti'); },
-      empReq: uEmpReq, empDir: uEmpDir, empNext: uEmpNext, empImp: uImport, tsWeek: function () { uTimesheet('minggu'); }, tsMonth: function () { uTimesheet('bulan'); },
+      empReq: uEmpReq, empDir: uEmp, empDep: function () { uEmpSum('d'); }, empGrp: function () { uEmpSum('c'); }, empOnb: uQr, empImp: uImport, tsWeek: function () { uTimesheet('minggu'); }, tsMonth: function () { uTimesheet('bulan'); },
       payGen: uPayGen, payAlw: function () { uPayAdj('elaun'); }, payDed: function () { uPayAdj('potong'); }, payApr: function () { uPayQueue('apr'); }, payRej: function () { uPayQueue('rej'); },
       payUnl: function () { uPayQueue('unl'); }, payUp: uPayUp, payClm: uPayClm,
       rpPay: function () { uReports('pay'); }, rpFin: function () { uReports('fin'); }, rpSocso: function () { uReports('socso'); }, rpLhdn: function () { uReports('lhdn'); }, rpYe: function () { uReports('ye'); },
       rpLv: function () { uReports('lv'); }, rpCl: function () { uReports('cl'); }, rpTs: function () { uReports('ts'); }, rpMs: function () { uReports('ms'); },
       clApply: function () { bhPick('cl'); }, clStatus: uClStatus, clPending: function () { uKelulusan('tuntutan'); }, kalendar: uKalendar,
-      kehadiran: uKehadiran, staffing: uStaffing, rekod: function () { uHub('rekod'); }, rkDis: uDis, rkRev: function () { uRk('rkRev'); }, rkTrn: function () { uRk('rkTrn'); }, rkAst: function () { uRk('rkAst'); }, rkLet: function () { uCrud('rkLet'); }, akses: uAkses, notis: uNotis, payroll: uPayroll, pematuhan: uPematuhan, cutiumum: uCutiUmum, qr: uQr, qrclock: uClockQr, workflow: uWf, cb: uCb, rating: uRating, swap: uSwap, logbook: uLog, pulse: uPulse, auto: uAuto, kudos: uKudos }[S.urus];
+      kehadiran: uKehadiran, staffing: uStaffing, rekod: function () { uHub('rekod'); }, rkDis: uDis, rkRev: function () { uRk('rkRev'); }, rkTrn: function () { uRk('rkTrn'); }, rkAst: function () { uRk('rkAst'); }, rkLet: function () { uCrud('rkLet'); }, akses: uAkses, notis: uNotis, pematuhan: uPematuhan, cutiumum: uCutiUmum, qr: uQr, qrclock: uClockQr, workflow: uWf, cb: uCb, rating: uRating, swap: uSwap, logbook: uLog, pulse: uPulse, auto: uAuto, kudos: uKudos }[S.urus];
     fn();
   }
   function urusBody(html) { var b = $('urus-body'); if (b) b.innerHTML = html; }
@@ -10440,8 +10451,45 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ['rkLet', 'HR letters', 'let', '#c99a1c', 'Transfer, promotion, offer and other letters', 'Register of HR letters with reference numbers']
   ];
   QHI.dis = 'M12 4v16M6 20h12M12 6l-7 2 7-2 7 2M5 8l-2.5 6a2.7 2.7 0 0 0 5 0zM19 8l-2.5 6a2.7 2.7 0 0 0 5 0z'; QHI.rev = 'M5 4h14v16H5zM8.5 12.5l2.2 2.2 4.6-5M8 17.5h8'; QHI.trn = 'M3 8.5L12 5l9 3.5L12 12zM7 10.5V15c0 1.5 2.3 2.7 5 2.7s5-1.2 5-2.7v-4.5M21 8.5V14'; QHI.ast = 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8'; QHI.let = 'M3 6h18v12H3zM3 7l9 6 9-6';
+  QH.tuntutan = [
+    ['clApply', 'Apply', 'apply', '#2f80c4', 'Submit a claim for a staff member', 'Submit a claim'],
+    ['clStatus', 'Status', 'status', '#e8853d', 'All claims, edit or cancel', 'View and manage claims'],
+    ['clPending', 'Pending approval', 'pend', '#c99a1c', 'Approve or reject claims', 'Claims waiting for a decision']
+  ];
+  QH.timesheet = [
+    ['jadual', 'Create Roster', 'hol', '#2f80c4', 'Plan the week by shift', 'Create and edit the weekly roster'],
+    ['auto', 'Auto Schedule', 'auto', '#7a5cc4', 'Draft every branch from the sales forecast', 'Roster drafted from the sales forecast'],
+    ['swap', 'Shift Swaps', 'phg', '#1f9d96', 'Approve shift covers between staff', 'Shift swaps between staff'],
+    ['tugasan', 'Duties', 'types', '#4a9e57', 'Daily PIC tasks', 'Daily duties for each person'],
+    ['kehadiran', 'Daily', 'daily', '#e8853d', 'Clock-ins and corrections', 'Daily attendance and corrections'],
+    ['tsWeek', 'Weekly', 'week', '#1f9fc4', 'Weekly timesheet', 'Hours worked for the week'],
+    ['tsMonth', 'Monthly', 'month', '#5a9a3c', 'Monthly timesheet', 'Hours worked for the month'],
+    ['staffing', 'Staffing', 'bars', '#c99a1c', 'Staff needed per time slot', 'Staff needed for each time slot']
+  ];
+  QH.payroll = [
+    ['payGen', 'Generate', 'gen', '#2f80c4', 'Generate the monthly payroll', 'Generate payroll for the month'],
+    ['payAlw', 'Allowances', 'plus', '#4a9e57', 'Add or edit allowances', 'Allowances for the month'],
+    ['payDed', 'Deductions', 'minus', '#e8853d', 'Add or edit deductions', 'Deductions for the month'],
+    ['payApr', 'Approve', 'pend', '#1f9d96', 'Payroll waiting for approval', 'Approve payroll'],
+    ['payRej', 'Rejected', 'no', '#c0504d', 'Payroll sent back', 'Rejected payroll'],
+    ['payUnl', 'Unlock', 'lock', '#7a5cc4', 'Open an approved month', 'Unlock payroll'],
+    ['payUp', 'Upload', 'up', '#1f9fc4', 'Upload allowances and deductions', 'Upload payroll items'],
+    ['payClm', 'Claims (15th)', 'bill', '#c99a1c', 'Claims paid on the 15th', 'Claims paid on the 15th']
+  ];
+  QH.laporan = [
+    ['rpPay', 'Pay', 'bill', '#2f80c4', 'Payslips, pay list and bank file', 'Payroll reports'],
+    ['rpFin', 'Finance', 'bars', '#e8853d', 'Cost by branch and journal', 'Finance reports'],
+    ['rpSocso', 'SOCSO & EIS', 'shield', '#1f9d96', 'Contribution files', 'SOCSO and EIS reports'],
+    ['rpLhdn', 'LHDN', 'gov', '#4a9e57', 'PCB, CP21 and CP22', 'LHDN reports'],
+    ['rpYe', 'Year End', 'let', '#c99a1c', 'EA and E forms', 'Year end reports'],
+    ['rpLv', 'Leave', 'hol', '#1f9fc4', 'Leave taken and balance', 'Leave reports'],
+    ['rpCl', 'Claims', 'apply', '#5a9a3c', 'Claims by staff and type', 'Claim reports'],
+    ['rpTs', 'Timesheet', 'daily', '#7a5cc4', 'Attendance and hours', 'Timesheet reports'],
+    ['rpMs', 'Misc', 'types', '#c0504d', 'Other lists', 'Other reports']
+  ];
+  QHI.auto = 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M13.5 11l-3 4h3l-1 3.5 3-4.5h-3z'; QHI.daily = 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2'; QHI.week = 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M7 13h10'; QHI.month = 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M7 12.5h2M11 12.5h2M15 12.5h2M7 16h2M11 16h2M15 16h2'; QHI.bars = 'M4 20V10M10 20V4M16 20v-7M22 20H2'; QHI.gen = 'M3 7h18v11H3zM3 11h18M7 15h3M15 15h2'; QHI.minus = 'M5 12h14'; QHI.no = 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M9 9l6 6M15 9l-6 6'; QHI.lock = 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 6.8-1.2M12 15v2'; QHI.up = 'M12 16V5M7.5 9.5L12 5l4.5 4.5M5 20h14'; QHI.bill = 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6'; QHI.shield = 'M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6zM9 12l2 2 4-4'; QHI.gov = 'M4 10l8-6 8 6zM6 10v8M10 10v8M14 10v8M18 10v8M4 20h16';
   var QH_TAB = {}; Object.keys(QH).forEach(function (g) { QH[g].forEach(function (t) { QH_TAB[t[0]] = [g, t]; }); });
-  function qhTiles(g) { return (QH[g] || []).filter(function (t) { return isHR() || /^(lvStatus|lvTypes|lvPending|rkDis|rkRev)$/.test(t[0]); }); }
+  function qhTiles(g) { var ok = {}; grpTabs(URUS.filter(function (u) { return u.k === g; })[0]).forEach(function (t) { ok[t[0]] = 1; }); return (QH[g] || []).filter(function (t) { return ok[t[0]]; }); }
   function uHub(g) {
     urusBody('<div class="qh-tiles">' + qhTiles(g).map(function (t) {
       var n = /Pending/.test(t[1]) ? hubBadge(g) : 0;
@@ -10575,8 +10623,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function uLvManage() {
     var M = S.lvM = S.lvM || { yr: today().getFullYear(), id: '' };
     urusBody('<div class="card">' + SKEL + '</div>');
-    call('lvManage', { tahun: M.yr }).then(function (d) { M.d = d; if (S.urus === 'lvManage') mgRender(); }).catch(urusErr);
+    call('lvManage', { tahun: M.yr }).then(function (d) { M.d = d; if (S.urus === 'lvManage') mgRender(); return M.nx || call('empNextYear'); }).then(function (n) { if (!n) return; M.nx = n; lvMissing(); }).catch(urusErr);
   }
+  /** Hanya keluar jika ada staf yang belum ada kelayakan tahun itu. */
+  function lvMissing() {
+    var n = S.lvM && S.lvM.nx, b = $('urus-body'); if (!n || !n.belum || S.urus !== 'lvManage' || !b || $('lv-miss')) return;
+    b.insertAdjacentHTML('afterbegin', '<section class="qh-panel lv-miss" id="lv-miss"><span><b>' + n.belum + ' staff have no ' + n.tahun + ' leave entitlement.</b> ' + h(n.staf.filter(function (s) { return !s.ada; }).slice(0, 6).map(function (s) { return s.nama; }).join(', ')) + (n.belum > 6 ? ' and ' + (n.belum - 6) + ' more' : '') + '</span><button class="qh-b dark" data-act="lvMissGo">Create now</button></section>');
+  }
+  ACT.lvMissGo = function (el) { busy(el, true); call('empNextYearCreate').then(function (r) { toast(r.mesej); S.lvM.nx = null; uLvManage(); }).catch(function (e) { busy(el, false); fail(e); }); };
   function mgRender() {
     var M = S.lvM, d = M.d, y = today().getFullYear();
     var staf = d.staf.filter(function (s) { return !M.id || s.id === M.id; });
@@ -10919,6 +10973,87 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   ACT.dzCancel = function (el) { var o = dzFind(el); if (!o) return; modal('Cancel record · ' + o.r, '<form data-form="dzCancelForm" data-row="' + o.row + '" data-r="' + h(o.r) + '" class="qh-form"><p class="wide">The record stays on file as cancelled, so the reference number is never used twice.</p><label class="qh-f wide"><span>Reason <i>*</i></span><input name="sebab" required maxlength="160"></label><div class="qh-fbtn"><button type="button" class="qh-b" data-act="closeModal">Keep it</button><button type="submit" class="qh-b red">Cancel record</button></div></form>', 'qh-modal'); };
   FORMS.dzCancelForm = function (f, btn) { busy(btn, true); call('disCancel', { row: Number(f.dataset.row), r: f.dataset.r, sebab: f.elements.sebab.value }).then(function (d) { DZ.d = d; closeModal(); toast(d.mesej); dzRender(); }).catch(function (e) { busy(btn, false); fail(e); }); };
 
+  /* ======================= Employee gaya QuickHR (1.16.0): Active / Inactive / All, Add New, Resign / Terminate, Reactivate ======================= */
+  var EMT = { 'Tetap': 'Permanent', 'Kontrak': 'Contract', 'Sambilan': 'Part-time', 'Kasual': 'Casual', 'Latihan industri': 'Internship' }; function emT(x) { return EMT[x] || tr(x || '-'); }
+  var EM = { show: 'on', q: '', br: '', dp: '', jt: '', az: '' };
+  QHI.off = 'M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M3 20v-1a5 5 0 0 1 5-5h4M16 15l5 5M21 15l-5 5'; QHI.back = 'M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M3 20v-1a5 5 0 0 1 5-5h4M15 18l2.5 2.5L22 16'; QHI.xls = 'M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14';
+  function emLoad(tab, draw) { if (EM.d) draw(); else urusBody('<div class="card">' + SKEL + '</div>'); call('empList').then(function (d) { EM.d = d; if (S.urus === tab) draw(); }).catch(urusErr); if (!EM.ic) call('empIc').then(function (o) { EM.ic = o; if (S.urus === tab && EM.d) draw(); }).catch(function () { EM.ic = {}; }); }
+  function uEmp() { emLoad('empDir', emRender); }
+  function emList(all) {
+    return EM.d.staf.filter(function (s) { return (all || EM.show === 'all' || (EM.show === 'off') === !!s.off) && (!EM.br || s.c === EM.br) && (!EM.dp || s.d === EM.dp) && (!EM.jt || s.t === EM.jt) && (!EM.az || s.n.charAt(0).toUpperCase() === EM.az) && (!EM.q || (s.n + ' ' + s.k + ' ' + s.id + ' ' + s.j + ' ' + s.c).toLowerCase().indexOf(EM.q) >= 0); })
+      .sort(function (a, b) { return EM.show === 'off' ? (a.a < b.a ? 1 : -1) : a.n < b.n ? -1 : 1; });
+  }
+  function emSel(id, list, cur, blank) { return '<select id="' + id + '" aria-label="' + blank + '"><option value="">' + blank + '</option>' + list.map(function (x) { return '<option' + (x === cur ? ' selected' : '') + ' value="' + h(x) + '">' + h(id === 'em-jt' ? emT(x) : x) + '</option>'; }).join('') + '</select>'; }
+  function emUniq(k) { var o = {}; EM.d.staf.forEach(function (s) { if (s[k]) o[s[k]] = 1; }); return Object.keys(o).sort(); }
+  function emRender() {
+    var d = EM.d, L = emList(), off = EM.show === 'off', n = { on: 0, off: 0 }, IC = EM.ic || {}; d.staf.forEach(function (s) { n[s.off ? 'off' : 'on']++; });
+    var az = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function (c) { return '<button data-act="emAz" data-v="' + c + '"' + (EM.az === c ? ' class="on"' : '') + '>' + c + '</button>'; }).join('');
+    var heads = ['Employee ID', 'Employee', 'Designation', 'Department'].concat(off ? ['Last day', 'Reason'] : ['Pass Type', 'IC No.'], ['Action']);
+    var rows = L.map(function (s) {
+      var ic = IC[s.id.toUpperCase()] || ['', ''], at = ' data-id="' + h(s.id) + '"', leav = !s.off && s.a;
+      return ['<span class="qh-id">' + h(s.id) + '</span>', '<span class="em-p">' + avatar(s.n) + '<span><button class="em-n" data-act="empOpen" data-v="' + h(s.id) + '">' + h(s.n) + '</button><small>' + h(s.c) + ' · ' + h(emT(s.t)) + (s.w ? ' · <b class="iq-w">update waiting</b>' : '') + '</small>' + (EM.show === 'all' && s.off ? '<span class="chip">Inactive</span>' : leav ? '<span class="chip orange">Leaving ' + h(qhDate(s.a)) + '</span>' : '') + '</span></span>', h(s.j || '-'), h(s.d || '-')].concat(
+        off ? [h(qhDate(s.a) || '-'), h(s.s || '-')] : [h(ic[0] || '-'), h(ic[1] || '-')],
+        ['<span class="qh-acts"><button class="qh-ib blue" data-act="empOpen" data-v="' + h(s.id) + '" title="View and edit" aria-label="View and edit ' + h(s.n) + '">' + svg(QHI.edit) + '</button>' + (s.off ? '<button class="qh-ib green" data-act="emBackAsk"' + at + ' title="Make active again" aria-label="Make active again">' + svg(QHI.back) + '</button>' : '') + '<button class="qh-ib red" data-act="emStop"' + at + ' title="' + (s.off || leav ? 'Exit record' : 'Resign or terminate') + '" aria-label="' + (s.off || leav ? 'Exit record' : 'Resign or terminate') + '">' + svg(s.off || leav ? QHI.status : QHI.off) + '</button></span>']);
+    });
+    urusBody('<section class="qh-panel"><div class="qh-bar"><div class="em-show" role="group" aria-label="Show"><span>Show:</span>' + [['on', 'Active', n.on], ['off', 'Inactive', n.off], ['all', 'All', n.on + n.off]].map(function (x) { return '<button data-act="emShow" data-v="' + x[0] + '"' + (EM.show === x[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + x[1] + ' <i>' + x[2] + '</i></button>'; }).join('') + '</div>' +
+      '<div class="qh-tools"><button class="qh-b" data-act="emCsv">' + svg(QHI.xls) + 'Excel</button><button class="qh-b dark" data-act="emNew">' + svg(QHI.plus) + 'Add New</button></div></div>' +
+      '<div class="em-az"><button data-act="emAz" data-v=""' + (EM.az ? '' : ' class="on"') + '>All</button>' + az + '</div>' +
+      '<div class="qh-bar"><b class="em-c">Count: ' + L.length + '</b><div class="qh-tools">' + emSel('em-br', emUniq('c'), EM.br, 'All branches') + emSel('em-dp', emUniq('d'), EM.dp, 'All departments') + emSel('em-jt', emUniq('t'), EM.jt, 'All employment types') + '<input class="qh-q" type="search" placeholder="Search by name" aria-label="Search by name" value="' + h(EM.q) + '"></div></div>' + qhTable(heads, rows) + '</section>');
+    [['em-br', 'br'], ['em-dp', 'dp'], ['em-jt', 'jt']].forEach(function (x) { var e = $(x[0]); if (e) e.onchange = function () { EM[x[1]] = e.value; emRender(); }; });
+    qhSearch(document.querySelector('.qh-q'), function (v) { EM.q = v; emRender(); });
+  }
+  /** Departments dan Groups (cawangan) QuickHR: kiraan staf, tekan untuk buka senarai. */
+  function uEmpSum(k) {
+    var tab = k === 'd' ? 'empDep' : 'empGrp';
+    emLoad(tab, function () {
+      var o = {}; EM.d.staf.forEach(function (s) { var g = s[k] || 'Not set', x = o[g] = o[g] || { n: g, a: 0, f: 0, t: {} }; if (s.off) x.f++; else { x.a++; var z = k === 'd' ? s.c : emT(s.t); x.t[z] = (x.t[z] || 0) + 1; } });
+      var L = Object.keys(o).map(function (g) { return o[g]; }).sort(function (a, b) { return b.a - a.a; });
+      urusBody('<section class="qh-panel">' + qhTable([k === 'd' ? 'Department' : 'Group', 'Active staff', k === 'd' ? 'Branches' : 'Employment type', 'Former staff', 'Action'], L.map(function (x) { return ['<b>' + h(x.n) + '</b>', x.a, h(Object.keys(x.t).sort().map(function (z) { return z + ' ' + x.t[z]; }).join(', ') || '-'), x.f, x.n === 'Not set' ? '-' : '<button class="qh-b" data-act="emSum" data-k="' + (k === 'd' ? 'dp' : 'br') + '" data-v="' + h(x.n) + '">View staff</button>']; })) + '</section>');
+    });
+  }
+  ACT.emSum = function (el) { EM.show = 'on'; EM.q = EM.br = EM.dp = EM.jt = EM.az = ''; EM[el.dataset.k] = el.dataset.v; payGo2('empDir'); };
+  function payGo2(v) { S.urus = v; S.subLast = S.subLast || {}; S.subLast[SUB_GRP[v]] = v; loadUrus(); }
+  ACT.emShow = function (el) { EM.show = el.dataset.v; EM.az = ''; emRender(); };
+  ACT.emAz = function (el) { EM.az = el.dataset.v; emRender(); };
+  ACT.emCsv = function () {
+    var IC = EM.ic || {}; csvDl('NARA-Employees-' + ({ on: 'Active', off: 'Inactive', all: 'All' })[EM.show] + '.csv', [['Employee ID', 'Employee', 'Preferred name', 'Branch', 'Designation', 'Department', 'Employment type', 'Joined', 'Status', 'Last day', 'Reason', 'Pass type', 'Phone', 'Email']].concat(emList().map(function (s) { return [s.id, s.n, s.k, s.c, s.j, s.d, emT(s.t), qhDate(s.m), s.off ? 'Inactive' : 'Active', qhDate(s.a), s.s, (IC[s.id.toUpperCase()] || [''])[0], s.tel ? '\t' + s.tel : '', s.e]; })));
+  };
+  function emField(l, c, o) { o = o || {}; return '<label class="qh-f' + (o.w ? ' wide' : '') + '"><span>' + l + (o.r ? ' <i>*</i>' : '') + '</span>' + c + (o.h ? '<small>' + o.h + '</small>' : '') + '</label>'; }
+  function emOpt(L, cur, blank) { return (blank ? '<option value="">' + blank + '</option>' : '') + L.map(function (x) { var v = x instanceof Array ? x : [x, x]; return '<option value="' + h(v[0]) + '"' + (v[0] === cur ? ' selected' : '') + '>' + h(v[1]) + '</option>'; }).join(''); }
+  ACT.emNew = function () {
+    var d = EM.d, dl = function (id, L) { return '<datalist id="' + id + '">' + L.map(function (x) { return '<option value="' + h(x) + '">'; }).join('') + '</datalist>'; };
+    modal('Add New Employee', '<form data-form="emNewForm" class="qh-form">' + emField('Full name (as in IC)', '<input name="nama" required maxlength="80" autocomplete="off">', { r: 1, w: 1 }) + emField('Preferred name', '<input name="panggilan" maxlength="30">') + emField('Gender', '<select name="jantina" required>' + emOpt([['P', 'Female'], ['L', 'Male']], '', '-- Select --') + '</select>', { r: 1 }) +
+      emField('Branch', '<select name="cawangan" required>' + emOpt(d.cawangan, EM.br, '-- Select --') + '</select>', { r: 1 }) + emField('Department', '<input name="jabatan" list="em-dpl" maxlength="40">' + dl('em-dpl', d.jabatan)) + emField('Designation', '<input name="jawatan" list="em-jwl" maxlength="60">' + dl('em-jwl', d.jawatan)) +
+      emField('Employment type', '<select name="jenis" required>' + emOpt(d.jenis.map(function (x) { return [x, emT(x)]; }), 'Tetap') + '</select>', { r: 1 }) + emField('Joining date', '<input type="date" name="masuk" required value="' + d.hari + '">', { r: 1 }) + emField('Probation (months)', '<input type="number" name="percubaan" min="0" max="12" value="3">') + emField('Contract end', '<input type="date" name="tamat">', { h: 'Needed for contract staff.' }) +
+      emField('Supervisor', '<select name="penyelia">' + emOpt(d.staf.filter(function (s) { return !s.off; }).sort(function (a, b) { return a.n < b.n ? -1 : 1; }).map(function (s) { return [s.id, s.n + ' · ' + s.c]; }), '', '-- Select --') + '</select>') + emField('Mobile number', '<input name="telefon" type="tel" inputmode="tel" maxlength="16">') + emField('Email', '<input name="email" type="email" maxlength="80">', { h: 'Used to sign in to NARA HR.' }) +
+      emField('Employee ID', '<input name="id" maxlength="12" placeholder="Next number">', { h: 'Leave empty for the next number in the branch.' }) + '<div class="qh-fbtn"><button type="button" class="qh-b" data-act="closeModal">Cancel</button><button type="submit" class="qh-b dark">Save and open profile</button></div></form>', 'qh-modal');
+    var f = document.querySelector('[data-form=emNewForm]'); f.elements.jenis.onchange = function () { f.elements.percubaan.value = f.elements.jenis.value === 'Tetap' ? 3 : 0; };
+  };
+  FORMS.emNewForm = function (f, btn) { var v = {}; [].forEach.call(f.elements, function (e) { if (e.name) v[e.name] = e.value; }); busy(btn, true); call('empNew', { v: v }).then(function (d) { EM.d = d; S.empBoard = null; S.staffPick = null; closeModal(); toast(d.mesej); if (S.urus === 'empDir') emRender(); S.empTab = 'pro'; ACT.empOpen({ dataset: { v: d.id } }); }).catch(function (e) { busy(btn, false); fail(e); }); };
+  /** Resign / Terminate / Other. */
+  ACT.emStop = function (el) {
+    var id = el.dataset.id, s = EM.d && EM.d.staf.filter(function (x) { return x.id === id; })[0]; if (!s) return; busy(el, true);
+    call('empStopInfo', { id: id }).then(function (o) { busy(el, false); emStopForm(s, o); }).catch(function (e) { busy(el, false); fail(e); });
+  };
+  function emStopForm(s, o) {
+    var r = o.rekod || { jenis: (/^(Resigned|Terminated|Other)/.exec(s.s) || ['Resigned'])[0], akhir: s.a || EM.d.hari, gaji: '', sebab: s.s.replace(/^(Resigned|Terminated|Other):?\s*/, ''), catatan: '', lulus: titleCase(S.me.nama) }, ck = [];
+    if (o.cuti) ck.push(o.cuti + ' leave request' + (o.cuti > 1 ? 's' : '') + ' waiting for a decision'); if (o.tuntutan) ck.push(o.tuntutan + ' claim' + (o.tuntutan > 1 ? 's' : '') + ' not paid yet'); if (o.aset) ck.push(o.aset + ' company item' + (o.aset > 1 ? 's' : '') + ' to return'); if (o.baki > 0) ck.push('annual leave balance ' + o.baki + ' days');
+    modal((s.off || s.a ? 'Exit record · ' : 'Inactivate · ') + s.n, '<form data-form="emStopForm" data-id="' + h(s.id) + '" class="qh-form">' + (ck.length ? '<p class="qh-note bad wide em-ck">Check first: ' + h(ck.join(', ')) + '.</p>' : '') +
+      emField('Status', '<select name="jenis" required>' + emOpt([['Resigned', 'Resigned'], ['Terminated', 'Terminated'], ['Other', 'Other (contract end, retirement)']], r.jenis) + '</select>', { r: 1 }) + emField('Last working day', '<input type="date" name="akhir" required value="' + h(r.akhir) + '">', { r: 1 }) + emField('Last payroll month', '<input type="month" name="gaji" value="' + h(r.gaji || String(r.akhir).slice(0, 7)) + '">') +
+      emField('Approved by', '<input name="lulus" maxlength="60" value="' + h(r.lulus) + '">') + emField('Reason', '<input name="sebab" list="em-sbl" required maxlength="100" value="' + h(r.sebab) + '"><datalist id="em-sbl"></datalist>', { r: 1, w: 1 }) + emField('Remarks', '<textarea name="catatan" rows="3" maxlength="400">' + h(r.catatan) + '</textarea>', { w: 1 }) +
+      emField('Resignation or termination letter', '<input type="file" name="fail" accept="image/*,application/pdf,.doc,.docx">' + (r.fail ? '<button type="button" class="qh-b em-v" data-act="emFile" data-id="' + h(s.id) + '">View attached letter</button>' : ''), { w: 1 }) +
+      '<p class="qh-note wide">The record is never deleted. Sign-in closes after the last working day, and final pay follows that date.</p><div class="qh-fbtn">' + (s.off || s.a ? '<button type="button" class="qh-b" data-act="emBackAsk" data-id="' + h(s.id) + '">Make active again</button>' : '') + '<button type="button" class="qh-b" data-act="closeModal">Cancel</button><button type="submit" class="qh-b red">Save</button></div></form>', 'qh-modal');
+    var f = document.querySelector('[data-form=emStopForm]'), dl = function () { $('em-sbl').innerHTML = (EM.d.sebab[f.elements.jenis.value] || []).map(function (x) { return '<option value="' + h(x) + '">'; }).join(''); }; dl(); f.elements.jenis.onchange = dl; f.elements.akhir.onchange = function () { f.elements.gaji.value = f.elements.akhir.value.slice(0, 7); };
+  }
+  FORMS.emStopForm = function (f, btn) {
+    var e = f.elements, file = e.fail.files && e.fail.files[0], p = { id: f.dataset.id, jenis: e.jenis.value, akhir: e.akhir.value, gaji: e.gaji.value, lulus: e.lulus.value, sebab: e.sebab.value, catatan: e.catatan.value }; busy(btn, true);
+    (file ? (/^image\//.test(file.type) ? shrinkImage(file, 1600, 0.8) : readFile(file)).then(function (u) { p.fail = { b: u, n: file.name }; }) : Promise.resolve()).then(function () { return call('empStop', p); }).then(emDone).catch(function (x) { busy(btn, false); fail(x); });
+  };
+  function emDone(d) { EM.d = d; S.empBoard = null; S.staffPick = null; closeModal(); toast(d.mesej); if (S.urus === 'empDir') emRender(); }
+  ACT.emBackAsk = function (el) { var id = el.dataset.id, s = EM.d.staf.filter(function (x) { return x.id === id; })[0]; modal('Make active again', '<p>Make <b>' + h(s.n) + '</b> active again? The last day is cleared and sign-in opens.</p><div class="qh-fbtn"><button class="qh-b" data-act="closeModal">Cancel</button><button class="qh-b dark" data-act="emBack" data-id="' + h(id) + '">Make active</button></div>', 'qh-modal'); };
+  ACT.emBack = function (el) { busy(el, true); call('empBack', { id: el.dataset.id }).then(emDone).catch(function (e) { busy(el, false); fail(e); }); };
+  ACT.emFile = function (el) { busy(el, true); call('empStopFile', { id: el.dataset.id }).then(function (r) { busy(el, false); fileView('Letter', r); }).catch(function (e) { busy(el, false); fail(e); }); };
+
   /* ======================= Employee › Import from QuickHR (1.15.0) ======================= */
   var IQ = {};
   /** Buka zip (Excel ialah zip): { nama: function → Promise<Uint8Array> }. */
@@ -11181,44 +11316,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (done.length ? '<span class="eyebrow" style="margin-top:14px">Recent decisions</span>' + done.slice(0, 10).map(function (x) { return card(x, false); }).join('') : '') + '</div>');
     }).catch(urusErr);
   }
-  function uEmpDir() {
-    var F = S.empF = S.empF || { q: '', br: '' };
-    var draw = function (d) {
-      var brs = []; d.staf.forEach(function (s) { if (brs.indexOf(s.cawangan) < 0) brs.push(s.cawangan); });
-      var list = d.staf.filter(function (s) { return (!F.br || s.cawangan === F.br) && (!F.q || (s.nama + ' ' + s.penuh + ' ' + s.id + ' ' + s.jawatan).toLowerCase().indexOf(F.q) >= 0); });
-      var avg = list.length ? Math.round(list.reduce(function (a, s) { return a + s.lengkap; }, 0) / list.length) : 0;
-      urusBody('<section class="card st-card"><div class="st-top"><b>' + list.length + ' active staff · ' + avg + '% of profiles complete</b><div class="st-tools"><select class="st-sel" id="emp-br"><option value="">All branches</option>' +
-        brs.sort().map(function (b) { return '<option' + (F.br === b ? ' selected' : '') + '>' + h(b) + '</option>'; }).join('') + '</select><input class="st-q" id="emp-q" type="search" placeholder="Search name, ID or job" value="' + h(F.q) + '"></div></div>' +
-        '<div class="emp-list">' + list.map(function (s) {
-          return '<button class="emp-i" data-act="empOpen" data-v="' + h(s.id) + '">' + avatar(s.nama) + '<span class="grow"><b>' + h(s.nama) + (s.tunggu ? ' <i class="chip orange">Update waiting</i>' : '') + '</b><small>' + h(s.jawatan || '-') + ' · ' + h(s.cawangan) + ' · ' + h(s.id) + '</small></span>' +
-            '<span class="emp-pc"><i style="--p:' + s.lengkap + '%"></i><em>' + s.lengkap + '%</em></span></button>';
-        }).join('') + '</div></section>');
-      var q = $('emp-q'); if (q) q.oninput = function () { F.q = q.value.trim().toLowerCase(); clearTimeout(S.empT); S.empT = setTimeout(function () { draw(d); var nq = $('emp-q'); if (nq) { nq.focus(); nq.setSelectionRange(nq.value.length, nq.value.length); } }, 250); };
-      var b = $('emp-br'); if (b) b.onchange = function () { F.br = b.value; draw(d); };
-    };
-    if (S.empBoard) draw(S.empBoard); else urusBody('<div class="card">' + SKEL + '</div>');
-    call('empBoard').then(function (d) { S.empBoard = d; if (S.urus === 'empDir') draw(d); }).catch(urusErr);
-  }
-  function uEmpNext() {
-    call('empNextYear').then(function (d) {
-      S.empNext = d;
-      var rows = d.staf.map(function (s) {
-        return '<tr><td><b>' + h(s.nama) + '</b><small>' + h(s.id) + '</small></td><td class="c-br">' + h(s.cawangan) + '</td><td class="num">' + s.khidmat + '</td><td class="num"><b>' + s.al + '</b>' + (s.prorata ? '<small>prorated</small>' : '') + '</td><td class="num">' + s.mc + '</td>' +
-          '<td>' + (s.naik ? 'Up to ' + s.alNaik + ' AL from ' + sdate(s.naik) : '') + '</td><td class="num c-by">' + s.faedah + '</td><td>' + (s.ada ? '<span class="chip green">Ready</span>' : '<span class="chip orange">Not created</span>') + '</td></tr>';
-      }).join('');
-      urusBody('<section class="card st-card"><div class="st-top"><div><span class="eyebrow">Year ahead</span><h3 style="margin:2px 0 0">' + d.tahun + ' leave entitlements</h3></div><div class="st-tools">' +
-        (d.belum ? '<button class="btn small" data-act="empNextCreate">Create ' + d.tahun + ' entitlements (' + d.belum + ' staff)</button>' : '<span class="chip green">All ' + d.tahun + ' entitlements created</span>') +
-        '<button class="btn ghost small" data-act="empNextCsv">Export CSV</button></div></div>' +
-        '<p class="hint">Annual and sick leave follow Akta Kerja 1955 by years of service on 1 January (8 / 12 / 16 and 14 / 18 / 22 days), the same as the Dasar Cuti tab. Creating them adds ' + d.tahun + ' rows to Baki Cuti so staff can apply from 1 January. HR can still change any number in the sheet.</p>' +
-        '<div class="st-wrap"><table class="st-tbl"><thead><tr><th>Staff</th><th class="c-br">Branch</th><th class="num">Service (yrs)</th><th class="num">Annual</th><th class="num">Sick</th><th>During the year</th><th class="num c-by">Benefits</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-        '<div class="st-cards">' + d.staf.map(function (s) {
-          return '<div class="st-c"><div class="between"><b>' + h(s.nama) + '</b>' + (s.ada ? '<span class="chip green">Ready</span>' : '<span class="chip orange">Not created</span>') + '</div>' +
-            '<small>' + h(s.cawangan) + ' · ' + h(s.id) + ' · ' + s.khidmat + ' yr' + (s.khidmat === 1 ? '' : 's') + ' of service</small>' +
-            '<div class="ny-mini"><span><b>' + s.al + '</b> annual' + (s.prorata ? ' (prorated)' : '') + '</span><span><b>' + s.mc + '</b> sick</span><span><b>' + s.faedah + '</b> benefits</span></div>' +
-            (s.naik ? '<small>Up to ' + s.alNaik + ' days annual leave from ' + sdate(s.naik) + '</small>' : '') + '</div>';
-        }).join('') + '</div></section>');
-    }).catch(urusErr);
-  }
   Object.assign(ACT, {
     infoEdit: function () {
       var d = swrGet({ a: 'myInfo' }); if (!d) return;
@@ -11254,18 +11351,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var d = S.empCur; if (!d) return;
       $('modal-title').textContent = 'Edit · ' + titleCase(d.asas.nama);
       $('modal-body').innerHTML = empForm(d, 'empSave', '<p class="hint">Saved straight to Daftar Staf. Family changes also update the PCB category in NARA Payroll.</p>');
-    },
-    empNextCreate: function (el) {
-      var d = S.empNext; if (!d) return;
-      if (!window.confirm('Create ' + d.tahun + ' annual and sick leave for ' + d.belum + ' staff in the Baki Cuti tab?')) return;
-      busy(el, true);
-      call('empNextYearCreate').then(function (r) { toast(r.mesej); uEmpNext(); }).catch(function (e) { busy(el, false); fail(e); });
-    },
-    empNextCsv: function () {
-      var d = S.empNext; if (!d) return;
-      csvDl('NARA-Entitlements-' + d.tahun + '.csv', [['Staff ID', 'Name', 'Branch', 'Type', 'Joined', 'Service (yrs) on 1 Jan', 'Annual leave', 'Sick leave', 'Service level up on', 'Annual leave after', 'Benefits', 'Created']].concat(d.staf.map(function (s) {
-        return [s.id, s.nama, s.cawangan, s.jenis, s.masuk, s.khidmat, s.al, s.mc, s.naik, s.naik ? s.alNaik : '', s.faedah, s.ada ? 'Yes' : 'No'];
-      })));
     }
   });
   /* ---------- 1.10.0: profil staf penuh gaya QuickHR (Personal · Statutory · Employment · Salary) ---------- */
@@ -11285,12 +11370,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function empRender() {
     var d = S.empCur, P = S.empPro; if (!d || !P) return;
-    var a = d.asas, n = d.tahunDepan, tab = S.empTab || 'pro';
-    var tabs = [['pro', 'Profile'], ['gaji', 'Salary'], ['kontak', 'Contact & family'], ['tahun', n.tahun + ' entitlements']];
+    var a = d.asas, tab = S.empTab || 'pro';
+    var tabs = [['pro', 'Profile'], ['gaji', 'Salary'], ['kontak', 'Contact & family']]; if (tab === 'tahun') tab = 'pro';
     var body = '';
     if (tab === 'pro') {
       body = (!P.payroll.ok ? '<div class="pq-warn">' + svg('M12 9v4M12 17h.01') + '<span>NARA Payroll is not set up yet. Date of birth, IC, EPF, tax, zakat and salary fields can be filled once it is.</span></div>' : '') +
-        '<div class="ep-id"><span><small>Employee ID</small><b>' + h(a.id) + '</b></span><span><small>Status</small><b>' + h(P.asas.status || '-') + '</b></span></div>' +
+        '<div class="ep-id"><span><small>Employee ID</small><b>' + h(a.id) + '</b></span><span><small>Status</small><b>' + (P.asas.status === 'Berhenti' ? 'Inactive' : P.asas.status === 'Aktif' ? 'Active' : h(P.asas.status || '-')) + '</b></span></div>' +
         P.groups.filter(function (g) { return g.t !== 'Salary'; }).map(function (g) {
           var gi = P.groups.indexOf(g);
           return '<section class="ep-sec"><div class="ep-sh"><span class="ep-ic">' + svg(GRP_ICO[g.t] || GRP_ICO.Personal) + '</span><b>' + h(g.t) + '</b><button class="btn ghost small" data-act="empSecEdit" data-v="' + gi + '">Edit</button></div>' +
@@ -11313,17 +11398,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     } else if (tab === 'kontak') {
       var v = d.nilai, row = function (l, x) { return '<div><dt>' + l + '</dt><dd>' + (x ? h(x) : '<span class="muted">Not set</span>') + '</dd></div>'; };
       body = '<section class="ep-sec"><dl class="ep-dl">' + d.medan.map(function (m) { return row(m.l, v[m.k]); }).join('') + '</dl></section>' +
-        '<span class="eyebrow" style="margin-top:12px">Documents</span>' + (d.dokumen.length ? '<div class="er-docs">' + d.dokumen.map(function (x) { return safeUrl(x.url) ? '<a class="chip blue" href="' + h(safeUrl(x.url)) + '" target="_blank" rel="noopener">' + h(x.kat) + (x.tarikh ? ' · ' + sdate(x.tarikh) : '') + '</a>' : ''; }).join('') + '</div>' : '<p class="muted">No documents yet.</p>') +
+        '<span class="eyebrow" style="margin-top:12px">Spouse and children</span><div id="em-fam"><p class="muted">Loading</p></div><span class="eyebrow" style="margin-top:12px">Documents</span>' + (d.dokumen.length ? '<div class="er-docs">' + d.dokumen.map(function (x) { return safeUrl(x.url) ? '<a class="chip blue" href="' + h(safeUrl(x.url)) + '" target="_blank" rel="noopener">' + h(x.kat) + (x.tarikh ? ' · ' + sdate(x.tarikh) : '') + '</a>' : ''; }).join('') + '</div>' : '<p class="muted">No documents yet.</p>') +
         '<button class="btn block" data-act="empEditOpen" style="margin-top:12px">Edit contact & family</button>';
-    } else {
-      body = '<section class="ep-sec"><p>Annual leave <b>' + n.al + '</b> · sick leave <b>' + n.mc + '</b> · hospital <b>' + n.hospital + '</b>' + (n.bersalin ? ' · maternity <b>' + n.bersalin + '</b>' : '') + (n.isteri ? ' · paternity <b>' + n.isteri + '</b>' : '') + '</p>' +
-        (n.naik ? '<p class="muted">Service level goes up on ' + h(sdate(n.naik)) + ': annual leave ' + n.alNaik + ', sick leave ' + n.mcNaik + '.</p>' : '') +
-        ((n.faedah || []).length ? '<span class="eyebrow">Benefits</span><ul class="ep-ben">' + n.faedah.map(function (f) { return '<li>' + h(f.t) + (f.v ? ' <small>' + h(f.v) + '</small>' : '') + '</li>'; }).join('') + '</ul>' : '') + '</section>';
     }
     $('modal-title').textContent = titleCase(a.nama);
-    $('modal-body').innerHTML = '<div class="emp-head">' + avatar(a.nama, 'av-lg') + '<div><b>' + h(titleCase(a.nama)) + '</b><small>' + h(a.jawatan || '-') + ' · ' + h(a.cawangan) + ' · ' + h(a.id) + '</small><small>' + h(a.jenis || '') + (a.masuk ? ' · joined ' + sdate(a.masuk) + ' ' + a.masuk.slice(0, 4) : '') + '</small></div>' +
-      '<span class="chip ' + (d.lengkap >= 100 ? 'green">Complete' : 'orange">' + d.lengkap + '%') + '</span></div>' +
+    $('modal-body').innerHTML = '<div class="emp-head">' + avatar(a.nama, 'av-lg') + '<div><b>' + h(titleCase(a.nama)) + '</b><small>' + h(a.jawatan || '-') + ' · ' + h(a.cawangan) + ' · ' + h(a.id) + '</small><small>' + h(emT(a.jenis)) + (a.masuk ? ' · joined ' + sdate(a.masuk) + ' ' + a.masuk.slice(0, 4) : '') + '</small></div>' +
+      '<span class="chip ' + (d.lengkap >= 100 ? 'green">Complete' : 'orange">' + d.lengkap + '%') + '</span>' + (a.status === 'Berhenti' ? '<span class="chip red">Inactive</span>' : '') + '</div>' +
       '<div class="ep-tabs" role="tablist">' + tabs.map(function (t) { return '<button role="tab" aria-selected="' + (t[0] === tab) + '" class="' + (t[0] === tab ? 'on' : '') + '" data-act="empTab" data-v="' + t[0] + '">' + h(t[1]) + '</button>'; }).join('') + '</div>' + body;
+    if ($('em-fam')) call('empFamily', { id: a.id }).then(function (r) { var x = $('em-fam'); if (x) x.innerHTML = r.senarai.length ? '<ul class="ep-ben">' + r.senarai.map(function (f) { return '<li>' + h(f.n) + ' <small>' + (f.h === 'Anak' ? 'Child' : 'Spouse') + (f.u !== '' && f.u !== undefined ? ', ' + f.u + ' years old' : '') + (f.id ? ' · ' + h(f.id) : '') + '</small></li>'; }).join('') + '</ul>' : '<p class="muted">No record yet.</p>'; }).catch(function () { var x = $('em-fam'); if (x) x.innerHTML = '<p class="muted">Not available.</p>'; });
   }
   function epInput(f, P, staff) {
     var nm = 'name="' + f.k + '"', v = f.sulit ? '' : f.v, req = ['masuk', 'jenis', 'cawangan', 'jenisGaji'].indexOf(f.k) >= 0;
@@ -11406,7 +11488,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     },
     empSave: function (f, btn) {
       var d = S.empCur;
-      call('empEdit', { id: d.asas.id, ubah: efValues(f) }).then(function (r) { toast(r.mesej); closeModal(); S.empBoard = null; if (S.urus === 'empDir') uEmpDir(); })
+      call('empEdit', { id: d.asas.id, ubah: efValues(f) }).then(function (r) { toast(r.mesej); closeModal(); S.empBoard = null; if (S.urus === 'empDir') uEmp(); })
         .catch(function (e) { busy(btn, false); fail(e); });
     }
   });
