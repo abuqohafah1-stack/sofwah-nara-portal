@@ -3098,6 +3098,11 @@ button.dq-p{cursor:pointer}button.dq-p:hover{background:var(--paper)}
 @media (prefers-reduced-motion:reduce){.dq-star.on svg{animation:none}}
 .dial-wrap.ask .dial{animation:dqAsk 1s ease-in-out 4}
 @keyframes dqAsk{50%{box-shadow:0 0 0 14px rgba(122,62,255,.22)}}
+#clk-bar{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:#7A2E0B;color:#fff;box-shadow:0 12px 30px rgba(27,31,75,.3);font-size:13px}
+#clk-bar .spinner{border-color:rgba(255,255,255,.35);border-top-color:#fff;flex:0 0 auto}#clk-bar>span:nth-child(2){flex:1;min-width:0}#clk-bar b{display:block;font-size:14px}#clk-bar small{font-size:12px;opacity:.86}#clk-bar .btn{background:#fff;color:#7A2E0B;flex:0 0 auto}
+.ck-pv{display:block;width:140px;border-radius:16px;margin:0 auto 12px}
+@media (min-width:1200px){#clk-bar{bottom:24px;left:auto;right:24px;margin:0}}
+.nav [data-v=papan] span{font-size:10.5px;letter-spacing:-.04em;overflow:visible;text-overflow:clip}
 </style>
 
 </head>
@@ -3227,14 +3232,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function fetchCall(action, payload, timeoutMs) {
     return new Promise(function (resolve, reject) {
-      var done = false;
+      var done = false, body;
       var ctl = window.AbortController ? new AbortController() : null;
       var timer = setTimeout(function () { if (done) return; done = true; if (ctl) ctl.abort(); var e = new Error('Server is slow to respond.'); e.transport = true; reject(e); }, timeoutMs || 45000);
       fetch(window.NARA_API, {
         method: 'POST', redirect: 'follow', cache: 'no-store', credentials: 'omit',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ a: action, t: S.token, p: payload || {} }),
-        signal: ctl ? ctl.signal : undefined
+        body: (body = JSON.stringify({ a: action, t: S.token, p: payload || {} })), keepalive: action === 'clock' && body.length < 62000, // hantaran siap walaupun app ditutup serta-merta
+        signal: ctl && action !== 'clock' ? ctl.signal : undefined
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
@@ -3982,6 +3987,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     // Penunjuk meluncur dari tab sebelumnya ke tab semasa
     S.navIdx = cur;
     if (prev !== cur) requestAnimationFrame(function () { requestAnimationFrame(function () { var ind = $('nav-ind'); if (ind) ind.style.setProperty('--i', cur); }); });
+    clockBar();
     // Skrin dimuat selepas pintu (privasi / PIN sementara) dilepasi supaya tiada ralat "sila tukar PIN" di latar
     if (!me.privasi) privacyGate();
     else if (me.tukarPin) pinGate();
@@ -4010,13 +4016,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return true;
   }
   window.addEventListener('hashchange', function () { var jk = joinKeyFromHash(); if (jk) { renderJoin(jk); return; } if (roleTake()) { if (!S.token) renderLogin(); return; } if (S.token && S.me && S.me.privasi) deepLink(); });
-  function setBell() {
-    var b = $('bell'); if (!b) return;
-    var unread = ((S.data.today && S.data.today.notis) || []).filter(function (n) { return n.wajib; }).length;
-    var dot = b.querySelector('.dot');
-    if (unread && !dot) b.insertAdjacentHTML('beforeend', '<i class="dot"></i>');
-    if (!unread && dot) dot.remove();
-  }
+  function setBell() { notifPaint(); }
 
   /* ======================= NARA · komponen visual ======================= */
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -4103,7 +4103,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (cached && cached.tarikh === ymd(today())) { S.data.today = cached; renderToday(cached, true); } else loading();
     var nav = S.navSeq;
     call('today').then(function (d) {
-      S.data.today = d; cacheSet('today', d);
+      S.data.today = d; S.todayTs = Date.now(); cacheSet('today', d);
       if (S.navSeq !== nav || S.tab !== 'hari') return; // staf sudah pindah tab: simpan data sahaja, jangan lukis
       renderToday(d); prefetch();
     }).catch(function (e) { if (S.navSeq !== nav || S.tab !== 'hari') return; if (!cached) setMain(errBox(e), 'hari'); else toast(e.message, true); });
@@ -4179,7 +4179,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '</div>' : '';
     var note = d.geofence.ada ? 'Selfie and location, within ' + d.geofence.radius + ' m of ' + S.me.cawangan : 'Selfie and location required';
     if (r.status) note = 'Status: ' + tr(r.status) + (r.lewat ? ', ' + r.lewat + ' min late' : '');
-    if (clockQ().length) note = 'Saved on this phone · sending to NARA HR…';
+    if (clockMine().length) note = 'Saved on this phone · sending to NARA HR…';
     var dial = canClock || done ? '<div class="dial-wrap"><div class="dial-pit"><div class="dial-ring" id="dial-ring" style="--p:' + (done ? 100 : 0) + '">' +
       '<button class="dial' + (done ? ' done' : '') + '" data-act="clock" aria-label="' + h(done ? 'Done for today' : d.langkahLabel + ': hold until the ring fills, then release') + '"' + (done ? ' disabled' : '') + '>' +
       ico(done ? 'check' : 'hand', 'dial-ico') + '<b>' + h(done ? 'Done' : d.langkahLabel) + '</b><small id="dial-sub">' + (done ? 'Today’s record is complete' : 'Hold until the ring fills') + '</small></button>' +
@@ -4357,6 +4357,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   function startClock() {
+    S.clkStep = (S.data.today || {}).langkah || ''; clockSync(); // 1.11.1: ingat langkah pada skrin; status terkini dimuat serentak dengan kamera
+    if (clockMine().length && navigator.onLine !== false && (S.clockTry || 0) < 3) { toast('Your last clock is still being sent. Please wait a moment.', true); clockFlush(); return; }
     // Kamera dahulu (perlu sentuhan pengguna), lokasi diambil selepas gambar diambil.
     if (NATIVE && PLUG.Camera) {
       extFlow();
@@ -4444,8 +4446,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function clockRefresh() {
     delete FRESH[swrKey('today')];
     call('today').then(function (t) {
-      if (clockQ().length) return;
-      S.data.today = t; cacheSet('today', t);
+      if (clockMine().length) return;
+      S.data.today = t; S.todayTs = Date.now(); cacheSet('today', t);
       // Jangan lukis semula semasa staf menekan dial / kamera terbuka
       var holding = document.querySelector('.dial.hold') || !$('modal').hidden || S.cam;
       if (S.tab === 'hari' && $('dial-ring') && !holding) renderToday(t);
@@ -4453,11 +4455,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }).catch(function () { /* pilihan */ });
   }
   function clockSend(item, sheet) {
+    item.p.n = Date.now(); // 1.11.1: pelayan kira masa tekan daripada tempoh menunggu, bukan jam telefon
     return call('clock', item.p).then(function (res) {
-      clockQDel(item.p.cid);
+      clockQDel(item.p.cid); clockBar();
+      if (res && res.tarikh && S.data.today && res.tarikh !== S.data.today.tarikh) { clockRefresh(); return res; } // rekod hari lain: jangan ubah kad hari ini
       clockApply(res);
       var after = res && res.lokasi ? function () { locNotice(res.lokasi, true); } : res && res.langkah === 'selesai' ? plAsk : null; // Shift Pulse selepas clock out terakhir
-      if (sheet && res && res.baru && (S.tab === 'hari' || $('dq-cb'))) clockSheet(res.baru, sheet, after);
+      if (sheet && res && res.baru && !res.sama && (S.tab === 'hari' || $('dq-cb'))) clockSheet(res.baru, sheet, after);
       else if (after) setTimeout(after, res.lokasi ? 1200 : 1600);
       setTimeout(clockRefresh, 2500); // status lewat, rakan sesyif: segar di latar
       return res;
@@ -4482,54 +4486,97 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     S.afterModal = after || null;
     modal(lab, html, 'glass');
   }
+  /* Peti keluar (1.11.1, isu 30/12/2026): setiap tekanan membawa langkah, tarikh, pemilik dan gambarnya sendiri. Dihantar semula kerap semasa
+     app terbuka, dan sebaik app dibuka semula. Hantaran lewat masuk ke hari dan langkah asal, tidak lagi menjadi clock out atau clock in hari lain. */
+  function clockMine() { var id = S.me ? S.me.id : ''; return clockQ().filter(function (x) { return !x.p.id || x.p.id === id; }); }
+  function clockBar() {
+    var q = S.me ? clockMine() : [], b = $('clk-bar');
+    if (!q.length) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('div'); b.id = 'clk-bar'; b.setAttribute('role', 'status'); document.body.appendChild(b); }
+    var x = q[0], t = new Date(x.p.t);
+    b.innerHTML = '<span class="spinner"></span><span><b>' + h(STEP_LBL[x.step] || 'Clock') + ' ' + hm(t) + (ymd(t) !== ymd(today()) ? ' (' + fmtDay(t) + ')' : '') + ' is being sent</b><small>Keep NARA HR open until this disappears.</small></span><button class="btn small" data-act="clockNow">Send now</button>';
+  }
   function clockFlush() {
-    var q = clockQ();
+    var q = clockMine();
+    clockBar();
     if (!q.length || !S.token || S.clockFlushing) return;
     S.clockFlushing = true;
-    var it = q[0]; it.p.retry = true;
+    var it = q[0]; it.p.retry = true; if (it.step && !it.p.step) it.p.step = it.step;
     clockSend(it).then(function (res) {
-      S.clockFlushing = false;
-      toast(STEP_LBL[res.baru.step] + ' ' + res.baru.masa + ' · sent ✓');
-      if (clockQ().length) clockFlush();
+      S.clockFlushing = false; S.clockTry = 0;
+      toast((STEP_LBL[res.baru.step] || 'Clock') + ' ' + res.baru.masa + (res.sama ? ' · already recorded ✓' : ' · sent ✓'));
+      if (clockMine().length) clockFlush();
     }).catch(function (e) {
       S.clockFlushing = false;
-      if (e && (e.transport || e.busy || e.code === 'AUTH')) { clearTimeout(S.clockT); S.clockT = setTimeout(clockFlush, 30000); return; }
-      clockQDel(it.p.cid); toast('Clock not saved: ' + e.message, true); clockRefresh();
+      if (e && (e.transport || e.busy || e.code === 'AUTH')) { S.clockTry = (S.clockTry || 0) + 1; clearTimeout(S.clockT); S.clockT = setTimeout(clockFlush, Math.min(30000, 4000 * S.clockTry)); return; }
+      clockQDel(it.p.cid); clockBar(); clockRefresh();
+      modal('Clock not saved', '<p>' + h(e.message) + '</p><p class="muted">' + h(STEP_LBL[it.step] || 'Clock') + ' · ' + h(fmtDay(new Date(it.p.t)) + ' ' + hm(new Date(it.p.t))) + '</p><button class="btn block" data-act="closeModal">OK</button>');
+    });
+  }
+  /** Status terkini daripada pelayan sebelum merekod (kad mungkin lama jika app dibiarkan terbuka). Had 6 s; offline: guna status di telefon. */
+  function clockSync() {
+    var d = S.data.today, fresh = d && S.todayTs && Date.now() - S.todayTs < 120000 && d.tarikh === ymd(today());
+    if (fresh || navigator.onLine === false || clockMine().length) return Promise.resolve(d);
+    return Promise.race([call('today').then(function (t) { S.data.today = t; S.todayTs = Date.now(); cacheSet('today', t); return t; }), wait(6000).then(function () { return null; })]).catch(function () { return null; }).then(function (t) { return t || S.data.today; });
+  }
+  /** Cop masa, langkah dan ID pada gambar: bukti jelas bila gambar diambil. */
+  function selfieStamp(url, txt) {
+    return new Promise(function (res) {
+      var im = new Image(); im.onload = function () {
+        var c = document.createElement('canvas'), W = c.width = im.width, H = c.height = im.height, g = c.getContext('2d'), fs = Math.max(13, Math.round(W / 26)), bh = Math.round(fs * 2.9);
+        g.drawImage(im, 0, 0); g.fillStyle = 'rgba(18,22,56,.72)'; g.fillRect(0, H - bh, W, bh); g.fillStyle = '#fff'; g.textBaseline = 'middle';
+        g.font = '700 ' + fs + 'px Inter,system-ui,sans-serif'; g.fillText(txt[0], fs * .7, H - bh * .68); g.font = '500 ' + Math.round(fs * .86) + 'px Inter,system-ui,sans-serif'; g.fillText(txt[1], fs * .7, H - bh * .28);
+        var q = .62, o = c.toDataURL('image/jpeg', q); while (o.length > 56000 && q > .3) { q -= .08; o = c.toDataURL('image/jpeg', q); } res(o);
+      }; im.onerror = function () { res(url); }; im.src = url;
     });
   }
   function onSelfie(file) {
     if (S.selfieBusy) return; S.selfieBusy = true;
-    var btn = document.querySelector('[data-act=clock]');
+    var btn = document.querySelector('[data-act=clock]'), at = new Date(), shown = S.clkStep || ((S.data.today || {}).langkah), selfie, item = null;
     busy(btn, true, 'Getting location…');
-    var selfie, item = null;
-    shrinkImage(file, 480, 0.6).then(function (url) {
+    shrinkImage(file, 480, 0.7).then(function (url) {
       selfie = url;
-      return getPos();
-    }).then(function (pos) {
-      var d = S.data.today || {}, step = d.langkah && d.langkah !== 'selesai' ? d.langkah : 'masuk', at = new Date();
-      item = { step: step, p: { lat: pos.lat, lng: pos.lng, acc: pos.acc, selfie: selfie, t: at.getTime(), cid: Date.now().toString(36) + Math.random().toString(36).slice(2, 9) } };
+      return Promise.all([getPos(), clockSync()]);
+    }).then(function (r) {
+      var pos = r[0], d = r[1] || {}, step;
+      if (d.tarikh && d.tarikh !== ymd(today()) && at.getHours() >= 5) { d = S.data.today = { tarikh: ymd(today()), rekod: null, langkah: 'masuk', langkahLabel: 'Clock in', syif: {}, geofence: d.geofence || {}, rakan: [], tugasan: [], notis: d.notis || [] }; if (shown !== 'masuk') shown = 'masuk'; } // app dibiarkan terbuka dari semalam dan tiada internet
+      step = d.langkah || shown || 'masuk';
+      if (step === 'selesai') { var e0 = new Error('Today’s record is already complete.'); if (S.tab === 'hari') renderToday(d); throw e0; }
+      if (shown && shown !== 'selesai' && step !== shown) { // skrin lama: tanya dahulu, jangan rekod langkah yang salah
+        S.selfieBusy = false; busy(btn, false); S.clkHold = { step: step, pos: pos, selfie: selfie, at: at, btn: btn }; if (S.tab === 'hari') renderToday(d); dqClockPaint();
+        var rk = d.rekod || {};
+        modal(STEP_LBL[step] + ' now?', '<p>' + (step === 'keluar' && rk.masuk ? 'You already clocked in at <b>' + h(rk.masuk) + '</b> today.' : 'Your record was updated from another screen.') + ' Record this as <b>' + h(STEP_LBL[step]) + ' ' + hm(at) + '</b>?</p><img class="ck-pv" src="' + selfie + '" alt="Your selfie"><button class="btn block" data-act="clockYes">' + h(STEP_LBL[step]) + ' ' + hm(at) + '</button><button class="btn ghost block" data-act="closeModal">Cancel</button>');
+        return null;
+      }
+      return clockRecord(step, pos, selfie, at, btn);
+    }).catch(function (e) {
+      S.selfieBusy = false; busy(btn, false);
+      if (e && e.dahQ) return;
+      fail(e);
+    });
+  }
+  /** Rekod satu tekanan: simpan di telefon dahulu, kemas kini kad, hantar serta-merta. */
+  function clockRecord(step, pos, selfie, at, btn) {
+    return selfieStamp(selfie, [STEP_LBL[step].toUpperCase() + ' ' + hm(at) + ':' + pad2(at.getSeconds()), fmtDay(at) + ' ' + at.getFullYear() + ' · ' + S.me.id]).then(function (img) {
+      var item = { step: step, p: { id: S.me.id, step: step, lat: pos.lat, lng: pos.lng, acc: pos.acc, selfie: img, t: at.getTime(), cid: Date.now().toString(36) + Math.random().toString(36).slice(2, 9) } };
       var q = clockQ(); q.push(item); clockQSet(q);
-      // Serta-merta: kad dikemas kini, raikan, staf tidak menunggu pelayan
       S.selfieBusy = false; busy(btn, false);
       clockOptimistic(step, at);
       celebrate();
       toast(STEP_LBL[step] + ' ' + hm(at) + ' · saving…');
-      return clockSend(item, selfie || true).then(function (res) {
+      return clockSend(item, img).then(function (res) {
         var b = res.baru;
         if (!$('modal').hidden) return; // kad pengesahan sudah dipaparkan
         toast(STEP_LBL[b.step] + ' ' + b.masa + (b.luar ? ' · OUTSIDE AREA (' + b.jarak + ' m), manager notified' : ' · saved ✓'), b.luar);
+      }).catch(function (e) {
+        if (e && (e.transport || e.busy || e.code === 'AUTH')) { // disimpan dalam telefon; dihantar semula automatik (masa tekan dan langkah dikekalkan)
+          S.clockTry = 0; clearTimeout(S.clockT); S.clockT = setTimeout(clockFlush, 3000); clockBar();
+          if (S.tab === 'hari' && S.data.today) renderToday(S.data.today);
+          return;
+        }
+        clockQDel(item.p.cid); clockBar(); clockRefresh();
+        modal('Clock not saved', '<p>' + h(e.message) + '</p><button class="btn block" data-act="closeModal">OK</button>');
       });
-    }).catch(function (e) {
-      S.selfieBusy = false; busy(btn, false);
-      if (item && e && (e.transport || e.busy || e.code === 'AUTH')) {
-        // Disimpan dalam telefon; dihantar semula automatik (masa tekan dikekalkan)
-        toast('Saved on this phone. It will send automatically when you’re online.', false);
-        clearTimeout(S.clockT); S.clockT = setTimeout(clockFlush, 20000);
-        if (S.tab === 'hari' && S.data.today) renderToday(S.data.today);
-        return;
-      }
-      if (item) { clockQDel(item.p.cid); clockRefresh(); }
-      fail(e);
     });
   }
 
@@ -8604,7 +8651,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $('modal').addEventListener('click', function (e) { if (e.target === $('modal')) closeModal(); });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) { leftApp(); if (!S.token && !S.pkBusy) { S.pkAutoTried = false; S.noAutoPk = false; } }
-    else { backToApp(); if (!S.token) setTimeout(pkAuto, 60); else setTimeout(clockFlush, 600); }
+    else { backToApp(); if (!S.token) setTimeout(pkAuto, 60); else { setTimeout(clockFlush, 600); if (S.tab === 'hari' && S.data.today && S.data.today.tarikh !== ymd(today()) && $('modal').hidden) loadToday(); } }
   });
   window.addEventListener('pagehide', leftApp);
   if (NATIVE && PLUG.App) PLUG.App.addListener('appStateChange', function (st) { if (st && st.isActive === false) leftApp(); else backToApp(); });
@@ -11009,7 +11056,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   };
   S.dqC = { m: '', sel: '', dp: '', cache: {} };
   /* What's new (gaya Enhancements): tajuk, senarai, I acknowledge */
-  var WHATS_NEW = { v: '1.11.0', t: 'What’s new · December 2026', i: [
+  var WHATS_NEW = { v: '1.11.1', t: 'What’s new · December 2026', i: [
+    ['Clock in and out made safer', 'A clock that is sent late from your phone now goes to its own day and its own step. It can never replace your clock in, and every selfie is stamped with the time it was taken.'],
     ['New Dashboard', 'Leave, Claim, Payslips and Clock cards, a full calendar with a day list, department, direct subordinates, birthdays and expiry reminders on one page.'],
     ['Tasks', 'Add your own to do list. Managers and HR can assign tasks to staff, and everyone can update the status with a remark.'],
     ['Quick items and Apps', 'Search staff, open any form in one tap, see the organisation chart, announcements and, for HR, the audit log.'],
@@ -11302,6 +11350,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     dqGo: function (el) { closeModal(); S.mohon = el.dataset.v; S.tab = 'mohon'; S.urus = null; renderShell(); },
     qmod: function (el) { dqMod(el.dataset.v); },
     dqEmp: function (el) { ACT.empOpen(el); },
+    clockNow: function () { S.clockTry = 0; clearTimeout(S.clockT); clockFlush(); },
+    clockYes: function () { var x = S.clkHold; S.clkHold = null; closeModal(); if (!x) return; if (Date.now() - x.at.getTime() > 180000) { toast('That selfie is more than 3 minutes old. Please take a new one.', true); return; } S.selfieBusy = true; clockRecord(x.step, x.pos, x.selfie, x.at, x.btn).catch(fail); },
     dqSlip: function (el) { showPayslip(el.dataset.v, S.me.id, true); },
     dqClock: function () { if (S.me && S.me.cb === 1 && !S.me.cbSkip) { cbOpen('gate'); return; } warmGps(); startClock(); },
     dqCal: function (el) {
