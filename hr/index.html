@@ -3195,6 +3195,25 @@ button.dq-p{cursor:pointer}button.dq-p:hover{background:var(--paper)}
 .cq-i{position:relative;aspect-ratio:1240/1754;border:1px solid #DDD;background:#fafafa;display:grid;place-items:center}.cq-i img{width:100%;height:100%;display:block;position:absolute;inset:0}.cq-i img:not([src]){visibility:hidden}
 .cq-a{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:420px}.cq-a h3{font-family:inherit;font-size:18px;margin:0}.cq-a p{margin:0 0 6px;line-height:1.6;color:#555}
 @media (max-width:899px){.wf-3,.wf-lv{grid-template-columns:1fr}.cq-m{grid-template-columns:1fr}.cq-a .qh-b{width:100%}.wf-ul{columns:1}.wf-flow{justify-content:flex-end}}
+/* ===== Discipline & PIP (1.14.0) ===== */
+.dz-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dz-kp{background:#F7F7F7;border:1px solid transparent;border-radius:4px;padding:12px 14px;text-align:left;font-family:inherit;color:#222;display:flex;flex-direction:column;gap:2px}.dz-kp small{font-size:11.5px;color:#555}.dz-kp b{font-size:24px;font-weight:600;line-height:1.2}.dz-kp span{font-size:11px;color:#777}
+button.dz-kp{cursor:pointer;border-color:#D3D7D8;background:#fff}button.dz-kp.on{border-color:#383838;background:#F2F2F2}
+.dz-g{display:grid;grid-template-columns:1.25fr 1fr 1.1fr;gap:12px}
+.dz-bs{display:flex;flex-direction:column;gap:3px}
+.dz-bar{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr) 26px;align-items:center;gap:8px;border:0;background:none;padding:4px 6px;border-radius:4px;cursor:pointer;font:400 12px/1.3 inherit;font-family:inherit;text-align:left;color:#333}.dz-bar:hover,.dz-bar.on{background:#F2F2F2}.dz-bar.on span{font-weight:600}
+.dz-bar i{height:12px;background:#EFEFEF;border-radius:2px;overflow:hidden}.dz-bar i b{display:block;height:100%;background:#7A3EFF;border-radius:2px}.dz-bar em{font-style:normal;font-weight:600;text-align:right}
+.dz-mo{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;height:170px}.dz-mo div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;min-width:0;height:100%}.dz-mo i{display:block;width:100%;max-width:26px;background:#7A3EFF;border-radius:2px 2px 0 0;min-height:1px;flex:0 1 auto}.dz-mo em{font-style:normal;font-size:11px;font-weight:600}.dz-mo span{font-size:10.5px;color:#777}
+.dz-t{width:100%}.dz-t .qh-q{flex:1;min-width:200px}
+.dz-ref{font-weight:500;font-size:12px;white-space:nowrap}.dz-nm{border:0;background:none;padding:0;font:500 13px/1.35 inherit;font-family:inherit;color:#2F6FB5;cursor:pointer;text-align:left}.dz-is{font-weight:500}.dz-w{color:#B45309!important}
+.dz-f{display:inline-flex;gap:6px}.dz-s{min-height:30px;padding:4px 10px;font-size:12px}
+.dz-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.dz-l li{position:relative;padding:0 0 14px 18px;border-left:2px solid #E0E0E0;margin-left:5px;display:flex;flex-direction:column;gap:1px}.dz-l li::before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:#999}.dz-l li.orange::before{background:#E8853D}.dz-l li.red::before{background:#D9534F}.dz-l li.violet::before{background:#7A3EFF}.dz-l small{font-size:11px;color:#777}.dz-l b{font-weight:600}
+.qh-form .wide{grid-column:1/-1}.qh-form [hidden]{display:none}.dz-hs summary{cursor:pointer;font-weight:500;margin-bottom:8px}.dz-hs{background:#F7F7F7;border-radius:4px;padding:10px 12px}
+.dz-c{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dz-c:empty{display:none}.dz-chip{border:1px solid #D3D7D8;background:#fff;border-radius:4px;padding:5px 9px;font:400 12px/1.3 inherit;font-family:inherit;cursor:pointer;text-align:left}
+.dz-ref2{display:flex;justify-content:space-between;gap:10px;background:#F7F7F7;border-radius:4px;padding:10px 12px}.dz-ref2 b{font-weight:600}
+.dz-img{max-width:100%;border-radius:4px}.qh-form select[size]{background-image:none;padding:6px;min-height:130px}
+@media (max-width:1099px){.dz-g{grid-template-columns:1fr}}
+@media (max-width:759px){.qh-bar{flex-direction:column;align-items:stretch}.qh-bar .qh-tools .qh-b{flex:1}.dz-k{grid-template-columns:1fr 1fr}.dz-t select{flex:1 1 45%}}
 </style>
 
 </head>
@@ -3293,11 +3312,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function isHR() { return S.me && (S.me.role === 'HR' || S.me.role === 'Admin'); }
 
   var AUTH_ACTIONS = { loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, pushRegister: 1, pushTest: 1, pkLogin: 1, pkRegister: 1 };
-  var WRITE_ACTIONS = { dashTaskAdd: 1, dashTaskSet: 1, pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1, applyLeaveFor: 1, submitClaimFor: 1, bdWish: 1, infoRequest: 1, infoCancel: 1, empDecide: 1, empEdit: 1, empNextYearCreate: 1, payAdjAdd: 1, payAdjDelete: 1, payUpload: 1, payDecide: 1, payUnlock: 1, claimRunGenerate: 1, claimRunPaid: 1, empProfileSave: 1, empSalaryChange: 1, empSalaryCancel: 1, payRow: 1, paySlipDate: 1, urSave: 1, urDel: 1, wfSave: 1, wfDel: 1, lvManageSave: 1, leaveEdit: 1, claimEdit: 1, delRecord: 1, payAdjEdit: 1 };
+  var WRITE_ACTIONS = { dashTaskAdd: 1, dashTaskSet: 1, pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1, applyLeaveFor: 1, submitClaimFor: 1, bdWish: 1, infoRequest: 1, infoCancel: 1, empDecide: 1, empEdit: 1, empNextYearCreate: 1, payAdjAdd: 1, payAdjDelete: 1, payUpload: 1, payDecide: 1, payUnlock: 1, claimRunGenerate: 1, claimRunPaid: 1, empProfileSave: 1, empSalaryChange: 1, empSalaryCancel: 1, payRow: 1, paySlipDate: 1, urSave: 1, urDel: 1, wfSave: 1, wfDel: 1, disSave: 1, disFile: 1, disCancel: 1, lvManageSave: 1, leaveEdit: 1, claimEdit: 1, delRecord: 1, payAdjEdit: 1 };
   // Tindakan payroll boleh ambil beberapa minit (slip PDF setiap staf): had masa klien dipanjangkan
   // Log masuk: had 20 s (bukan 45 s), rangkaian tergantung (cth. tukar Wi-Fi → 4G) dicuba semula sekali secara automatik
   var SHORT_ACTIONS = { loginEmail: 20000, logout: 15000, ping: 15000, pkLogin: 20000, pkLoginOptions: 15000 };
-  var LONG_ACTIONS = { payrollRun: 300000, payrollFiles: 330000, exportPayroll: 120000, payrollSetup: 120000, staffing: 120000, staffingRefresh: 180000, lcMonitor: 300000, lcScan: 120000, lcDashboard: 90000, lcApproveSeeds: 120000, lcDecide: 90000, autoDraft: 240000, autoApprove: 240000, autoBoard: 90000, claimRunGenerate: 120000, claimCimb: 90000, payUpload: 120000, payRuns: 60000, report: 180000, payRow: 120000, timesheet: 60000, payrollPayslip: 90000 };
+  var LONG_ACTIONS = { disFile: 120000, disOpen: 90000, urFile: 90000, urSave: 120000, payrollRun: 300000, payrollFiles: 330000, exportPayroll: 120000, payrollSetup: 120000, staffing: 120000, staffingRefresh: 180000, lcMonitor: 300000, lcScan: 120000, lcDashboard: 90000, lcApproveSeeds: 120000, lcDecide: 90000, autoDraft: 240000, autoApprove: 240000, autoBoard: 90000, claimRunGenerate: 120000, claimCimb: 90000, payUpload: 120000, payRuns: 60000, report: 180000, payRow: 120000, timesheet: 60000, payrollPayslip: 90000 };
 
   /** Mod PWA (nara.sofwah.my/hr): panggil API JSON Apps Script terus dengan fetch, tanpa iframe. */
   var PWA = !!window.NARA_API;
@@ -5285,7 +5304,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     { k: 'kudos', l: 'Recognition', d: 'S.O.F.W.A.H shout-outs and champions', c: 'ember', i: 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z' },
     { k: 'pulse', l: 'Team pulse', d: 'How shifts felt, anonymous', c: 'ember', i: 'M3 12h4l2-6 4 12 2-6h6' },
     { k: 'staffing', l: 'Staffing', d: 'Staff needed per time slot', c: 'sky', i: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
-    { k: 'rekod', l: 'Staff records', d: 'Reviews, discipline, training', c: 'ember', i: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h4' },
+    { k: 'rekod', l: 'Staff records', d: 'Discipline, reviews, training, assets and HR letters', c: 'ember', i: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h4',
+      tiles: 1, grp: [['rkDis', 'Discipline & PIP'], ['rkRev', 'Performance reviews'], ['rkTrn', 'Training & certificates'], ['rkAst', 'Staff assets'], ['rkLet', 'HR letters']] },
     { k: 'akses', l: 'Access', d: 'Sign-in, roles and PIN', c: 'violet', hr: true, i: 'M14.5 9.5a4 4 0 1 1-3.6 5.5H8v2.5H5.5V15H3v-2.5h7.9a4 4 0 0 1 3.6-3z' },
     { k: 'notis', l: 'Announcements', d: 'Notices and greeting banners', c: 'mint', hr: true, i: 'M4 10v4h3l7 4V6l-7 4zM17.5 9a4 4 0 0 1 0 6' },
     { k: 'qr', l: 'Join QR', d: 'New staff sign up by scanning', c: 'mint', hr: true, i: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 20h2.5M20 14v2.5' },
@@ -5311,7 +5331,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // Tab dalaman → modul kumpulan; pautan lama (Approvals) dihala ke Leave › Pending approval
   var SUB_GRP = {}; URUS.forEach(function (u) { (u.grp || []).forEach(function (t) { SUB_GRP[t[0]] = u.k; }); });
   var URUS_ALIAS = { kelulusan: 'lvPending' };
-  function grpTabs(g) { return (g.grp || []).filter(function (t) { return isHR() || !/^(lvApply|clApply|lvManage|lvHol|lvPhg)$/.test(t[0]); }); }
+  function grpTabs(g) { return (g.grp || []).filter(function (t) { return isHR() || !/^(lvApply|clApply|lvManage|lvHol|lvPhg|rkTrn|rkAst|rkLet)$/.test(t[0]); }); }
   function urusResolve(v) {
     v = URUS_ALIAS[v] || v;
     var g = URUS.filter(function (u) { return u.k === v && u.grp; })[0];
@@ -5378,7 +5398,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       rpPay: function () { uReports('pay'); }, rpFin: function () { uReports('fin'); }, rpSocso: function () { uReports('socso'); }, rpLhdn: function () { uReports('lhdn'); }, rpYe: function () { uReports('ye'); },
       rpLv: function () { uReports('lv'); }, rpCl: function () { uReports('cl'); }, rpTs: function () { uReports('ts'); }, rpMs: function () { uReports('ms'); },
       clApply: function () { bhPick('cl'); }, clStatus: uClStatus, clPending: function () { uKelulusan('tuntutan'); }, kalendar: uKalendar,
-      kehadiran: uKehadiran, staffing: uStaffing, rekod: uRekod, akses: uAkses, notis: uNotis, payroll: uPayroll, pematuhan: uPematuhan, cutiumum: uCutiUmum, qr: uQr, qrclock: uClockQr, workflow: uWf, cb: uCb, rating: uRating, swap: uSwap, logbook: uLog, pulse: uPulse, auto: uAuto, kudos: uKudos }[S.urus];
+      kehadiran: uKehadiran, staffing: uStaffing, rekod: function () { uHub('rekod'); }, rkDis: uDis, rkRev: function () { uRk('rkRev'); }, rkTrn: function () { uRk('rkTrn'); }, rkAst: function () { uRk('rkAst'); }, rkLet: function () { uCrud('rkLet'); }, akses: uAkses, notis: uNotis, payroll: uPayroll, pematuhan: uPematuhan, cutiumum: uCutiUmum, qr: uQr, qrclock: uClockQr, workflow: uWf, cb: uCb, rating: uRating, swap: uSwap, logbook: uLog, pulse: uPulse, auto: uAuto, kudos: uKudos }[S.urus];
     fn();
   }
   function urusBody(html) { var b = $('urus-body'); if (b) b.innerHTML = html; }
@@ -7926,10 +7946,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   function uRekod() {
-    var tabs = [['Penilaian Prestasi', 'Penilaian'], ['Discipline & PIP', 'Discipline & PIP']];
-    if (isHR()) tabs.push(['Training & Certs', 'Training & Certs'], ['Staff Assets', 'Staff Assets']);
-    if (!tabs.some(function (t) { return t[0] === S.recTab; })) S.recTab = tabs[0][0];
-    var seg = '<div class="seg">' + tabs.map(function (t) { return '<button data-act="recTab" data-v="' + h(t[0]) + '" aria-pressed="' + (S.recTab === t[0]) + '">' + h(t[1]) + '</button>'; }).join('') + '</div>';
+    var seg = '';
     Promise.all([call('records', { tab: S.recTab }), S.staffPick ? Promise.resolve(S.staffPick) : call('staffPicker')]).then(function (res) {
       var d = res[0]; S.staffPick = res[1]; S.data.rec = d;
       var show = d.schema.filter(function (f) { return !/pautan|Catatan|Perkara|Butiran|sasaran/i.test(f.key); }).slice(0, 9);
@@ -10411,8 +10428,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ['lvPhg', 'PH Replacement Allocation', 'phg', '#5a9a3c', 'Give replacement days for work on a holiday', 'Allocate and track replacement days']
     ]
   };
+  QH.rekod = [
+    ['rkDis', 'Discipline & PIP', 'dis', '#2f80c4', 'Issues, letters and warnings with automatic reference numbers', 'Discipline records, letters and common issues'],
+    ['rkRev', 'Performance reviews', 'rev', '#e8853d', 'Probation, half-year and yearly reviews', 'Employee performance reviews'],
+    ['rkTrn', 'Training & certificates', 'trn', '#1f9d96', 'Courses, typhoid and food handling', 'Training and certificate records'],
+    ['rkAst', 'Staff assets', 'ast', '#4a9e57', 'Uniform, keys and devices', 'Company items held by staff'],
+    ['rkLet', 'HR letters', 'let', '#c99a1c', 'Transfer, promotion, offer and other letters', 'Register of HR letters with reference numbers']
+  ];
+  QHI.dis = 'M12 4v16M6 20h12M12 6l-7 2 7-2 7 2M5 8l-2.5 6a2.7 2.7 0 0 0 5 0zM19 8l-2.5 6a2.7 2.7 0 0 0 5 0z'; QHI.rev = 'M5 4h14v16H5zM8.5 12.5l2.2 2.2 4.6-5M8 17.5h8'; QHI.trn = 'M3 8.5L12 5l9 3.5L12 12zM7 10.5V15c0 1.5 2.3 2.7 5 2.7s5-1.2 5-2.7v-4.5M21 8.5V14'; QHI.ast = 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8'; QHI.let = 'M3 6h18v12H3zM3 7l9 6 9-6';
   var QH_TAB = {}; Object.keys(QH).forEach(function (g) { QH[g].forEach(function (t) { QH_TAB[t[0]] = [g, t]; }); });
-  function qhTiles(g) { return (QH[g] || []).filter(function (t) { return isHR() || /^(lvStatus|lvTypes|lvPending)$/.test(t[0]); }); }
+  function qhTiles(g) { return (QH[g] || []).filter(function (t) { return isHR() || /^(lvStatus|lvTypes|lvPending|rkDis|rkRev)$/.test(t[0]); }); }
   function uHub(g) {
     urusBody('<div class="qh-tiles">' + qhTiles(g).map(function (t) {
       var n = /Pending/.test(t[1]) ? hubBadge(g) : 0;
@@ -10437,7 +10462,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* ---------- Senarai generik (Urus.gs) ---------- */
   var QHC = {}; // keadaan setiap senarai: data, carian, tahun
-  var QH_LIST = { lvHol: 'holiday', lvTypes: 'leaveType', lvPhg: 'phg' };
+  var QH_LIST = { lvHol: 'holiday', lvTypes: 'leaveType', lvPhg: 'phg', rkLet: 'letter' };
   function uCrud(tab) {
     var r = QH_LIST[tab] || tab, C = QHC[r] = QHC[r] || { q: '', yr: String(today().getFullYear()) };
     urusBody('<div class="card">' + SKEL + '</div>');
@@ -10471,8 +10496,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       cells = rows.map(function (o) { var st = o.l <= 0 ? ['Used', ''] : o.e && o.e < now ? ['Expired', 'red'] : ['Available', 'green']; return [h(o.s), h(String(d.nama[o.s] || '').split('|')[0]), h(o.n), h(qhDate(o.d)), h(o.q), h(o.u), h(o.l), '<span class="chip ' + st[1] + '">' + st[0] + '</span>', h(qhDate(o.e)), crudActions(r, o)]; });
     } else {
       var F = d.f.filter(function (f) { return !f.x && !f.add && f.t !== 'file'; });
-      heads = ['#'].concat(F.map(function (f) { return h(f.l); }), ['Action']);
-      cells = rows.map(function (o, i) { return [i + 1].concat(F.map(function (f) { return crudVal(f, o, d); }), [crudActions(r, o)]); });
+      var ff = d.f.filter(function (f) { return f.t === 'file'; })[0];
+      heads = ['#'].concat(F.map(function (f) { return h(f.l); }), ff ? ['File'] : [], ['Action']);
+      cells = rows.map(function (o, i) { return [i + 1].concat(F.map(function (f) { return f.k === 'd' && o.b && /-01$/.test(o.d) ? h(DZ_M[+o.d.slice(5, 7) - 1] + ' ' + o.d.slice(0, 4)) : crudVal(f, o, d); }), ff ? [o[ff.k] ? '<button class="qh-b dz-s" data-act="urView" data-r="' + r + '" data-id="' + o._ + '" data-h="' + o._h + '" data-k="' + ff.k + '">View</button>' : '<button class="qh-b dz-s" data-act="urEdit" data-r="' + r + '" data-id="' + o._ + '" data-h="' + o._h + '">Upload</button>'] : [], [crudActions(r, o)]); });
     }
     urusBody('<section class="qh-panel"><div class="qh-bar"><button class="qh-b dark" data-act="urNew" data-r="' + r + '">' + svg(QHI.plus) + 'Add New ' + h(qhCap(d.l)) + '</button>' +
       '<div class="qh-tools">' + (d.yr ? '<select class="qh-yr" aria-label="Year">' + years.map(function (y) { return '<option' + (y === C.yr ? ' selected' : '') + '>' + y + '</option>'; }).join('') + '</select>' : '') +
@@ -10762,6 +10788,132 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       setTimeout(function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { toast('Printing is not available here. Use Download instead.', true); } }, 500);
     }).catch(function (e) { busy(el, false); fail(e); });
   };
+
+  /* ======================= Staff records › Discipline & PIP (1.14.0) ======================= */
+  function uRk(k) { S.recTab = { rkRev: 'Penilaian Prestasi', rkTrn: 'Latihan & Sijil', rkAst: 'Aset Staf' }[k]; uRekod(); }
+  var DZ = { yr: '', br: '', a: '', i: '', q: '', nf: false, n: 40 };
+  var DZ_M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function dzAct(a) { var x = DZ.d.semuaAct.filter(function (y) { return y[0] === a; })[0]; return x ? x[1].replace(/ \(.*\)$/, '') : a; }
+  function dzCh(a) { return /amaran 3|Penamatan/.test(a) ? 'red' : /amaran/.test(a) ? 'orange' : /SCL|Siasatan/.test(a) ? 'violet' : ''; }
+  function dzDate(o) { return o.b && /-01$/.test(o.d) ? DZ_M[+o.d.slice(5, 7) - 1] + ' ' + o.d.slice(0, 4) : qhDate(o.d); }
+  function dzLive(o) { return o.s !== 'Dibatalkan'; }
+  function uDis() {
+    urusBody('<div class="card">' + SKEL + '</div>');
+    call('dis').then(function (d) { DZ.d = d; if (S.urus === 'rkDis') dzRender(); }).catch(urusErr);
+  }
+  function dzCount(L, k) { var o = {}; L.forEach(function (x) { var v = typeof k === 'function' ? k(x) : x[k]; if (v) o[v] = (o[v] || 0) + 1; }); return Object.keys(o).map(function (v) { return [v, o[v]]; }).sort(function (a, b) { return b[1] - a[1]; }); }
+  function dzBars(L, act, cur) { var m = L.length ? L[0][1] : 1; return L.map(function (x) { return '<button class="dz-bar' + (cur === x[0] ? ' on' : '') + '" data-act="' + act + '" data-v="' + h(x[0]) + '"><span>' + h(x[0]) + '</span><i><b style="width:' + Math.max(3, Math.round(x[1] / m * 100)) + '%"></b></i><em>' + x[1] + '</em></button>'; }).join(''); }
+  function dzRender() {
+    var d = DZ.d, all = d.rows.filter(dzLive), y0 = d.hari.slice(0, 4), yrs = dzCount(d.rows, function (x) { return x.d.slice(0, 4); }).map(function (x) { return x[0]; }).sort().reverse();
+    var base = all.filter(function (x) { return !DZ.yr || x.d.slice(0, 4) === DZ.yr; }), isu = base.filter(function (x) { return x.i && !/^(Tidak dinyatakan|Penamatan)/.test(x.i); });
+    var ago = (Number(y0) - 1) + d.hari.slice(4), last = all.filter(function (x) { return x.d > ago; }), warn = {}; last.forEach(function (x) { if (/^Surat amaran/.test(x.a)) warn[x.id] = (warn[x.id] || 0) + 1; });
+    var act = {}; d.staf.forEach(function (s) { act[s.id] = 1; }); var w2 = Object.keys(warn).filter(function (k) { return warn[k] >= 2 && act[k]; }).length, nofile = all.filter(function (x) { return !x.f; }).length;
+    // 12 bulan terkini
+    var mo = [], t = new Date(d.hari + 'T00:00:00'); for (var i = 11; i >= 0; i--) { var q = new Date(t.getFullYear(), t.getMonth() - i, 1); mo.push([q.getFullYear() + '-' + ('0' + (q.getMonth() + 1)).slice(-2), DZ_M[q.getMonth()], 0]); }
+    all.forEach(function (x) { mo.forEach(function (m) { if (x.d.slice(0, 7) === m[0]) m[2]++; }); }); var mx = Math.max.apply(null, mo.map(function (m) { return m[2]; }).concat([1]));
+    var list = d.rows.filter(function (x) { return (!DZ.yr || x.d.slice(0, 4) === DZ.yr) && (!DZ.br || x.c === DZ.br) && (!DZ.a || x.a === DZ.a) && (!DZ.i || x.i === DZ.i) && (!DZ.nf || (!x.f && dzLive(x))) && (!DZ.q || (x.r + ' ' + x.n + ' ' + x.id + ' ' + x.i + ' ' + x.x).toLowerCase().indexOf(DZ.q) >= 0); });
+    var sel = function (id, label, L, v) { return '<select id="' + id + '" aria-label="' + label + '"><option value="">' + label + '</option>' + L.map(function (x) { var o = x.length === 2 && typeof x !== 'string' ? x : [x, x]; return '<option value="' + h(o[0]) + '"' + (o[0] === v ? ' selected' : '') + '>' + h(o[1]) + '</option>'; }).join('') + '</select>'; };
+    var rows = list.slice(0, DZ.n).map(function (o) {
+      var a = 'data-row="' + o.row + '" data-r="' + h(o.r) + '"', off = !dzLive(o);
+      return ['<b class="dz-ref">' + h(o.r || '-') + '</b>', h(dzDate(o)), (o.id === 'SEMAK' ? h(o.n) + '<small class="dz-w">Match to an employee</small>' : '<button class="dz-nm" data-act="dzWho" data-v="' + h(o.id) + '">' + h(o.n) + '</button><small>' + (/^EX_/.test(o.id) ? 'Former staff' : h(o.id) + (o.st ? '' : ' · former staff')) + '</small>'), h(o.c),
+        '<b class="dz-is">' + h(o.i || 'Not stated') + '</b>' + (o.x ? '<small>' + h(o.x) + '</small>' : ''), '<span class="chip ' + (off ? '' : dzCh(o.a)) + '">' + h(off ? 'Cancelled' : dzAct(o.a)) + '</span>',
+        '<span class="dz-f">' + (o.f ? '<button class="qh-b dz-s" data-act="dzOpen" ' + a + '>View' + (o.f > 1 ? ' ' + o.f : '') + '</button>' : '') + (off ? '' : '<button class="qh-b dz-s" data-act="dzUp" ' + a + '>Upload</button>') + '</span>',
+        off || !d.hr ? '' : '<span class="qh-acts">' + qhBtn('blue', 'edit', 'Edit', 'dzEdit', a) + qhBtn('red', 'del', 'Cancel record', 'dzCancel', a) + '</span>'];
+    });
+    urusBody('<section class="qh-panel"><div class="qh-bar"><button class="qh-b dark" data-act="dzNew">' + svg(QHI.plus) + 'Add Discipline Issue</button><div class="qh-tools"><button class="qh-b" data-act="dzUp">' + svg('M12 16V4M7 9l5-5 5 5M5 20h14') + 'Upload files</button><button class="qh-b" data-act="dzCsv">Download</button></div></div>' +
+      '<div class="dz-k">' + [['Cases in ' + y0, all.filter(function (x) { return x.d.slice(0, 4) === y0; }).length, 'all branches in your view'], ['Warnings, last 12 months', last.filter(function (x) { return /^Surat amaran/.test(x.a); }).length, 'letters issued'], ['Current staff with 2+ warnings', w2, 'in the last 12 months'], ['Letters without a file', nofile, 'scan and upload']].map(function (k, j) {
+        return '<' + (j === 3 ? 'button data-act="dzNf"' : 'div') + ' class="dz-kp' + (j === 3 && DZ.nf ? ' on' : '') + '"><small>' + k[0] + '</small><b>' + k[1] + '</b><span>' + k[2] + '</span></' + (j === 3 ? 'button' : 'div') + '>'; }).join('') + '</div></section>' +
+      '<div class="dz-g"><section class="qh-panel"><b class="wf-h">Common issues' + (DZ.yr ? ' in ' + DZ.yr : '') + '</b><div class="dz-bs">' + dzBars(dzCount(isu, 'i').slice(0, 8), 'dzIsu', DZ.i) + '</div></section>' +
+      '<section class="qh-panel"><b class="wf-h">By branch' + (DZ.yr ? ' in ' + DZ.yr : '') + '</b><div class="dz-bs">' + dzBars(dzCount(base, 'c'), 'dzBr', DZ.br) + '</div></section>' +
+      '<section class="qh-panel"><b class="wf-h">Cases per month, last 12 months</b><div class="dz-mo">' + mo.map(function (m) { return '<div title="' + m[1] + ' ' + m[0].slice(0, 4) + ': ' + m[2] + '"><em>' + (m[2] || '') + '</em><i style="height:' + Math.round(m[2] / mx * 100) + '%"></i><span>' + m[1] + '</span></div>'; }).join('') + '</div></section></div>' +
+      '<section class="qh-panel"><div class="qh-tools dz-t">' + sel('dz-y', 'All years', yrs, DZ.yr) + sel('dz-b', 'All branches', dzCount(d.rows, 'c').map(function (x) { return x[0]; }).sort(), DZ.br) + sel('dz-i', 'All issues', dzCount(d.rows, 'i').map(function (x) { return x[0]; }).sort(), DZ.i) + sel('dz-a', 'All actions', d.semuaAct, DZ.a) + '<input class="qh-q" type="search" placeholder="Search name, reference or details" aria-label="Search" value="' + h(DZ.q) + '"></div>' +
+      '<p class="qh-note">' + list.length + ' record' + (list.length === 1 ? '' : 's') + (DZ.nf ? ' without a file' : '') + (DZ.yr || DZ.br || DZ.i || DZ.a || DZ.q || DZ.nf ? ' · <button class="link" data-act="dzClear">Clear filters</button>' : '') + '</p>' +
+      qhTable(['Reference no.', 'Date', 'Employee', 'Branch', 'Issue', 'Action', 'Letter', 'Edit'], rows) + (list.length > DZ.n ? '<button class="qh-b" data-act="dzMore">Show more (' + (list.length - DZ.n) + ')</button>' : '') + '</section>');
+    [['dz-y', 'yr'], ['dz-b', 'br'], ['dz-i', 'i'], ['dz-a', 'a']].forEach(function (x) { var e = $(x[0]); if (e) e.onchange = function () { DZ[x[1]] = e.value; DZ.n = 40; dzRender(); }; });
+    qhSearch(document.querySelector('.qh-q'), function (v) { DZ.q = v; DZ.n = 40; dzRender(); }); DZ.list = list;
+  }
+  function dzTog(k, v) { DZ[k] = DZ[k] === v ? '' : v; DZ.n = 40; dzRender(); }
+  ACT.dzIsu = function (el) { dzTog('i', el.dataset.v); }; ACT.dzBr = function (el) { dzTog('br', el.dataset.v); }; ACT.dzNf = function () { DZ.nf = !DZ.nf; dzRender(); }; ACT.dzMore = function () { DZ.n += 60; dzRender(); };
+  ACT.dzClear = function () { DZ.yr = DZ.br = DZ.a = DZ.i = DZ.q = ''; DZ.nf = false; dzRender(); };
+  ACT.dzCsv = function () { csvDl('Discipline records.csv', [['Reference no.', 'Date', 'Employee', 'Staff ID', 'Branch', 'Issue', 'Details', 'Action', 'Status', 'Issued by', 'Files', 'Remarks']].concat(DZ.list.map(function (o) { return [o.r, dzDate(o), o.n, o.id, o.c, o.i, o.x, dzAct(o.a), o.s, o.o, o.f, o.k]; }))); };
+  function dzFind(el) { return DZ.d.rows.filter(function (o) { return String(o.row) === el.dataset.row && o.r === el.dataset.r; })[0]; }
+  function dzHist(id) { return DZ.d.rows.filter(function (o) { return o.id === id && dzLive(o); }); }
+  function dzLine(L) { return '<ol class="dz-l">' + L.map(function (o) { return '<li class="' + dzCh(o.a) + '"><small>' + h(dzDate(o)) + ' · ' + h(o.r) + '</small><b>' + h(dzAct(o.a)) + '</b><span>' + h(o.i) + (o.x ? ': ' + h(o.x) : '') + '</span></li>'; }).join('') + '</ol>'; }
+  ACT.dzWho = function (el) { var L = dzHist(el.dataset.v); if (!L.length) return; modal(L[0].n, '<p class="qh-note">' + L.length + ' record' + (L.length > 1 ? 's' : '') + ' on file, newest first.</p>' + dzLine(L), 'qh-modal'); };
+  /** Cadangan tindakan ikut amalan Sofwah: SCL → amaran 1 → 2 → 3 → siasatan dalaman (rekod isu sama, 12 bulan terakhir). HR tetap memutuskan. */
+  function dzNext(id, isu, date) {
+    var a0 = (Number(date.slice(0, 4)) - 1) + date.slice(4), L = dzHist(id).filter(function (o) { return o.d > a0 && o.d <= date; }), same = L.filter(function (o) { return o.i === isu; }), top = 0;
+    same.forEach(function (o) { top = Math.max(top, /amaran 3/.test(o.a) ? 4 : /amaran 2/.test(o.a) ? 3 : /amaran 1/.test(o.a) ? 2 : /SCL/.test(o.a) ? 1 : 0); });
+    return { a: ['Surat tunjuk sebab (SCL)', 'Surat amaran 1', 'Surat amaran 2', 'Surat amaran 3', 'Siasatan dalaman'][top], n: same.length, L: L };
+  }
+  function dzForm(o) {
+    var d = DZ.d, n = {}; d.rows.forEach(function (x) { if (dzLive(x)) { n['i' + x.i] = (n['i' + x.i] || 0) + 1; n['a' + x.a] = (n['a' + x.a] || 0) + 1; } }); var c = function (k) { return n[k] ? ' (' + n[k] + ')' : ''; };
+    var staf = d.staf.slice(); if (o && !staf.some(function (s) { return s.id === o.id; })) staf.unshift({ id: '', n: o.n + ' (keep as recorded)', c: o.c });
+    var acts = d.act; if (o && !acts.some(function (a) { return a[0] === o.a; })) acts = acts.concat([[o.a, dzAct(o.a), '']]);
+    var isus = d.isu.slice(); if (o && o.i && !isus.some(function (g) { return g[1].indexOf(o.i) >= 0; })) isus.push(['Current', [o.i]]);
+    modal(o ? 'Edit · ' + o.r : 'Add Discipline Issue', '<form data-form="dzForm" data-row="' + (o ? o.row : '') + '" data-r="' + h(o ? o.r : '') + '" class="qh-form">' +
+      '<label class="qh-f wide"><span>Employee <i>*</i></span><select name="id"' + (o ? '' : ' required') + '>' + (o ? '' : '<option value="">-- Select --</option>') + staf.map(function (s) { return '<option value="' + h(s.id) + '"' + (o && s.id === o.id ? ' selected' : '') + '>' + h(s.n) + ' · ' + h(s.c) + '</option>'; }).join('') + '</select></label><div class="wide" id="dz-h"></div>' +
+      '<label class="qh-f"><span>Issue <i>*</i></span><select name="i" required><option value="">-- Select --</option>' + isus.map(function (g) { return '<optgroup label="' + h(g[0]) + '">' + g[1].map(function (x) { return '<option value="' + h(x) + '"' + (o && o.i === x ? ' selected' : '') + '>' + h(x) + c('i' + x) + '</option>'; }).join('') + '</optgroup>'; }).join('') + '<option value="+">Other issue…</option></select></label>' +
+      '<label class="qh-f"><span>Date <i>*</i></span><input type="date" name="d" required max="' + d.hari + '" value="' + (o ? o.d : d.hari) + '"></label><label class="qh-f wide" id="dz-o" hidden><span>Name of the issue <i>*</i></span><input name="lain" maxlength="60"></label>' +
+      '<label class="qh-f wide"><span>What happened <i>*</i></span><textarea name="x" rows="3" maxlength="400" required>' + h(o ? o.x : '') + '</textarea></label><div class="wide dz-c" id="dz-c"></div>' +
+      '<label class="qh-f"><span>Action <i>*</i></span><select name="a" required><option value="">-- Select --</option>' + acts.map(function (a) { return '<option value="' + h(a[0]) + '"' + (o && o.a === a[0] ? ' selected' : '') + '>' + h(a[1]) + c('a' + a[0]) + '</option>'; }).join('') + '</select><small id="dz-s"></small></label>' +
+      '<label class="qh-f"><span>Status</span><select name="s">' + [['Terbuka', 'Open'], ['Dalam pemantauan', 'Monitoring'], ['Selesai', 'Closed']].concat(o && o.s === 'Direkod' ? [['Direkod', 'On file']] : []).map(function (s) { return '<option value="' + s[0] + '"' + (o && o.s === s[0] ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label>' +
+      '<label class="qh-f"><span>Issued by</span><input name="o" maxlength="80" value="' + h(o ? o.o : S.me.nama) + '"></label><label class="qh-f"><span>Remarks</span><input name="k" maxlength="400" value="' + h(o ? o.k : '') + '"></label>' +
+      (o ? '' : '<label class="qh-f wide"><span>Signed letter or evidence</span><input type="file" name="f" multiple accept="image/*,application/pdf"><small>Photo or PDF, up to 10 MB each. You can also upload later.</small></label><div class="wide dz-ref2">Reference no.<b id="dz-r">Choose the action</b></div>') +
+      '<div class="qh-fbtn"><button type="button" class="qh-b" data-act="closeModal">Cancel</button><button type="submit" class="qh-b dark">Save</button></div></form>', 'qh-modal');
+    var f = document.querySelector('[data-form=dzForm]'), v = f.elements;
+    var up = function () {
+      var id = v.id.value, isu = v.i.value; $('dz-o').hidden = isu !== '+'; v.lain.required = isu === '+';
+      var R = id && v.d.value ? dzNext(id, isu, v.d.value) : null, hs = $('dz-h');
+      hs.innerHTML = !o && R ? (R.L.length ? '<details class="dz-hs"><summary>' + R.L.length + ' record' + (R.L.length > 1 ? 's' : '') + ' in the last 12 months</summary>' + dzLine(R.L.slice(0, 8)) + '</details>' : '<p class="qh-note">No discipline record in the last 12 months.</p>') : '';
+      var sg = !o && R && isu && isu !== '+' && d.hr ? d.act.filter(function (a) { return a[0] === R.a; })[0] : null;
+      $('dz-s').innerHTML = sg ? 'Usual next step: <button type="button" class="link" id="dz-u">' + h(sg[1]) + '</button> · ' + (R.n ? R.n + ' earlier for this issue' : 'first time for this issue') : '';
+      var u = $('dz-u'); if (u) u.onclick = function () { v.a.value = sg[0]; up(); };
+      var ex = isu && isu !== '+' ? dzCount(d.rows.filter(function (x) { return x.i === isu && x.x && x.x.length < 90; }), 'x').slice(0, 5) : [];
+      $('dz-c').innerHTML = ex.length ? '<small>Used before:</small>' + ex.map(function (x) { return '<button type="button" class="dz-chip">' + h(x[0]) + '</button>'; }).join('') : '';
+      [].forEach.call(document.querySelectorAll('.dz-chip'), function (b) { b.onclick = function () { v.x.value = b.textContent; }; });
+      if (!o) { var a = d.act.filter(function (x) { return x[0] === v.a.value; })[0], ym = v.d.value.slice(0, 7); $('dz-r').textContent = a && ym ? 'HR/' + a[2] + '/' + ym.replace('-', '/') + '-' + (ym === d.siri.ym ? ('00' + d.siri.n).slice(-3) : 'auto') : 'Choose the action'; }
+    };
+    ['id', 'i', 'd', 'a'].forEach(function (k) { v[k].addEventListener('change', up); }); up();
+  }
+  ACT.dzNew = function () { dzForm(null); }; ACT.dzEdit = function (el) { var o = dzFind(el); if (o) dzForm(o); };
+  /** Hantar fail satu demi satu (elak permintaan terlalu besar). */
+  function dzSend(o, files, tell) {
+    var i = 0, L = [].slice.call(files || []);
+    var next = function () { if (i >= L.length) return Promise.resolve(i); var f = L[i]; if (f.size > 10e6 && !/^image\//.test(f.type)) return Promise.reject(new Error(f.name + ' is larger than 10 MB.')); if (tell) tell(i + 1, L.length); return (/^image\//.test(f.type) ? shrinkImage(f, 1800, 0.8) : readFile(f)).then(function (b) { return call('disFile', { row: o.row, r: o.r, b: b, n: f.name }); }).then(function () { i++; return next(); }); };
+    return next();
+  }
+  FORMS.dzForm = function (f, btn) {
+    var v = f.elements, p = { row: f.dataset.row ? Number(f.dataset.row) : 0, r: f.dataset.r, id: v.id.value, d: v.d.value, i: v.i.value === '+' ? v.lain.value : v.i.value, x: v.x.value, a: v.a.value, s: v.s.value, o: v.o.value, k: v.k.value }, fl = v.f ? v.f.files : []; busy(btn, true);
+    call('disSave', p).then(function (d) {
+      DZ.d = d; if (!fl.length) return d.mesej;
+      return dzSend(d.disimpan, fl, function (a, b) { busy(btn, true, 'Uploading ' + a + ' of ' + b); }).then(function () { return call('dis'); }).then(function (x) { DZ.d = x; return d.mesej + ' File uploaded.'; }, function (e) { return { e: d.mesej + ' The file was not uploaded: ' + e.message }; });
+    }).then(function (m) { closeModal(); if (m && m.e) toast(m.e, true); else toast(m); if (S.urus === 'rkDis') dzRender(); }).catch(function (e) { busy(btn, false); fail(e); });
+  };
+  ACT.dzUp = function (el) {
+    var o = el.dataset.row ? dzFind(el) : null, L = DZ.d.rows.filter(dzLive);
+    modal(o ? 'Upload · ' + o.r : 'Upload files', '<form data-form="dzUpForm" class="qh-form">' + (o ? '<p class="wide qh-note">' + h(o.n) + ' · ' + h(dzAct(o.a)) + ' · ' + h(dzDate(o)) + '</p><input type="hidden" name="w" value="' + o.row + '|' + h(o.r) + '">' :
+      '<label class="qh-f wide"><span>Which record?</span><input type="search" id="dz-uq" placeholder="Type a name or reference number"></label><label class="qh-f wide"><span>Record <i>*</i></span><select name="w" size="6" required></select></label>') +
+      '<label class="qh-f wide"><span>Scanned letter <i>*</i></span><input type="file" name="f" multiple required accept="image/*,application/pdf"><small>Take a photo of the paper letter or choose a scanned PDF. Up to 10 files per record.</small></label><div class="qh-fbtn"><button type="button" class="qh-b" data-act="closeModal">Cancel</button><button type="submit" class="qh-b dark">Upload</button></div></form>', 'qh-modal');
+    if (o) return; var s = document.querySelector('[data-form=dzUpForm] select'), q = $('dz-uq');
+    var fill = function () { var t = q.value.trim().toLowerCase(); s.innerHTML = L.filter(function (x) { return !t || (x.r + ' ' + x.n).toLowerCase().indexOf(t) >= 0; }).sort(function (a, b) { return (a.f ? 1 : 0) - (b.f ? 1 : 0); }).slice(0, 80).map(function (x) { return '<option value="' + x.row + '|' + h(x.r) + '">' + h(x.r) + ' · ' + h(x.n) + (x.f ? ' · has file' : '') + '</option>'; }).join(''); }; q.oninput = fill; fill();
+  };
+  FORMS.dzUpForm = function (f, btn) {
+    var w = f.elements.w.value.split('|'); if (!w[1] && !w[0]) return; busy(btn, true);
+    dzSend({ row: Number(w[0]), r: w.slice(1).join('|') }, f.elements.f.files, function (a, b) { busy(btn, true, 'Uploading ' + a + ' of ' + b); }).then(function (n) { return call('dis').then(function (d) { DZ.d = d; closeModal(); toast(n + ' file' + (n > 1 ? 's' : '') + ' uploaded.'); if (S.urus === 'rkDis') dzRender(); }); }).catch(function (e) { busy(btn, false); fail(e); });
+  };
+  function fileView(title, r, more) {
+    if (!r.b64) { if (r.url) window.open(r.url, '_blank', 'noopener'); return; } var u = 'data:' + r.mime + ';base64,' + r.b64; S.fv = r;
+    modal(title, (/^image\//.test(r.mime) ? '<img class="dz-img" src="' + u + '" alt="' + h(r.nama) + '">' : '<p>' + h(r.nama) + '</p>') + '<div class="qh-fbtn">' + (more || '') + '<button class="qh-b dark" data-act="fvSave">Download</button></div>', 'qh-modal');
+  }
+  ACT.fvSave = function () { downloadB64(S.fv.nama, S.fv.b64, S.fv.mime); };
+  ACT.dzOpen = function (el) {
+    var o = dzFind(el), i = Number(el.dataset.i || 0); if (!o) return; busy(el, true);
+    call('disOpen', { row: o.row, r: o.r, i: i }).then(function (r) { busy(el, false); fileView(o.r + (r.jumlah > 1 ? ' · file ' + (i + 1) + ' of ' + r.jumlah : ''), r, r.jumlah > 1 ? '<button class="qh-b" data-act="dzOpen" data-row="' + o.row + '" data-r="' + h(o.r) + '" data-i="' + ((i + 1) % r.jumlah) + '">Next file</button>' : ''); }).catch(function (e) { busy(el, false); fail(e); });
+  };
+  ACT.urView = function (el) { var o = crudFind(el); if (!o) return; busy(el, true); call('urFile', { r: el.dataset.r, id: o._, k: el.dataset.k }).then(function (r) { busy(el, false); fileView(o.n || o.r || 'File', r); }).catch(function (e) { busy(el, false); fail(e); }); };
+  ACT.dzCancel = function (el) { var o = dzFind(el); if (!o) return; modal('Cancel record · ' + o.r, '<form data-form="dzCancelForm" data-row="' + o.row + '" data-r="' + h(o.r) + '" class="qh-form"><p class="wide">The record stays on file as cancelled, so the reference number is never used twice.</p><label class="qh-f wide"><span>Reason <i>*</i></span><input name="sebab" required maxlength="160"></label><div class="qh-fbtn"><button type="button" class="qh-b" data-act="closeModal">Keep it</button><button type="submit" class="qh-b red">Cancel record</button></div></form>', 'qh-modal'); };
+  FORMS.dzCancelForm = function (f, btn) { busy(btn, true); call('disCancel', { row: Number(f.dataset.row), r: f.dataset.r, sebab: f.elements.sebab.value }).then(function (d) { DZ.d = d; closeModal(); toast(d.mesej); dzRender(); }).catch(function (e) { busy(btn, false); fail(e); }); };
 
   /* ---------- Calendar (modul penuh) ---------- */
   function uKalendar() { urusBody('<div id="hr-cal" class="hc-wrap"></div>'); hcMount(); }
