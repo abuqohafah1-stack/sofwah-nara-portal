@@ -3176,6 +3176,25 @@ button.dq-p{cursor:pointer}button.dq-p:hover{background:var(--paper)}
 .shell.ws .modwin.qh .qh-head .mod-back{display:inline-flex}
 .shell.ws .modwin.qh .modwin-body{padding:20px 26px}
 .shell.ws .qh-tiles{max-width:1340px}
+/* ===== Manage Workflow + QR Clock In (1.13.0) ===== */
+.wf-h{font-size:14px;font-weight:600}
+.wf-flow{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}.wf-flow em{font-style:normal;color:#999}
+.wf-n{display:inline-flex;align-items:center;gap:6px;background:#F2F2F2;border-radius:4px;padding:4px 9px 4px 4px;text-align:left}.wf-n i{font-style:normal;font-weight:600;font-size:11px;background:#383838;color:#fff;border-radius:3px;min-width:18px;height:18px;display:grid;place-items:center;flex:0 0 auto}
+.wf-f h3{font-family:inherit;font-size:16px;margin:0}
+.wf-s{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;min-width:0}.wf-s legend{font-weight:600;font-size:13px;padding:0 0 6px;margin-bottom:12px;border-bottom:2px solid #7A3EFF}
+.wf-row{display:flex;flex-wrap:wrap;gap:12px}.wf-row .qh-f{flex:0 1 320px}
+.wf-f .qh-f input,.wf-f .qh-f select{min-height:40px}
+.wf-rs{display:flex;flex-wrap:wrap;gap:10px 28px}
+.wf-r{display:flex;flex-direction:row;align-items:flex-start;gap:9px;cursor:pointer;font-size:13px;font-weight:500}.wf-r input{width:17px;height:17px;min-height:0;margin:1px 0 0;flex:0 0 auto}.wf-r small{display:block;font-size:11px;color:#777;font-weight:400}
+.wf-3,.wf-lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wf-l{border:1px solid #E0E0E0;border-radius:4px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.wf-lab{font-weight:600;font-size:13px;display:block;margin-bottom:4px}.wf-lab i{color:#C0392B;font-style:normal}
+.wf-pick{display:flex;flex-direction:column;gap:6px;min-width:0}.wf-pick .qh-pick{max-height:190px}.wf-pick .qh-pick input{width:16px;min-height:0;padding:0;flex:0 0 auto}.wf-pick .qh-pick small{text-align:right}
+.wf-help p{margin:0 0 10px;line-height:1.55}.wf-ul{columns:2;gap:24px;padding-left:18px;margin:0;line-height:1.9}
+.cq-l{display:flex;flex-wrap:wrap;gap:8px}.cq-m{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:26px;align-items:start}
+.cq-i{position:relative;aspect-ratio:1240/1754;border:1px solid #DDD;background:#fafafa;display:grid;place-items:center}.cq-i img{width:100%;height:100%;display:block;position:absolute;inset:0}.cq-i img:not([src]){visibility:hidden}
+.cq-a{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:420px}.cq-a h3{font-family:inherit;font-size:18px;margin:0}.cq-a p{margin:0 0 6px;line-height:1.6;color:#555}
+@media (max-width:899px){.wf-3,.wf-lv{grid-template-columns:1fr}.cq-m{grid-template-columns:1fr}.cq-a .qh-b{width:100%}.wf-ul{columns:1}.wf-flow{justify-content:flex-end}}
 </style>
 
 </head>
@@ -3274,7 +3293,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function isHR() { return S.me && (S.me.role === 'HR' || S.me.role === 'Admin'); }
 
   var AUTH_ACTIONS = { loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, pushRegister: 1, pushTest: 1, pkLogin: 1, pkRegister: 1 };
-  var WRITE_ACTIONS = { dashTaskAdd: 1, dashTaskSet: 1, pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1, applyLeaveFor: 1, submitClaimFor: 1, bdWish: 1, infoRequest: 1, infoCancel: 1, empDecide: 1, empEdit: 1, empNextYearCreate: 1, payAdjAdd: 1, payAdjDelete: 1, payUpload: 1, payDecide: 1, payUnlock: 1, claimRunGenerate: 1, claimRunPaid: 1, empProfileSave: 1, empSalaryChange: 1, empSalaryCancel: 1, payRow: 1, paySlipDate: 1, urSave: 1, urDel: 1, lvManageSave: 1, leaveEdit: 1, claimEdit: 1, delRecord: 1, payAdjEdit: 1 };
+  var WRITE_ACTIONS = { dashTaskAdd: 1, dashTaskSet: 1, pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1, applyLeaveFor: 1, submitClaimFor: 1, bdWish: 1, infoRequest: 1, infoCancel: 1, empDecide: 1, empEdit: 1, empNextYearCreate: 1, payAdjAdd: 1, payAdjDelete: 1, payUpload: 1, payDecide: 1, payUnlock: 1, claimRunGenerate: 1, claimRunPaid: 1, empProfileSave: 1, empSalaryChange: 1, empSalaryCancel: 1, payRow: 1, paySlipDate: 1, urSave: 1, urDel: 1, wfSave: 1, wfDel: 1, lvManageSave: 1, leaveEdit: 1, claimEdit: 1, delRecord: 1, payAdjEdit: 1 };
   // Tindakan payroll boleh ambil beberapa minit (slip PDF setiap staf): had masa klien dipanjangkan
   // Log masuk: had 20 s (bukan 45 s), rangkaian tergantung (cth. tukar Wi-Fi → 4G) dicuba semula sekali secara automatik
   var SHORT_ACTIONS = { loginEmail: 20000, logout: 15000, ping: 15000, pkLogin: 20000, pkLoginOptions: 15000 };
@@ -3452,7 +3471,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     };
     (window.requestIdleCallback || function (f) { setTimeout(f, 600); })(go);
   }
-  document.addEventListener('input', function (e) { var a = e.target && e.target.dataset && e.target.dataset.act; if (a === 'branch' || a === 'date' || (e.target.closest && e.target.closest('.cv-hero'))) return; if (e.target && e.target.closest && e.target.closest('#main')) S.dirty = true; });
+  document.addEventListener('input', function (e) { var a = e.target && e.target.dataset && e.target.dataset.act; if (a === 'branch' || a === 'date' || (e.target && e.target.type === 'search') || (e.target.closest && e.target.closest('.cv-hero'))) return; if (e.target && e.target.closest && e.target.closest('#main')) S.dirty = true; });
 
   var toastTimer;
   function toast(msg, bad) {
@@ -4982,7 +5001,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var list = d.senarai.length ? d.senarai.map(function (c) {
       return '<div class="li"><div class="grow"><div style="font-weight:600">' + h(c.jenis) + ' · ' + rm(c.amaun) + '</div><div class="muted">' + h(c.tarikh) +
         (c.bayar ? ' · paid ' + h(c.bayar) : c.status === 'Lulus' ? ' · paid on the 15th, separate from salary' : '') + '</div>' + (c.semakan ? '<div class="err">' + h(c.semakan) + '</div>' : '') + '</div>' +
-        '<span class="chip ' + chipFor(c.status) + '">' + h(tr(c.status)) + '</span></div>';
+        '<span class="chip ' + chipFor(c.status) + '">' + h(c.label || tr(c.status)) + '</span></div>';
     }).join('') : '<div class="empty">No claims yet.</div>';
     setTimeout(function () {
       var f = document.querySelector('form[data-form=claim]'); if (!f) return;
@@ -5270,6 +5289,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     { k: 'akses', l: 'Access', d: 'Sign-in, roles and PIN', c: 'violet', hr: true, i: 'M14.5 9.5a4 4 0 1 1-3.6 5.5H8v2.5H5.5V15H3v-2.5h7.9a4 4 0 0 1 3.6-3z' },
     { k: 'notis', l: 'Announcements', d: 'Notices and greeting banners', c: 'mint', hr: true, i: 'M4 10v4h3l7 4V6l-7 4zM17.5 9a4 4 0 0 1 0 6' },
     { k: 'qr', l: 'Join QR', d: 'New staff sign up by scanning', c: 'mint', hr: true, i: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 20h2.5M20 14v2.5' },
+    { k: 'qrclock', qh: 1, l: 'Clock In QR', d: 'Print or download the poster for each branch', c: 'violet', i: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 21a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 15v2l1.3.8' },
+    { k: 'workflow', qh: 1, l: 'Manage Workflow', d: 'Approval levels for leave and claims', c: 'violet', hr: true, i: 'M4 4h5v5H4zM15 4h5v5h-5zM15 15h5v5h-5zM9 6.5h6M17.5 9v6' },
     { k: 'rating', l: 'Staff rating', d: 'Skills that shape the roster', c: 'violet', hr: true, i: 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z' },
     { k: 'cb', l: 'Comp & Benefits', d: 'Benefits and growth, by eligibility', c: 'ember', hr: true, i: 'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7zM12 7c1.5-3 5-3.5 5-1.5S14 7 12 7z' },
     { k: 'cutiumum', l: 'Public holidays', d: 'Company’s 11 days, open or closed', c: 'sky', hr: true, i: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M12 11.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z' },
@@ -5285,7 +5306,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     { l: 'HR', k: ['kalendar', 'pekerja', 'cuti', 'tuntutan', 'timesheet', 'payroll', 'laporan', 'rekod'] },
     { l: 'Daily operations', k: ['liputan', 'logbook'] },
     { l: 'People', k: ['kudos', 'pulse', 'rating', 'cb'] },
-    { l: 'Settings', k: ['akses', 'qr', 'notis', 'cutiumum', 'pematuhan'] }
+    { l: 'Settings', k: ['workflow', 'akses', 'qrclock', 'qr', 'notis', 'cutiumum', 'pematuhan'] }
   ];
   // Tab dalaman → modul kumpulan; pautan lama (Approvals) dihala ke Leave › Pending approval
   var SUB_GRP = {}; URUS.forEach(function (u) { (u.grp || []).forEach(function (t) { SUB_GRP[t[0]] = u.k; }); });
@@ -5333,7 +5354,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var sel = needBranch && brs.length > 1 ? '<label class="mod-branch">Branch<select data-act="branch">' + brs.map(function (b) {
         return '<option' + (b === S.branch ? ' selected' : '') + '>' + h(b) + '</option>';
       }).join('') + '</select></label>' : '';
-      var qh = !!mod.tiles;
+      var qh = !!(mod.tiles || mod.qh);
       win = '<div class="modwin' + (qh ? ' qh' : '') + (S.urusAnim ? ' in' : '') + '" id="modwin"><div class="modwin-panel c-' + mod.c + '" role="dialog" aria-modal="true" aria-label="' + mod.l + '">' +
         (qh ? qhHead(mod) :
         '<header class="modwin-head"><button class="mod-back" data-act="urusClose" aria-label="Back to all modules">' + svg('M15 6l-6 6 6 6') + '<span>Back</span></button>' +
@@ -5357,7 +5378,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       rpPay: function () { uReports('pay'); }, rpFin: function () { uReports('fin'); }, rpSocso: function () { uReports('socso'); }, rpLhdn: function () { uReports('lhdn'); }, rpYe: function () { uReports('ye'); },
       rpLv: function () { uReports('lv'); }, rpCl: function () { uReports('cl'); }, rpTs: function () { uReports('ts'); }, rpMs: function () { uReports('ms'); },
       clApply: function () { bhPick('cl'); }, clStatus: uClStatus, clPending: function () { uKelulusan('tuntutan'); }, kalendar: uKalendar,
-      kehadiran: uKehadiran, staffing: uStaffing, rekod: uRekod, akses: uAkses, notis: uNotis, payroll: uPayroll, pematuhan: uPematuhan, cutiumum: uCutiUmum, qr: uQr, cb: uCb, rating: uRating, swap: uSwap, logbook: uLog, pulse: uPulse, auto: uAuto, kudos: uKudos }[S.urus];
+      kehadiran: uKehadiran, staffing: uStaffing, rekod: uRekod, akses: uAkses, notis: uNotis, payroll: uPayroll, pematuhan: uPematuhan, cutiumum: uCutiUmum, qr: uQr, qrclock: uClockQr, workflow: uWf, cb: uCb, rating: uRating, swap: uSwap, logbook: uLog, pulse: uPulse, auto: uAuto, kudos: uKudos }[S.urus];
     fn();
   }
   function urusBody(html) { var b = $('urus-body'); if (b) b.innerHTML = html; }
@@ -5464,7 +5485,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return '<div class="dka-row">' + avatar(c.nama) + '<div class="grow"><b>' + h(titleCase(c.nama)) + '</b><small>' + h(c.cawangan) + ' · ' + h(x.t) + ' · ' + h(x.w) + (c.semakan ? ' · <span class="bad">' + h(c.semakan) + '</span>' : '') + '</small></div>' +
           (x.v ? '<b class="dka-amt">' + x.v + '</b>' : '<span class="chip orange">Leave</span>') +
           (x.paid ? '<button class="btn green small" data-act="decide" data-kind="tuntutan" data-row="' + c.row + '" data-v="Dibayar">Mark paid</button>'
-            : '<button class="btn dark small" data-act="decide" data-kind="' + x.k + '" data-row="' + c.row + '" data-v="Lulus">' + (x.k === 'cuti' && c.tahap === 1 ? 'Endorse' : 'Approve') + '</button><button class="btn ghost small" data-act="decide" data-kind="' + x.k + '" data-row="' + c.row + '" data-v="Ditolak">Reject</button>') + '</div>';
+            : '<button class="btn dark small" data-act="decide" data-kind="' + x.k + '" data-row="' + c.row + '" data-v="Lulus">' + (c.tahap < c.level ? 'Endorse' : 'Approve') + '</button><button class="btn ghost small" data-act="decide" data-kind="' + x.k + '" data-row="' + c.row + '" data-v="Ditolak">Reject</button>') + '</div>';
       }).join('') + (L.length > 6 ? '<button class="link dka-more" data-act="sideMod" data-v="kelulusan">See all ' + L.length + ' in Approvals</button>' : '<button class="link dka-more" data-act="sideMod" data-v="kelulusan">Open Approvals</button>');
     }).catch(function (e) { if (box) box.innerHTML = errBox(e); });
   }
@@ -6969,29 +6990,30 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function uKelulusan(only) {
     call('approvals').then(function (d) {
       var lvCard = function (c, wait) {
-        var t1 = c.tahap === 1, act = !wait || c.boleh;
+        var t1 = c.tahap < c.level, act = !wait || c.boleh;
         return '<div class="card"><div class="between"><div><div style="font-weight:700">' + h(c.nama) + ' · ' + h(c.cawangan) + '</div><div class="muted">' + h(c.jenis) + ' · ' + h(c.mula) +
           (c.tamat !== c.mula ? ' - ' + h(c.tamat) : '') + (c.hari ? ' · ' + h(c.hari) + ' days' : '') + (c.tempoh && c.tempoh !== 'Penuh' ? ' · ' + h(c.tempoh) : '') + '</div></div>' +
-          '<span class="chip ' + (t1 ? 'orange' : 'violet') + '">' + (t1 ? 'Step 1 · Manager' : 'Step 2 · HR') + '</span></div>' +
+          '<span class="chip ' + (t1 ? 'orange' : 'violet') + '">' + h(wfStep(c)) + '</span></div>' +
           (c.sebab ? '<div>' + h(c.sebab) + '</div>' : '') + (c.semakan ? '<div class="err">' + h(c.semakan) + '</div>' : '') +
           (c.sokong ? '<div class="lv-ok">' + svg('M5 12.5l4.5 4.5L19 7.5') + '<span>Endorsed by ' + h(c.sokong) + '</span></div>' : '') +
           '<div class="muted">Requested ' + h(c.dimohon || '-') + ' · ' + h(c.sumber || '') + (safeUrl(c.dokumen) ? ' · <a href="' + h(safeUrl(c.dokumen)) + '" target="_blank" rel="noopener">Document</a>' : '') + '</div>' +
-          (act ? '<div class="row"><button class="btn dark small grow" data-act="decide" data-kind="cuti" data-row="' + c.row + '" data-v="Lulus">' + (wait ? 'Approve (skip manager)' : t1 ? 'Endorse' : 'Approve') + '</button>' +
-            '<button class="btn ghost small grow" data-act="decide" data-kind="cuti" data-row="' + c.row + '" data-v="Ditolak">Reject</button></div>' : '<div class="hint">Waiting for the branch manager to endorse.</div>') + '</div>';
+          (act ? '<div class="row"><button class="btn dark small grow" data-act="decide" data-kind="cuti" data-row="' + c.row + '" data-v="Lulus">' + (wait ? 'Approve now (Super Admin)' : t1 ? 'Endorse' : 'Approve') + '</button>' +
+            '<button class="btn ghost small grow" data-act="decide" data-kind="cuti" data-row="' + c.row + '" data-v="Ditolak">Reject</button></div>' : '<div class="hint">Waiting for ' + h(c.tunggu) + '.</div>') + '</div>';
       };
       var cuti = d.cuti.map(function (c) { return lvCard(c, false); }).join('');
       var tunggu = (d.cutiTunggu || []).map(function (c) { return lvCard(c, true); }).join('');
-      var tun = d.tuntutan.map(function (c) {
+      var clCard = function (c, wait) {
         var paid = c.status === 'Lulus';
-        return '<div class="card"><div class="between"><div><div style="font-weight:700">' + h(c.nama) + ' · ' + h(c.cawangan) + '</div><div class="muted">' + h(c.jenis) + ' · ' + h(c.tarikh) + '</div></div><b>' + rm(c.amaun) + '</b></div>' +
+        return '<div class="card"><div class="between"><div><div style="font-weight:700">' + h(c.nama) + ' · ' + h(c.cawangan) + '</div><div class="muted">' + h(c.jenis) + ' · ' + h(c.tarikh) + '</div></div><b>' + rm(c.amaun) + '</b></div>' + (c.level ? '<span class="chip ' + (c.tahap < c.level ? 'orange' : 'violet') + '" style="align-self:flex-start">' + h(wfStep(c)) + '</span>' : '') +
           (c.keterangan ? '<div>' + h(c.keterangan) + '</div>' : '') + (c.semakan ? '<div class="err">' + h(c.semakan) + '</div>' : '') +
           (safeUrl(c.dokumen) ? '<a href="' + h(safeUrl(c.dokumen)) + '" target="_blank" rel="noopener">View receipt</a>' : '') +
           (paid ? '<div class="row"><span class="chip green">Approve</span><button class="btn green small grow" data-act="decide" data-kind="tuntutan" data-row="' + c.row + '" data-v="Dibayar">Mark paid</button></div>'
-            : '<div class="row"><button class="btn dark small grow" data-act="decide" data-kind="tuntutan" data-row="' + c.row + '" data-v="Lulus">Approve</button><button class="btn ghost small grow" data-act="decide" data-kind="tuntutan" data-row="' + c.row + '" data-v="Ditolak">Reject</button></div>') + '</div>';
-      }).join('');
+            : wait && !c.boleh ? '<div class="hint">Waiting for ' + h(c.tunggu) + '.</div></div>' : '<div class="row"><button class="btn dark small grow" data-act="decide" data-kind="tuntutan" data-row="' + c.row + '" data-v="Lulus">' + (wait ? 'Approve now (Super Admin)' : c.tahap < c.level ? 'Endorse' : 'Approve') + '</button><button class="btn ghost small grow" data-act="decide" data-kind="tuntutan" data-row="' + c.row + '" data-v="Ditolak">Reject</button></div>') + '</div>';
+      };
+      var tun = d.tuntutan.map(function (c) { return clCard(c, false); }).join(''), tunW = (d.tuntutanTunggu || []).map(function (c) { return clCard(c, true); }).join('');
       var lvCol = '<div class="narrow" style="margin:0"><span class="eyebrow">Leave to decide (' + d.cuti.length + ')</span>' + (cuti || '<div class="card"><div class="empty">No leave waiting for you. All clear.</div></div>') +
-        (tunggu ? '<span class="eyebrow" style="margin-top:14px">Waiting for branch manager (' + d.cutiTunggu.length + ')</span>' + tunggu : '') + '</div>';
-      var clCol = '<div class="narrow" style="margin:0"><span class="eyebrow">Claims to decide or pay (' + d.tuntutan.length + ')</span>' + (tun || '<div class="card"><div class="empty">No claims waiting. All clear.</div></div>') + '</div>';
+        (tunggu ? '<span class="eyebrow" style="margin-top:14px">Waiting for other approvers (' + d.cutiTunggu.length + ')</span>' + tunggu : '') + '</div>';
+      var clCol = '<div class="narrow" style="margin:0"><span class="eyebrow">Claims to decide or pay (' + d.tuntutan.length + ')</span>' + (tun || '<div class="card"><div class="empty">No claims waiting. All clear.</div></div>') + (tunW ? '<span class="eyebrow" style="margin-top:14px">Waiting for other approvers (' + d.tuntutanTunggu.length + ')</span>' + tunW : '') + '</div>';
       urusBody(only === 'cuti' ? lvCol : only === 'tuntutan' ? clCol : '<div class="cols">' + lvCol + clCol + '</div>');
     }).catch(urusErr);
   }
@@ -10319,7 +10341,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       kpis = [['Claimed', rm(Math.round(tot * 100) / 100), d.senarai.length + ' claims'], ['Pending', rm(d.rm.Menunggu || 0), (d.kiraan.Menunggu || 0) + ' to decide'], ['Approved, to pay', rm(d.rm.Lulus || 0), 'paid on the 15th'], ['Paid', rm(d.rm.Dibayar || 0), (d.kiraan.Dibayar || 0) + ' claims']];
     }
     var rows = list.map(function (x) {
-      var stage = x.status === 'Menunggu' && lv ? '<small>' + (x.tahap === 1 ? 'Step 1 · Manager' : 'Step 2 · HR') + '</small>' : '';
+      var stage = x.status === 'Menunggu' && x.aliran ? '<small>' + h(wfStep(x.aliran)) + '</small>' : '';
       var doc = safeUrl(x.dokumen) ? ' <a href="' + h(safeUrl(x.dokumen)) + '" target="_blank" rel="noopener" class="st-doc">' + (lv ? 'Doc' : 'Receipt') + '</a>' : '';
       return lv ? '<tr><td><b>' + h(x.nama) + '</b><small>' + h(x.id) + '</small></td><td class="c-br">' + h(x.cawangan) + '</td><td>' + h(LV_EN[x.jenis] || tr(x.jenis)) + doc + '</td>' +
         '<td>' + sdate(x.mula) + (x.tamat !== x.mula ? ' to ' + sdate(x.tamat) : '') + (x.tempoh && x.tempoh !== 'Penuh' ? '<small>' + h(tr(x.tempoh)) + '</small>' : '') + '</td><td class="num">' + h(x.hari) + '</td>' +
@@ -10329,7 +10351,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }).join('');
     var cards = list.map(function (x) {
       var doc = safeUrl(x.dokumen) ? '<a href="' + h(safeUrl(x.dokumen)) + '" target="_blank" rel="noopener">' + (lv ? 'Document' : 'Receipt') + '</a>' : '';
-      var stage = x.status === 'Menunggu' && lv ? ' · ' + (x.tahap === 1 ? 'Step 1 · Manager' : 'Step 2 · HR') : '';
+      var stage = x.status === 'Menunggu' && x.aliran ? ' · ' + h(wfStep(x.aliran)) : '';
       return '<div class="st-c"><div class="between"><b>' + h(x.nama) + '</b><span class="chip ' + (ST_CH[x.status] || '') + '">' + h(ST_EN[x.status] || x.status) + '</span></div>' +
         (lv ? '<span>' + h(LV_EN[x.jenis] || tr(x.jenis)) + ' · ' + sdate(x.mula) + (x.tamat !== x.mula ? ' to ' + sdate(x.tamat) : '') + ' · ' + h(x.hari) + ' day' + (Number(x.hari) === 1 ? '' : 's') + '</span>'
           : '<span>' + h(x.jenis) + ' · <b>' + rm(x.amaun) + '</b> · receipt ' + sdate(x.tarikh) + '</span>') +
@@ -10591,6 +10613,154 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   FORMS.stCancelForm = function (f, btn) {
     var kind = f.dataset.kind; busy(btn, true);
     call(kind === 'lv' ? 'leaveEdit' : 'claimEdit', { row: Number(f.dataset.row), id: f.dataset.id, padam: 1, sebab: f.elements.sebab.value }).then(function () { stAgain(kind); }).catch(function (e) { busy(btn, false); fail(e); });
+  };
+
+  /* ======================= Manage Workflow (1.13.0): level kelulusan cuti dan tuntutan ======================= */
+  var WF_C = [['first', 'First action decides'], ['any', 'Any approver can approve'], ['reject', 'Any approver can reject'], ['all', 'All approvers need to approve']];
+  function wfStep(a) { return a ? 'Level ' + a.tahap + (a.level > 1 ? ' of ' + a.level : '') + ' · ' + a.tunggu : ''; }
+  /** Rantaian pelulus: 1 Hakeem → 2 Iffah or Kaisah */
+  function wfFlow(L, name) {
+    return '<span class="wf-flow">' + L.map(function (x, i) { return '<span class="wf-n"><i>' + (i + 1) + '</i>' + h((x.w || x.a.map(name)).join(x.c === 'all' || x.c === 'reject' ? ' and ' : ' or ')) + '</span>'; }).join('<em>→</em>') + '</span>';
+  }
+  function wfNm(k) { var d = S.wf.d; if (d.peranan[k]) return d.peranan[k]; var p = d.pelulus.filter(function (x) { return x.id === k; })[0]; return p ? p.n.split(/ (?:Bin|Binti|Bt|B\.|@)(?: |$)/)[0].split(' ').slice(0, 3).join(' ') : k + ' (no longer an approver)'; }
+  function uWf() {
+    S.wf = S.wf || {}; urusBody('<div class="card">' + SKEL + '</div>');
+    call('wf').then(function (d) { S.wf.d = d; if (S.urus === 'workflow') wfList(); }).catch(urusErr);
+  }
+  function wfScope(w) {
+    var o = []; if (w.b.length) o.push(w.b.join(', ')); if (w.d.length) o.push(w.d.map(function (k) { var x = S.wf.d.jabatan.filter(function (y) { return y.k === k; })[0]; return x ? x.n : k; }).join(', ') + ' dept');
+    if (w.s.length) o.push(w.s.length === 1 ? (S.wf.d.staf.filter(function (x) { return x.id === w.s[0]; })[0] || { n: w.s[0] }).n : w.s.length + ' employees');
+    return o.length ? o.join(' · ') : 'All employees';
+  }
+  function wfList() {
+    var d = S.wf.d;
+    var rows = d.senarai.slice().sort(function (a, b) { return a.t === b.t ? (a.n.toLowerCase() < b.n.toLowerCase() ? -1 : 1) : a.t < b.t ? 1 : -1; }).map(function (w, i) {
+      return [i + 1, h(w.t), '<b>' + h(w.n) + '</b>' + (w.j.length ? '<small>Only: ' + h(w.j.map(function (x) { return LV_EN[x] || x; }).join(', ')) + '</small>' : ''), h(wfScope(w)), w.auto ? '<span class="chip green">Auto-approval</span>' : wfFlow(w.L, wfNm) + (w.had ? '<small>Up to ' + rm(w.had) + ': ' + w.bawah + ' level' + (w.bawah > 1 ? 's' : '') + '</small>' : ''),
+        '<button class="qh-sw' + (w.on ? ' on' : '') + '" data-act="wfTog" data-r="' + h(w.r) + '" role="switch" aria-checked="' + w.on + '" aria-label="Active: ' + h(w.n) + '"><i></i></button>',
+        '<span class="qh-acts">' + qhBtn('blue', 'edit', 'Edit', 'wfEdit', 'data-r="' + h(w.r) + '"') + qhBtn('red', 'del', 'Delete', 'wfDelAsk', 'data-r="' + h(w.r) + '"') + '</span>'];
+    });
+    var now = d.semasa.map(function (g, i) {
+      return [h(g.t), h(g.n) + (g.r ? '' : '<small>No workflow set, NARA follows the standard flow</small>'), '<button class="qh-num" data-act="wfWho" data-v="' + i + '">' + g.staf.length + '</button>', g.auto ? '<span class="chip green">Auto-approval</span>' : wfFlow(g.L) + (g.kosong > 0 ? '<small>' + g.kosong + ' level skipped: no approver available</small>' : '')];
+    });
+    urusBody('<section class="qh-panel"><div class="qh-bar"><b class="wf-h">Workflow List</b><div class="qh-tools"><button class="qh-b" data-act="wfHelp">Instructions</button><button class="qh-b dark" data-act="wfNew">' + svg(QHI.plus) + 'Add New Workflow</button></div></div>' +
+      qhTable(['#', 'Workflow Type', 'Workflow Name', 'Employees', 'Approval levels', 'Active', 'Action'], rows) + '</section>' +
+      '<section class="qh-panel"><b class="wf-h">Who approves whom right now</b><p class="qh-note">This is what happens when each employee applies today. Click a number to see the names.</p>' + qhTable(['Type', 'Workflow', 'Employees', 'Goes to'], now) + '</section>');
+  }
+  ACT.wfWho = function (el) { var g = S.wf.d.semasa[+el.dataset.v]; modal(g.t + ' · ' + g.n, '<ul class="wf-ul">' + g.staf.map(function (x) { return '<li>' + h(x) + '</li>'; }).join('') + '</ul>', 'qh-modal'); };
+  ACT.wfHelp = function () {
+    modal('Workflow instructions', '<div class="wf-help"><p><b>Levels.</b> Level 1 decides first. When level 1 is done, the request moves to level 2, then level 3. The last level gives the final answer.</p>' +
+      '<p><b>First action decides.</b> Whoever acts first settles that level, approve or reject. Good for most teams.</p><p><b>Any approver can approve.</b> One approval is enough. A rejection waits for the others.</p><p><b>Any approver can reject.</b> One rejection ends it. Approval needs everyone.</p><p><b>All approvers need to approve.</b> Everyone must approve. One rejection ends it.</p>' +
+      '<p><b>Which workflow is used?</b> A named employee comes first, then branch with department, then branch or department, then all employees. A workflow for specific leave or claim types wins over a general one.</p>' +
+      '<p><b>No one gets stuck.</b> If a level has no available approver, or the approver is the applicant, NARA skips to the next level. If you change an approver, pending requests go to the new person straight away.</p></div><button class="qh-b dark" data-act="closeModal">OK</button>', 'qh-modal');
+  };
+  function wfFind(r) { return S.wf.d.senarai.filter(function (w) { return w.r === r; })[0]; }
+  function wfBody(w, ch) { var o = { r: w.r, t: w.t, n: w.n, khusus: w.j.length > 0, j: w.j, b: w.b, d: w.d, s: w.s, auto: w.auto, L: w.L, sa: w.sa, had: w.had, bawah: w.bawah, on: w.on }; Object.keys(ch || {}).forEach(function (k) { o[k] = ch[k]; }); return o; }
+  ACT.wfTog = function (el) { var w = wfFind(el.dataset.r); if (!w) return; el.disabled = true; call('wfSave', wfBody(w, { on: !w.on })).then(function (d) { S.wf.d = d; toast(w.on ? 'Switched off.' : 'Switched on.'); wfList(); }).catch(function (e) { el.disabled = false; fail(e); }); };
+  ACT.wfDelAsk = function (el) { var w = wfFind(el.dataset.r); if (!w) return; modal('Delete workflow', '<p>Delete <b>' + h(w.n) + '</b>? Its employees will follow the next matching workflow, or the standard flow.</p><div class="qh-fbtn"><button class="qh-b" data-act="closeModal">Cancel</button><button class="qh-b red" data-act="wfDelYes" data-r="' + h(w.r) + '">Delete</button></div>', 'qh-modal'); };
+  ACT.wfDelYes = function (el) { busy(el, true); call('wfDel', { r: el.dataset.r }).then(function (d) { S.wf.d = d; closeModal(); toast(d.mesej); wfList(); }).catch(function (e) { busy(el, false); fail(e); }); };
+  ACT.wfNew = function () { S.wf.e = { r: '', t: 'Leave', n: '', khusus: false, j: [], b: [], d: [], s: [], auto: false, L: [{ a: ['@manager'], c: 'first' }, { a: ['@hr'], c: 'first' }], sa: true, had: 0, bawah: 1, on: true }; wfForm(); wfTop(); };
+  ACT.wfEdit = function (el) { var w = wfFind(el.dataset.r); if (!w) return; S.wf.e = JSON.parse(JSON.stringify(wfBody(w))); if (S.wf.e.auto) S.wf.e.L = [{ a: ['@hr'], c: 'first' }]; wfForm(); wfTop(); };
+  ACT.wfBack = function () { S.wf.e = null; S.dirty = false; wfList(); wfTop(); };
+  function wfTop() { var b = document.querySelector('.modwin-body'); if (b) b.scrollTop = 0; }
+  function wfPick(key, items, sel, ph) {
+    items = items.filter(function (x) { return sel.indexOf(x[0]) >= 0; }).concat(items.filter(function (x) { return sel.indexOf(x[0]) < 0; })); // pilihan sedia ada di atas
+    return '<div class="wf-pick">' + (items.length > 9 ? '<input type="search" class="wf-q" placeholder="' + ph + '" aria-label="' + ph + '">' : '') + '<div class="qh-pick" data-wf="' + key + '">' + items.map(function (x) {
+      return '<label><input type="checkbox" value="' + h(x[0]) + '"' + (sel.indexOf(x[0]) >= 0 ? ' checked' : '') + '><b>' + h(x[1]) + '</b>' + (x[2] ? '<small>' + h(x[2]) + '</small>' : '') + '</label>'; }).join('') + '</div></div>';
+  }
+  function wfForm() {
+    var d = S.wf.d, e = S.wf.e, lv = e.t === 'Leave';
+    var rad = function (n, v, l, on) { return '<label class="wf-r"><input type="radio" name="' + n + '" value="' + v + '"' + (on ? ' checked' : '') + '><span>' + l + '</span></label>'; };
+    var sec = function (t, b) { return '<fieldset class="wf-s"><legend>' + t + '</legend>' + b + '</fieldset>'; };
+    var types = (lv ? d.cuti : d.tuntutan).map(function (x) { return [x, lv ? LV_EN[x] || tr(x) : x]; });
+    var roles = Object.keys(d.peranan).map(function (k) { return [k, d.peranan[k], k === '@manager' ? 'follows the branch' : k === '@penyelia' ? 'from the staff record' : k === '@hr' ? 'HR team' : 'super admin']; });
+    var who = roles.concat(d.pelulus.map(function (p) { return [p.id, p.n, p.r + ' · ' + p.c]; }));
+    var levels = e.auto ? '' : sec('Levels', '<div class="wf-row"><label class="qh-f"><span>How many levels</span><select name="lv">' + [1, 2, 3].map(function (i) { return '<option value="' + i + '"' + (e.L.length === i ? ' selected' : '') + '>Level ' + i + '</option>'; }).join('') + '</select></label></div><div class="wf-lv">' + e.L.map(function (x, i) {
+      return '<div class="wf-l"><b>Level ' + (i + 1) + (i === e.L.length - 1 ? ' · final' : '') + '</b><span class="wf-lab">Approvers <i>*</i></span>' + wfPick('a' + i, who, x.a, 'Search approver') + '<label class="qh-f"><span>Approver condition</span><select name="c' + i + '">' + WF_C.map(function (c) { return '<option value="' + c[0] + '"' + (c[0] === x.c ? ' selected' : '') + '>' + c[1] + '</option>'; }).join('') + '</select></label></div>';
+    }).join('') + '</div>');
+    var amt = e.auto || lv || e.L.length < 2 ? '' : sec('Small claims', '<div class="wf-row"><label class="qh-f"><span>Claims up to (RM)</span><input type="number" min="0" step="0.01" name="had" value="' + (e.had || '') + '"><small>Leave empty if every claim uses all levels.</small></label><label class="qh-f"><span>Need only</span><select name="bawah">' + e.L.slice(0, -1).map(function (x, i) { return '<option value="' + (i + 1) + '"' + (e.bawah === i + 1 ? ' selected' : '') + '>' + (i + 1) + ' level' + (i ? 's' : '') + '</option>'; }).join('') + '</select></label></div>');
+    urusBody('<form class="qh-panel wf-f" data-form="wfForm"><h3>' + (e.r ? 'Edit Workflow' : 'Add New Workflow') + '</h3>' +
+      sec('Workflow', '<div class="wf-row"><label class="qh-f"><span>Workflow type</span><select name="t"' + (e.r ? ' disabled' : '') + '><option' + (lv ? ' selected' : '') + '>Leave</option><option' + (lv ? '' : ' selected') + '>Claim</option></select></label><label class="qh-f"><span>Workflow name <i>*</i></span><input name="n" maxlength="60" required value="' + h(e.n) + '"></label></div>' +
+        '<div class="wf-rs">' + rad('kh', '0', 'Default: every ' + (lv ? 'leave' : 'claim') + ' type', !e.khusus) + rad('kh', '1', 'Specific types', e.khusus) + '</div>' + (e.khusus ? wfPick('j', types, e.j, 'Search type') : '')) +
+      sec('Employees', '<p class="qh-note">Leave everything empty to cover all employees.</p><div class="wf-3"><div><span class="wf-lab">Branches</span>' + wfPick('b', d.cawangan.map(function (x) { return [x, x]; }), e.b, 'Search branch') + '</div><div><span class="wf-lab">Departments</span>' + wfPick('d', d.jabatan.map(function (x) { return [x.k, x.n]; }), e.d, 'Search department') + '</div><div><span class="wf-lab">Named employees</span>' + wfPick('s', d.staf.map(function (x) { return [x.id, x.n, x.c]; }), e.s, 'Search employee') + '</div></div>') +
+      sec('Approval', '<div class="wf-rs">' + rad('au', '0', 'Approval required', !e.auto) + rad('au', '1', 'Auto-approval', e.auto) + '</div>') + levels + amt +
+      (e.auto ? '' : '<label class="wf-r wf-sa"><input type="checkbox" name="sa"' + (e.sa ? ' checked' : '') + '><span>Super Admin approval<small>An Admin can step in and decide at any level.</small></span></label>') +
+      '<div class="qh-fbtn"><button type="button" class="qh-b" data-act="wfBack">Cancel</button><button type="submit" class="qh-b dark">' + (e.r ? 'Update' : 'Save') + '</button></div></form>');
+    var f = document.querySelector('.wf-f');
+    [].forEach.call(f.querySelectorAll('.wf-q'), function (q) { q.oninput = function () { var v = q.value.trim().toLowerCase(); [].forEach.call(q.parentNode.querySelectorAll('label'), function (l) { l.hidden = !!v && l.textContent.toLowerCase().indexOf(v) < 0; }); }; });
+    f.onchange = function (ev) {
+      var n = ev.target.name; if (['t', 'kh', 'au', 'lv'].indexOf(n) < 0) return;
+      wfRead(f); if (n === 't') { S.wf.e.j = []; if (!S.wf.e.r) S.wf.e.L = S.wf.e.t === 'Claim' ? [{ a: ['@hr'], c: 'first' }] : [{ a: ['@manager'], c: 'first' }, { a: ['@hr'], c: 'first' }]; }
+      var b = document.querySelector('.modwin-body'), y = b ? b.scrollTop : 0; wfForm(); if (b) b.scrollTop = y;
+    };
+  }
+  function wfRead(f) {
+    var e = S.wf.e, g = function (k) { var b = f.querySelector('[data-wf="' + k + '"]'); return b ? [].map.call(b.querySelectorAll('input:checked'), function (x) { return x.value; }) : null; }, v = f.elements;
+    e.t = v.t.value; e.n = v.n.value; e.khusus = v.kh.value === '1'; e.auto = v.au.value === '1';
+    ['j', 'b', 'd', 's'].forEach(function (k) { var x = g(k); if (x) e[k] = x; });
+    if (v.lv) { e.L.forEach(function (x, i) { var a = g('a' + i); if (a) x.a = a; if (v['c' + i]) x.c = v['c' + i].value; }); var n = Number(v.lv.value); while (e.L.length < n) e.L.push({ a: ['@hr'], c: 'first' }); e.L = e.L.slice(0, n); }
+    if (v.had) { e.had = Number(v.had.value) || 0; e.bawah = Number(v.bawah.value) || 1; } else if (e.L.length < 2) e.had = 0;
+    if (v.sa) e.sa = v.sa.checked; if (!e.khusus) e.j = [];
+  }
+  FORMS.wfForm = function (f, btn) { wfRead(f); busy(btn, true); call('wfSave', S.wf.e).then(function (d) { S.wf.d = d; S.wf.e = null; S.dirty = false; toast(d.mesej); if (S.urus === 'workflow') { wfList(); wfTop(); } }).catch(function (e) { busy(btn, false); fail(e); }); };
+
+  /* ======================= QR Clock In setiap cawangan (1.13.0): lihat, muat turun, cetak dalam NARA ======================= */
+  function cqUrl() { return 'https://nara.sofwah.my/hr/#clock'; }
+  function wrapText(c, t, x, y, w, lh) { var L = '', n = 0; t.split(' ').forEach(function (p) { if (L && c.measureText(L + ' ' + p).width > w) { c.fillText(L, x, y + n * lh); n++; L = p; } else L = L ? L + ' ' + p : p; }); c.fillText(L, x, y + n * lh); }
+  /** Poster A4 (1240×1754) QR Clock In bagi satu lokasi. */
+  function clockPoster(nama, kod) {
+    var W = 1240, H = 1754, cv = document.createElement('canvas'), hq = nama === 'HQ'; cv.width = W; cv.height = H; var c = cv.getContext('2d');
+    var fonts = document.fonts && document.fonts.load ? Promise.all(['800 134px Montserrat', '700 30px Montserrat', '500 22px Inter', '600 24px Inter'].map(function (f) { return document.fonts.load(f).catch(function () { }); })) : Promise.resolve();
+    return Promise.all([loadImg(cssUrl('--nara-stack')), loadImg(cssUrl('--nara-mark')), fonts]).then(function (im) {
+      var stack = im[0], mark = im[1], F = function (s, w, m) { c.font = w + ' ' + s + 'px ' + (m ? 'Montserrat, Inter' : 'Inter') + ', sans-serif'; };
+      c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.fillStyle = '#1B1F4B'; c.fillRect(0, 0, W, 568);
+      if (mark) { c.save(); c.beginPath(); c.rect(0, 0, W, 568); c.clip(); c.globalAlpha = 0.14; c.drawImage(mark, 720, 150, 672, 499); c.restore(); }
+      if (stack) c.drawImage(stack, 88, 60, 194, 133);
+      F(26, 700, 1); var nm = 'Sofwah ' + nama, tw = c.measureText(nm).width; F(21, 800, 1); var kw = c.measureText(kod).width + 28, pw = 56 + tw + 18 + kw + 28, px = W - 88 - pw;
+      c.fillStyle = 'rgba(255,255,255,.12)'; rrect(c, px, 94, pw, 70, 35); c.fill(); c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#00C2A8'; c.beginPath(); c.arc(px + 34, 129, 8, 0, 7); c.fill(); c.textAlign = 'left'; c.fillStyle = '#fff'; F(26, 700, 1); c.fillText(nm, px + 56, 138);
+      c.fillStyle = '#D9CCFF'; rrect(c, px + 56 + tw + 18, 111, kw, 36, 9); c.fill(); c.fillStyle = '#1B1F4B'; F(21, 800, 1); c.fillText(kod, px + 56 + tw + 32, 137);
+      c.fillStyle = '#fff'; F(134, 800, 1); c.fillText('Clock in di sini', 84, 356); c.fillStyle = '#C9C3F5'; F(34, 500); c.fillText('Imbas QR untuk clock in dan clock out', 88, 434);
+      var box = 612, bx = (W - box) / 2, by = 484; c.fillStyle = '#fff'; rrect(c, bx, by, box, box, 53); c.fill(); c.strokeStyle = '#E4DFFA'; c.lineWidth = 4; c.stroke();
+      var q = qrcode(0, 'H'); q.addData(cqUrl()); q.make(); var n = q.getModuleCount(), cell = Math.floor(504 / n), qs = cell * n, qx = Math.round((W - qs) / 2), qy = Math.round(by + (box - qs) / 2);
+      c.fillStyle = '#1B1F4B'; for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) c.fillRect(qx + k * cell, qy + r * cell, cell, cell);
+      var lb = Math.round(qs * 0.22); c.fillStyle = '#fff'; rrect(c, (W - lb) / 2 - 8, qy + (qs - lb) / 2 - 4, lb + 16, lb + 8, 14); c.fill(); if (mark) { var mh = lb * 743 / 1000; c.drawImage(mark, (W - lb) / 2, qy + (qs - mh) / 2, lb, mh); }
+      c.textAlign = 'center'; c.fillStyle = '#1B1F4B'; F(31, 700, 1); c.fillText('nara.sofwah.my/hr', W / 2, 1147); c.fillStyle = '#56597C'; F(22, 500); c.fillText('Atau buka app NARA HR, terus ke tab Today', W / 2, 1187);
+      c.textAlign = 'left';
+      [['Imbas', 'Buka kamera telefon dan imbas QR ini. Log masuk jika diminta.'], ['Tahan & selfie', 'Tahan butang sehingga gelang penuh, lepaskan, kemudian ambil selfie.'], ['Siap', 'Lokasi direkod dan notifikasi pengesahan masuk ke telefon anda.']].forEach(function (s, i) {
+        var x = 88 + i * 363; c.fillStyle = '#F5F3FF'; rrect(c, x, 1231, 338, 272, 28); c.fill(); c.fillStyle = '#7A3EFF'; c.beginPath(); c.arc(x + 56, 1287, 28, 0, 7); c.fill();
+        c.fillStyle = '#fff'; c.textAlign = 'center'; F(26, 700, 1); c.fillText(String(i + 1), x + 56, 1296); c.textAlign = 'left'; c.fillStyle = '#1B1F4B'; F(28, 700, 1); c.fillText(s[0], x + 28, 1354); c.fillStyle = '#4A4D70'; F(21, 500); wrapText(c, s[1], x + 28, 1399, 286, 31);
+      });
+      [['M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11zM12 12.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4', 'Hidupkan lokasi (GPS) dan berada di ' + (hq ? 'HQ' : 'cawangan')], ['M12 3l7.5 2.8v5.7c0 4.3-3 7.7-7.5 9-4.5-1.3-7.5-4.7-7.5-9V5.8zM9 12l2.2 2.2 4-4.2', 'Honesty: clock in untuk diri sendiri sahaja'], ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2', 'Jangan lupa clock out sebelum pulang']].forEach(function (s, i) {
+        var x = 90 + i * 363; c.save(); c.translate(x, 1540); c.scale(1.4, 1.4); c.strokeStyle = '#00A892'; c.lineWidth = 2; c.lineCap = c.lineJoin = 'round'; c.stroke(new Path2D(s[0])); c.restore(); c.fillStyle = '#33365C'; F(21, 600); wrapText(c, s[1], x + 50, 1562, 270, 30);
+      });
+      c.strokeStyle = '#E4DFFA'; c.lineWidth = 2; c.beginPath(); c.moveTo(88, 1650); c.lineTo(W - 88, 1650); c.stroke();
+      c.fillStyle = '#1B1F4B'; F(21, 700); c.fillText('NARA HR · Sofwah Arabic Grill', 88, 1696); c.textAlign = 'right'; c.fillStyle = '#56597C'; F(21, 500); c.fillText(hq ? 'Masalah clock in? Beritahu HR.' : 'Masalah clock in? Beritahu Branch Manager anda.', W - 88, 1696);
+      return new Promise(function (ok) { cv.toBlob(ok, 'image/png'); });
+    });
+  }
+  var CQ_K = { 'Alor Setar': 'AS', 'Aman Central': 'AC', 'Jitra': 'JT', 'Gurun': 'GN', 'Sungai Petani': 'SP', 'Kuala Nerang': 'KN', 'HQ': 'HQ', 'Central Kitchen': 'CK' };
+  function cqKod(b) { return CQ_K[b] || b.split(' ').map(function (x) { return x.charAt(0); }).join('').slice(0, 3).toUpperCase(); }
+  function uClockQr() {
+    var L = S.me.scope.slice(), Q = S.cq = S.cq || { b: '' }; if (L.indexOf(Q.b) < 0) Q.b = L.filter(function (b) { return b !== 'HQ'; })[0] || L[0];
+    urusBody('<section class="qh-panel cq"><div class="cq-l" role="tablist" aria-label="Location">' + L.map(function (b) { return '<button class="qh-b' + (b === Q.b ? ' dark' : '') + '" role="tab" aria-selected="' + (b === Q.b) + '" data-act="cqPick" data-v="' + h(b) + '">' + h(b) + '</button>'; }).join('') + '</div>' +
+      '<div class="cq-m"><div class="cq-i"><img id="cq-img" alt="Clock In QR poster for ' + h(Q.b) + '"><span class="spinner" id="cq-ph"></span></div><div class="cq-a"><h3>' + h(Q.b) + '</h3><p>Print this A4 poster and put it where staff start their shift. Scanning opens NARA HR at the clock button. Selfie and location are still checked.</p>' +
+      '<button class="qh-b dark" data-act="cqPrint" data-v="1">Print this poster</button><button class="qh-b" data-act="cqSave">Download</button>' + (L.length > 1 ? '<button class="qh-b" data-act="cqPrint" data-v="all">Print all ' + L.length + ' locations</button>' : '') + '</div></div></section>');
+    var b0 = Q.b; clockPoster(b0, cqKod(b0)).then(function (b) { if (!S.cq || S.cq.b !== b0) return; Q.blob = b; if (Q.u) URL.revokeObjectURL(Q.u); Q.u = URL.createObjectURL(b); var i = $('cq-img'), p = $('cq-ph'); if (i) i.src = Q.u; if (p) p.remove(); }).catch(function () { toast('Could not draw the poster on this device.', true); });
+  }
+  ACT.cqPick = function (el) { S.cq.b = el.dataset.v; S.cq.blob = null; uClockQr(); };
+  ACT.cqSave = function () {
+    var Q = S.cq; if (!Q.blob) return;
+    readFile(Q.blob).then(function (u) { downloadB64('QR Clock In ' + Q.b + '.png', u.split(',')[1], 'image/png'); });
+  };
+  ACT.cqPrint = function (el) {
+    var L = el.dataset.v === 'all' ? S.me.scope.slice() : [S.cq.b]; busy(el, true);
+    Promise.all(L.map(function (b) { return clockPoster(b, cqKod(b)); })).then(function (B) {
+      return Promise.all(B.map(readFile));
+    }).then(function (U) {
+      busy(el, false); var old = $('cq-frame'); if (old) old.remove(); var f = document.createElement('iframe'); f.id = 'cq-frame'; f.setAttribute('aria-hidden', 'true'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.appendChild(f);
+      var D = f.contentWindow.document; D.open(); D.write('<!doctype html><title>QR Clock In</title><style>@page{size:A4;margin:0}body{margin:0}img{display:block;width:210mm;height:296.5mm;page-break-after:always}</style>' + U.map(function (u) { return '<img src="' + u + '">'; }).join('')); D.close();
+      setTimeout(function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { toast('Printing is not available here. Use Download instead.', true); } }, 500);
+    }).catch(function (e) { busy(el, false); fail(e); });
   };
 
   /* ---------- Calendar (modul penuh) ---------- */
