@@ -26,7 +26,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600&display=swap"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
 /* =====================================================================
    NARA HR · The People Management Platform (digunakan oleh Sofwah Arabic Grill)
@@ -3103,6 +3103,79 @@ button.dq-p{cursor:pointer}button.dq-p:hover{background:var(--paper)}
 .ck-pv{display:block;width:140px;border-radius:16px;margin:0 auto 12px}
 @media (min-width:1200px){#clk-bar{bottom:24px;left:auto;right:24px;margin:0}}
 .nav [data-v=papan] span{font-size:10.5px;letter-spacing:-.04em;overflow:visible;text-overflow:clip}
+/* ===== Skrin gaya QuickHR (1.12.0) ===== */
+.modwin.qh .modwin-panel{background:#EFEFEF;font-family:Poppins,Inter,system-ui,sans-serif;font-size:13px}
+.modwin.qh .modwin-panel::before{display:none}
+.modwin.qh .qh-head{background:#fff;justify-content:flex-start;gap:12px;padding:10px 16px;border-bottom:1px solid #E2E2E2}
+.qh-title{flex:1;min-width:0;display:flex;flex-direction:column}.qh-title b{font-size:16px;font-weight:600;line-height:1.3}.qh-title small{font-size:11px;color:#6b6b6b;line-height:1.4}
+.qh-bc{display:none;align-items:center;gap:8px;font-size:12px;color:#777}
+.qh-bc button{border:0;background:none;padding:4px 0;font:inherit;color:#2f6fb5;cursor:pointer}.qh-bc em{font-style:normal}
+.modwin.qh .modwin-body{gap:12px;padding:14px}
+.qh-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qh-tile{display:flex;flex-direction:column;padding:0;border:1px solid #CFD2D7;border-radius:4px;background:#fff;overflow:hidden;cursor:pointer;font-family:inherit;color:#222;min-height:136px}
+.qh-tile b{flex:1;display:grid;place-items:center;padding:10px 8px;font-size:14px;font-weight:500;line-height:1.3}
+.qh-band{position:relative;height:84px;background:var(--q);display:grid;place-items:center;color:#fff}
+.qh-band svg{width:52px;height:52px;stroke-width:1.3}
+.qh-band i{position:absolute;top:8px;right:8px;min-width:22px;height:22px;border-radius:11px;background:#fff;color:#c0392b;font:600 12px/22px inherit;font-style:normal;padding:0 6px}
+.qh-band em{position:absolute;inset:auto 0 0 0;background:rgba(20,20,20,.78);font-style:normal;font-size:11px;padding:5px 8px;line-height:1.3;opacity:0;transition:opacity .15s}
+.qh-tile:hover .qh-band em,.qh-tile:focus-visible .qh-band em{opacity:1}
+.qh-panel{background:#fff;border-radius:4px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.qh-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.qh-tools{display:flex;gap:8px;flex-wrap:wrap}
+.qh-panel input,.qh-panel select,.qh-form input,.qh-form select,.qh-form textarea{min-height:40px;border-radius:4px;border:1px solid #D3D7D8;font-size:13px;padding:8px 10px;font-family:inherit}
+.qh-panel select,.qh-form select{padding-right:32px}.qh-form select[multiple]{background-image:none;padding:6px}
+.qh-tools input,.qh-tools select{width:auto;min-width:110px}
+.qh-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:8px 15px;border-radius:4px;border:1px solid #D3D7D8;background:#fff;color:#222;font:500 13px/1.2 inherit;font-family:inherit;cursor:pointer}
+.qh-b svg{width:16px;height:16px}.qh-b.dark{background:#383838;border-color:#383838;color:#fff}.qh-b.red{background:#D9534F;border-color:#D9534F;color:#fff}
+.qh-wrap{overflow:auto}
+.qh-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.qh-tbl th{background:#F7F7F7;text-align:left;font-weight:600;padding:9px 8px;white-space:nowrap}
+.qh-tbl td{padding:8px 8px;border-bottom:1px solid #D0D0D0;height:52px;vertical-align:middle}
+.qh-tbl small{display:block;font-size:11px;color:#777}
+.qh-tbl td.qh-none{background:#FBE4E4;text-align:center;color:#8a2f2f}
+.qh-acts{display:inline-flex;gap:6px;white-space:nowrap}
+.qh-ib{width:30px;height:30px;border:0;border-radius:4px;display:grid;place-items:center;color:#fff;cursor:pointer;padding:0}.qh-ib svg{width:16px;height:16px}
+.qh-ib.blue{background:#2F80C4}.qh-ib.red{background:#D9534F}
+.qh-sw{width:40px;height:22px;border-radius:11px;border:0;background:#C9C9C9;position:relative;cursor:pointer;padding:0}.qh-sw i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.qh-sw.on{background:#4A9E57}.qh-sw.on i{left:21px}
+.qh-num{border:0;background:none;font:600 13px inherit;font-family:inherit;color:#2F6FB5;cursor:pointer;padding:6px 10px;text-decoration:underline}.qh-num.bad{color:#C0392B}
+.qh-id{color:#2F6FB5;font-weight:500;white-space:nowrap}
+.qh-note{font-size:12px;color:#666;margin:0}.qh-note.bad{background:#FFF4DC;color:#7a5200;border-radius:4px;padding:9px 12px}
+.qh-filter{flex-direction:row;flex-wrap:wrap}.qh-filter label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px;min-width:220px;flex:0 1 300px}
+.modal.qh-modal .modal-card{border-radius:6px;max-width:640px;font-family:Poppins,Inter,system-ui,sans-serif;font-size:13px}
+.qh-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qh-f{display:flex;flex-direction:column;gap:4px;min-width:0}.qh-f>span{font-weight:600;font-size:13px}.qh-f>span i{color:#C0392B;font-style:normal}.qh-f small{font-size:11px;color:#777}
+.qh-f.wide,.qh-fbtn{grid-column:1/-1}
+.qh-fbtn{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.qh-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}.qh-stats div{background:#F7F7F7;border-radius:4px;padding:8px 4px;text-align:center}.qh-stats small{display:block;font-size:10.5px;color:#666}.qh-stats b{font-size:16px}
+.modwin.qh .modwin-body .card,.modwin.qh .modwin-body .st-card{border-radius:4px;background:#fff;box-shadow:none}
+.modwin.qh .st-tools select,.modwin.qh .st-tools input{min-height:40px;border-radius:4px;border:1px solid #D3D7D8;font-size:13px;background-color:#fff}
+.modwin.qh .st-tools .st-sel{width:auto;min-width:150px;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23555' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.modwin.qh .st-tools{flex-wrap:wrap}
+.modwin.qh .st-top .btn.ghost{border-radius:4px;border:1px solid #D3D7D8;background:#fff}
+.modwin.qh .st-kpis>div,.modwin.qh .st-wrap{border-radius:4px}
+.modwin.qh .narrow{max-width:none;margin:0}
+.modwin.qh .narrow select,.modwin.qh .narrow input,.modwin.qh .narrow textarea{border-radius:4px;border-color:#D3D7D8;font-size:13px;min-height:42px}
+.qh-pick{max-height:200px;overflow:auto;border:1px solid #D3D7D8;border-radius:4px}
+.qh-pick label{display:flex;flex-direction:row;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid #EEE;cursor:pointer}.qh-pick label[hidden]{display:none}
+.qh-pick input{min-height:0;width:16px;height:16px}.qh-pick b{font-weight:500}.qh-pick small{margin-left:auto}
+@media (max-width:759px){
+  .qh-form{grid-template-columns:1fr}.qh-stats{grid-template-columns:repeat(3,1fr)}
+  .qh-wrap{overflow:visible}
+  .qh-tbl thead{display:none}.qh-tbl,.qh-tbl tbody,.qh-tbl tr,.qh-tbl td{display:block}
+  .qh-tbl tr{border:1px solid #D9D9D9;border-radius:4px;margin-bottom:10px;padding:4px 10px}
+  .qh-tbl td{display:flex;justify-content:space-between;gap:12px;height:auto;padding:6px 0;text-align:right;border-bottom:1px solid #EEE}
+  .qh-tbl td::before{content:attr(data-l);font-weight:600;text-align:left;color:#555}
+  .qh-tbl td:last-child{border-bottom:0}.qh-tbl td small{text-align:right}
+  .qh-tbl td.qh-none{display:block;text-align:center}.qh-tbl td.qh-none::before{content:none}
+  .qh-tools,.qh-tools input,.qh-tools select{flex:1}
+}
+@media (min-width:760px){.qh-bc{display:flex}.qh-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.qh-tile{min-height:150px}}
+.shell.ws .modwin.qh{padding:0}
+.shell.ws .modwin.qh .modwin-panel{max-width:none;border-radius:0;box-shadow:none}
+.shell.ws .modwin.qh .qh-head .mod-back{display:inline-flex}
+.shell.ws .modwin.qh .modwin-body{padding:20px 26px}
+.shell.ws .qh-tiles{max-width:1340px}
 </style>
 
 </head>
@@ -3201,7 +3274,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function isHR() { return S.me && (S.me.role === 'HR' || S.me.role === 'Admin'); }
 
   var AUTH_ACTIONS = { loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, pushRegister: 1, pushTest: 1, pkLogin: 1, pkRegister: 1 };
-  var WRITE_ACTIONS = { dashTaskAdd: 1, dashTaskSet: 1, pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1, applyLeaveFor: 1, submitClaimFor: 1, bdWish: 1, infoRequest: 1, infoCancel: 1, empDecide: 1, empEdit: 1, empNextYearCreate: 1, payAdjAdd: 1, payAdjDelete: 1, payUpload: 1, payDecide: 1, payUnlock: 1, claimRunGenerate: 1, claimRunPaid: 1, empProfileSave: 1, empSalaryChange: 1, empSalaryCancel: 1, payRow: 1, paySlipDate: 1 };
+  var WRITE_ACTIONS = { dashTaskAdd: 1, dashTaskSet: 1, pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1, applyLeaveFor: 1, submitClaimFor: 1, bdWish: 1, infoRequest: 1, infoCancel: 1, empDecide: 1, empEdit: 1, empNextYearCreate: 1, payAdjAdd: 1, payAdjDelete: 1, payUpload: 1, payDecide: 1, payUnlock: 1, claimRunGenerate: 1, claimRunPaid: 1, empProfileSave: 1, empSalaryChange: 1, empSalaryCancel: 1, payRow: 1, paySlipDate: 1, urSave: 1, urDel: 1, lvManageSave: 1, leaveEdit: 1, claimEdit: 1, delRecord: 1, payAdjEdit: 1 };
   // Tindakan payroll boleh ambil beberapa minit (slip PDF setiap staf): had masa klien dipanjangkan
   // Log masuk: had 20 s (bukan 45 s), rangkaian tergantung (cth. tukar Wi-Fi → 4G) dicuba semula sekali secara automatik
   var SHORT_ACTIONS = { loginEmail: 20000, logout: 15000, ping: 15000, pkLogin: 20000, pkLoginOptions: 15000 };
@@ -3958,6 +4031,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function isDesk() { return window.innerWidth >= 1200 && !!document.querySelector('.shell.ws'); }
   function renderShell() {
+    if (S.me && S.me.namaCuti) Object.keys(S.me.namaCuti).forEach(function (k) { LV_EN[k] = S.me.namaCuti[k]; });
     cvHalt(); // A9: kerangka dibina semula (tukar tab): pemasa Coverage dihentikan serta-merta
     var me = S.me;
     if (PWA && me) LS.set('nara_me', JSON.stringify(me));
@@ -5176,7 +5250,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     { k: 'pekerja', l: 'Employee', d: 'Staff details, update requests, year ahead', c: 'sky', hr: true, i: 'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M17 11h4M19 9v4',
       grp: [['empReq', 'Update requests'], ['empDir', 'Directory'], ['empNext', 'Next year']] },
     { k: 'cuti', l: 'Leave', d: 'Apply, status, types and approvals', c: 'ember', i: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M9 14.5l2 2 4-4',
-      grp: [['lvApply', 'Apply'], ['lvStatus', 'Status'], ['lvTypes', 'Types'], ['lvPending', 'Pending approval']] },
+      tiles: 1, grp: [['lvApply', 'Apply'], ['lvStatus', 'Status'], ['lvManage', 'Manage'], ['lvTypes', 'Types'], ['lvPending', 'Pending approval'], ['lvHol', 'Holidays'], ['lvPhg', 'PH Replacement Allocation']] },
     { k: 'tuntutan', l: 'Claim', d: 'Apply, claim status and approvals', c: 'mint', i: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3',
       grp: [['clApply', 'Apply'], ['clStatus', 'Claim status'], ['clPending', 'Pending approval']] },
     { k: 'timesheet', l: 'Timesheet', d: 'Roster, auto schedule, swaps, duties, attendance, staffing', c: 'violet', i: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M12 12v3.5l2.5 1.5',
@@ -5216,11 +5290,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // Tab dalaman → modul kumpulan; pautan lama (Approvals) dihala ke Leave › Pending approval
   var SUB_GRP = {}; URUS.forEach(function (u) { (u.grp || []).forEach(function (t) { SUB_GRP[t[0]] = u.k; }); });
   var URUS_ALIAS = { kelulusan: 'lvPending' };
-  function grpTabs(g) { return (g.grp || []).filter(function (t) { return isHR() || (t[0] !== 'lvApply' && t[0] !== 'clApply'); }); }
+  function grpTabs(g) { return (g.grp || []).filter(function (t) { return isHR() || !/^(lvApply|clApply|lvManage|lvHol|lvPhg)$/.test(t[0]); }); }
   function urusResolve(v) {
     v = URUS_ALIAS[v] || v;
     var g = URUS.filter(function (u) { return u.k === v && u.grp; })[0];
-    if (!g) return v;
+    if (!g || g.tiles) return v; // modul berjubin (gaya QuickHR) dibuka pada halaman jubin
     var tabs = grpTabs(g), last = (S.subLast || {})[v];
     if (last && tabs.some(function (t) { return t[0] === last; })) return last;
     return (tabs.filter(function (t) { return /Pending/.test(t[1]); })[0] || tabs[0])[0];
@@ -5259,11 +5333,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var sel = needBranch && brs.length > 1 ? '<label class="mod-branch">Branch<select data-act="branch">' + brs.map(function (b) {
         return '<option' + (b === S.branch ? ' selected' : '') + '>' + h(b) + '</option>';
       }).join('') + '</select></label>' : '';
-      win = '<div class="modwin' + (S.urusAnim ? ' in' : '') + '" id="modwin"><div class="modwin-panel c-' + mod.c + '" role="dialog" aria-modal="true" aria-label="' + mod.l + '">' +
+      var qh = !!mod.tiles;
+      win = '<div class="modwin' + (qh ? ' qh' : '') + (S.urusAnim ? ' in' : '') + '" id="modwin"><div class="modwin-panel c-' + mod.c + '" role="dialog" aria-modal="true" aria-label="' + mod.l + '">' +
+        (qh ? qhHead(mod) :
         '<header class="modwin-head"><button class="mod-back" data-act="urusClose" aria-label="Back to all modules">' + svg('M15 6l-6 6 6 6') + '<span>Back</span></button>' +
         '<div class="modwin-title"><span class="emblem sm">' + svg(mod.i) + '</span><b>' + mod.l + '</b></div>' +
-        '<button class="icon-btn" data-act="urusClose" aria-label="Close">✕</button></header>' +
-        '<div class="modwin-body">' + (gmod ? subTabs(gmod) : '') + sel + '<div id="urus-body"><div class="card">' + SKEL + '</div></div></div></div></div>';
+        '<button class="icon-btn" data-act="urusClose" aria-label="Close">✕</button></header>') +
+        '<div class="modwin-body">' + (gmod && !qh ? subTabs(gmod) : '') + sel + '<div id="urus-body"><div class="card">' + SKEL + '</div></div></div></div></div>';
     }
     S.urusAnim = false;
     setMain('<div class="mod-hub hub2' + (mod ? ' behind' : '') + '">' + quick + dqSwitch() + '<div id="hub-dash">' + (dqView() === 'dash' ? S.dqHtml || dqSkel() : S.dashHtml || '<section class="card">' + SKEL + '</section><section class="card">' + SKEL + '</section>') + '</div>' +
@@ -5273,7 +5349,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     sideSync();
     if (!mod) { hubHome(); return; }
     var fn = { ringkasan: uRingkasan, liputan: uLiputan, kelulusan: uKelulusan, jadual: uJadual, tugasan: uTugasan,
-      lvApply: function () { bhPick('lv'); }, lvStatus: uLvStatus, lvTypes: uLvTypes, lvPending: function () { uKelulusan('cuti'); },
+      cuti: function () { uHub('cuti'); }, lvApply: function () { bhPick('lv'); }, lvStatus: uLvStatus, lvTypes: function () { if (isHR()) uCrud('lvTypes'); else uLvTypes(); },
+      lvManage: uLvManage, lvHol: function () { uCrud('lvHol'); }, lvPhg: function () { uCrud('lvPhg'); }, lvPending: function () { uKelulusan('cuti'); },
       empReq: uEmpReq, empDir: uEmpDir, empNext: uEmpNext, tsWeek: function () { uTimesheet('minggu'); }, tsMonth: function () { uTimesheet('bulan'); },
       payGen: uPayGen, payAlw: function () { uPayAdj('elaun'); }, payDed: function () { uPayAdj('potong'); }, payApr: function () { uPayQueue('apr'); }, payRej: function () { uPayQueue('rej'); },
       payUnl: function () { uPayQueue('unl'); }, payUp: uPayUp, payClm: uPayClm,
@@ -10164,7 +10241,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
 
   /* ======================= Modul Leave / Claim gaya QuickHR, kalendar, loceng, hari jadi (NARA HR 1.6.0) ======================= */
-  var ST_EN = { Menunggu: 'Pending', Lulus: 'Approved', Ditolak: 'Rejected', Dibatal: 'Cancelled', Dibayar: 'Paid' };
+  var ST_EN = { Menunggu: 'Pending', Lulus: 'Approved', Ditolak: 'Rejected', Dibatal: 'Cancelled', Dibatalkan: 'Cancelled', Dibayar: 'Paid' };
   var ST_CH = { Menunggu: 'orange', Lulus: 'green', Ditolak: 'red', Dibatal: '', Dibayar: 'violet' };
   function subTabs(g) {
     return '<div class="subtabs" role="tablist" aria-label="' + h(g.l) + '">' + grpTabs(g).map(function (t) {
@@ -10228,7 +10305,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function stRender() {
     var d = S.stData, kind = d.kind, lv = kind === 'lv', F = S.stF[kind], list = stList();
-    var sts = lv ? ['Menunggu', 'Lulus', 'Ditolak', 'Dibatal'] : ['Menunggu', 'Lulus', 'Dibayar', 'Ditolak', 'Dibatal'];
+    var sts = lv ? ['Menunggu', 'Lulus', 'Ditolak', 'Dibatalkan'] : ['Menunggu', 'Lulus', 'Dibayar', 'Ditolak', 'Dibatal'];
     var chips = '<button class="st-chip' + (!F.st ? ' on' : '') + '" data-act="stF" data-k="st" data-v="">All <b>' + d.senarai.length + '</b></button>' + sts.map(function (s) {
       return '<button class="st-chip c-' + (ST_CH[s] || 'grey') + (F.st === s ? ' on' : '') + '" data-act="stF" data-k="st" data-v="' + s + '">' + ST_EN[s] + ' <b>' + (d.kiraan[s] || 0) + '</b></button>';
     }).join('');
@@ -10238,7 +10315,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var staffOn = {}; d.senarai.forEach(function (x) { if (x.status === 'Lulus') staffOn[x.id] = 1; });
       kpis = [['Requests', d.senarai.length, 'this month'], ['Approved days', d.hariLulus || 0, 'working days'], ['Pending', d.kiraan.Menunggu || 0, 'waiting for a decision'], ['Staff on leave', Object.keys(staffOn).length, 'approved this month']];
     } else {
-      var tot = 0; d.senarai.forEach(function (x) { if (x.status !== 'Ditolak' && x.status !== 'Dibatal') tot += x.amaun; });
+      var tot = 0; d.senarai.forEach(function (x) { if (x.status !== 'Ditolak' && !/^Dibatal/.test(x.status)) tot += x.amaun; });
       kpis = [['Claimed', rm(Math.round(tot * 100) / 100), d.senarai.length + ' claims'], ['Pending', rm(d.rm.Menunggu || 0), (d.kiraan.Menunggu || 0) + ' to decide'], ['Approved, to pay', rm(d.rm.Lulus || 0), 'paid on the 15th'], ['Paid', rm(d.rm.Dibayar || 0), (d.kiraan.Dibayar || 0) + ' claims']];
     }
     var rows = list.map(function (x) {
@@ -10246,9 +10323,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var doc = safeUrl(x.dokumen) ? ' <a href="' + h(safeUrl(x.dokumen)) + '" target="_blank" rel="noopener" class="st-doc">' + (lv ? 'Doc' : 'Receipt') + '</a>' : '';
       return lv ? '<tr><td><b>' + h(x.nama) + '</b><small>' + h(x.id) + '</small></td><td class="c-br">' + h(x.cawangan) + '</td><td>' + h(LV_EN[x.jenis] || tr(x.jenis)) + doc + '</td>' +
         '<td>' + sdate(x.mula) + (x.tamat !== x.mula ? ' to ' + sdate(x.tamat) : '') + (x.tempoh && x.tempoh !== 'Penuh' ? '<small>' + h(tr(x.tempoh)) + '</small>' : '') + '</td><td class="num">' + h(x.hari) + '</td>' +
-        '<td><span class="chip ' + (ST_CH[x.status] || '') + '">' + h(ST_EN[x.status] || x.status) + '</span>' + stage + '</td><td class="c-by">' + h(x.oleh || x.sokong || '') + (/^HR:/.test(x.sumber) ? '<small>' + h(x.sumber) + '</small>' : '') + '</td><td class="c-ap">' + sdate(x.dimohon) + '</td></tr>'
+        '<td><span class="chip ' + (ST_CH[x.status] || '') + '">' + h(ST_EN[x.status] || x.status) + '</span>' + stage + '</td><td class="c-by">' + h(x.oleh || x.sokong || '') + (/^HR:/.test(x.sumber) ? '<small>' + h(x.sumber) + '</small>' : '') + '</td><td class="c-ap">' + sdate(x.dimohon) + '</td><td>' + stAct('lv', x) + '</td></tr>'
         : '<tr><td><b>' + h(x.nama) + '</b><small>' + h(x.id) + '</small></td><td class="c-br">' + h(x.cawangan) + '</td><td>' + h(x.jenis) + doc + (x.ket ? '<small>' + h(x.ket) + '</small>' : '') + '</td>' +
-        '<td>' + sdate(x.tarikh) + '</td><td class="num"><b>' + rm(x.amaun) + '</b></td><td><span class="chip ' + (ST_CH[x.status] || '') + '">' + h(ST_EN[x.status] || x.status) + '</span></td><td class="c-by">' + h(x.oleh || '') + '</td><td class="c-ap">' + sdate(x.hantar) + '</td></tr>';
+        '<td>' + sdate(x.tarikh) + '</td><td class="num"><b>' + rm(x.amaun) + '</b></td><td><span class="chip ' + (ST_CH[x.status] || '') + '">' + h(ST_EN[x.status] || x.status) + '</span></td><td class="c-by">' + h(x.oleh || '') + '</td><td class="c-ap">' + sdate(x.hantar) + '</td><td>' + stAct('cl', x) + '</td></tr>';
     }).join('');
     var cards = list.map(function (x) {
       var doc = safeUrl(x.dokumen) ? '<a href="' + h(safeUrl(x.dokumen)) + '" target="_blank" rel="noopener">' + (lv ? 'Document' : 'Receipt') + '</a>' : '';
@@ -10256,10 +10333,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return '<div class="st-c"><div class="between"><b>' + h(x.nama) + '</b><span class="chip ' + (ST_CH[x.status] || '') + '">' + h(ST_EN[x.status] || x.status) + '</span></div>' +
         (lv ? '<span>' + h(LV_EN[x.jenis] || tr(x.jenis)) + ' · ' + sdate(x.mula) + (x.tamat !== x.mula ? ' to ' + sdate(x.tamat) : '') + ' · ' + h(x.hari) + ' day' + (Number(x.hari) === 1 ? '' : 's') + '</span>'
           : '<span>' + h(x.jenis) + ' · <b>' + rm(x.amaun) + '</b> · receipt ' + sdate(x.tarikh) + '</span>') +
-        '<small>' + h(x.cawangan) + ' · ' + h(x.id) + stage + (x.oleh || x.sokong ? ' · ' + h(x.oleh || x.sokong) : '') + (doc ? ' · ' + doc : '') + '</small></div>';
+        '<small>' + h(x.cawangan) + ' · ' + h(x.id) + stage + (x.oleh || x.sokong ? ' · ' + h(x.oleh || x.sokong) : '') + (doc ? ' · ' + doc : '') + '</small>' + stAct(kind, x) + '</div>';
     }).join('');
-    var head = lv ? '<th>Staff</th><th class="c-br">Branch</th><th>Leave type</th><th>Dates</th><th class="num">Days</th><th>Status</th><th class="c-by">Decided / endorsed by</th><th class="c-ap">Applied</th>'
-      : '<th>Staff</th><th class="c-br">Branch</th><th>Claim type</th><th>Receipt</th><th class="num">Amount</th><th>Status</th><th class="c-by">Approved by</th><th class="c-ap">Submitted</th>';
+    var head = lv ? '<th>Staff</th><th class="c-br">Branch</th><th>Leave type</th><th>Dates</th><th class="num">Days</th><th>Status</th><th class="c-by">Decided / endorsed by</th><th class="c-ap">Applied</th><th>Action</th>'
+      : '<th>Staff</th><th class="c-br">Branch</th><th>Claim type</th><th>Receipt</th><th class="num">Amount</th><th>Status</th><th class="c-by">Approved by</th><th class="c-ap">Submitted</th><th>Action</th>';
     urusBody('<section class="card st-card"><div class="st-top"><div class="st-mon"><button class="btn ghost small" data-act="stMon" data-v="-1" aria-label="Previous month">‹</button><b>' + monTitle(d.bulan) + '</b>' +
       '<button class="btn ghost small" data-act="stMon" data-v="1" aria-label="Next month">›</button></div><div class="st-tools">' + brs +
       '<input class="st-q" type="search" placeholder="Search staff or type" value="' + h(F.q) + '" aria-label="Search"><button class="btn ghost small" data-act="stCsv">Export CSV</button></div></div>' +
@@ -10288,6 +10365,233 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }).join('') + '</div><p class="hint">Wording comes from the Polisi Cuti App tab in the NARA HR sheet. HR can edit it there, and the app follows within minutes.</p>');
     }).catch(urusErr);
   }
+
+  /* ======================= Skrin gaya QuickHR (1.12.0, arahan CEO 30/12/2026): jubin, jadual, Add / Edit / Delete ======================= */
+  var QHI = {
+    apply: 'M6 3h9l4 4v14H6zM14 3v5h5M12 11v6M9 14h6',
+    status: 'M5 4h14v16H5zM8 9h8M8 13h8M8 17h5',
+    manage: 'M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4',
+    types: 'M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z',
+    pend: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M8.5 12.5l2.5 2.5 4.5-5',
+    hol: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M12 11.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z',
+    phg: 'M4 8h13l-3-3M20 16H7l3 3',
+    edit: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4', del: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6', plus: 'M12 5v14M5 12h14'
+  };
+  // kunci tab → [tajuk jubin, ikon, warna, penerangan, sari kata halaman]
+  var QH = {
+    cuti: [
+      ['lvApply', 'Apply', 'apply', '#2f80c4', 'Apply leave for a staff member', 'Submit a leave request'],
+      ['lvStatus', 'Status', 'status', '#e8853d', 'All requests, edit or cancel', 'View and manage leave requests'],
+      ['lvManage', 'Manage', 'manage', '#1f9d96', 'Entitlement and balance per staff', 'View all available company leave and update entitlements'],
+      ['lvTypes', 'Types', 'types', '#4a9e57', 'Add, edit, switch leave types on or off', 'Leave types used by the company'],
+      ['lvPending', 'Pending approval', 'pend', '#c99a1c', 'Approve or reject requests', 'Requests waiting for a decision'],
+      ['lvHol', 'Holidays', 'hol', '#1f9fc4', 'Public and company holidays', 'Manage the holiday list'],
+      ['lvPhg', 'PH Replacement Allocation', 'phg', '#5a9a3c', 'Give replacement days for work on a holiday', 'Allocate and track replacement days']
+    ]
+  };
+  var QH_TAB = {}; Object.keys(QH).forEach(function (g) { QH[g].forEach(function (t) { QH_TAB[t[0]] = [g, t]; }); });
+  function qhTiles(g) { return (QH[g] || []).filter(function (t) { return isHR() || /^(lvStatus|lvTypes|lvPending)$/.test(t[0]); }); }
+  function uHub(g) {
+    urusBody('<div class="qh-tiles">' + qhTiles(g).map(function (t) {
+      var n = /Pending/.test(t[1]) ? hubBadge(g) : 0;
+      return '<button class="qh-tile" data-act="subTab" data-v="' + t[0] + '" style="--q:' + t[3] + '"><span class="qh-band">' + svg(QHI[t[2]]) + (n ? '<i>' + n + '</i>' : '') + '<em>' + h(t[4]) + '</em></span><b>' + h(t[1]) + '</b></button>';
+    }).join('') + '</div>');
+  }
+  /** Bar atas putih gaya QuickHR: tajuk, sari kata dan laluan (Home / Modul / Halaman). */
+  function qhHead(mod) {
+    var x = QH_TAB[S.urus], g = x ? URUS.filter(function (u) { return u.k === x[0]; })[0] : mod;
+    var title = x ? (x[1][1] === 'Apply' ? 'Apply ' + g.l : x[1][1] === 'Status' ? g.l + ' Status' : x[1][1] === 'Types' ? g.l + ' Types' : x[1][1] === 'Manage' ? 'Manage ' + g.l : x[1][1]) : g.l;
+    var sub = x ? x[1][5] : g.d;
+    return '<header class="modwin-head qh-head"><button class="mod-back" ' + (x ? 'data-act="urusOpen" data-v="' + g.k + '"' : 'data-act="urusClose"') + ' aria-label="Back">' + svg('M15 6l-6 6 6 6') + '</button>' +
+      '<div class="qh-title"><b>' + h(title) + '</b><small>' + h(sub) + '</small></div>' +
+      '<nav class="qh-bc" aria-label="Breadcrumb"><button data-act="urusClose">Home</button><span>/</span>' + (x ? '<button data-act="urusOpen" data-v="' + g.k + '">' + h(g.l) + '</button><span>/</span><em>' + h(x[1][1]) + '</em>' : '<em>' + h(g.l) + '</em>') + '</nav></header>';
+  }
+  function qhCap(t) { return String(t).replace(/(^|\s)\w/g, function (c) { return c.toUpperCase(); }); }
+  function qhBtn(cls, ico, label, act, attrs) { return '<button class="qh-ib ' + cls + '" data-act="' + act + '" ' + (attrs || '') + ' title="' + label + '" aria-label="' + label + '">' + svg(QHI[ico]) + '</button>'; }
+  function qhDate(y) { return y ? y.split('-').reverse().join('/') : ''; }
+  function qhNone(n) { return '<tr><td class="qh-none" colspan="' + n + '">No Records Found</td></tr>'; }
+  function qhTable(heads, rows) { return '<div class="qh-wrap"><table class="qh-tbl"><thead><tr>' + heads.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + (rows.length ? rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return '<td data-l="' + String(heads[i]).replace(/<[^>]*>/g, '') + '"><div>' + c + '</div></td>'; }).join('') + '</tr>'; }).join('') : qhNone(heads.length)) + '</tbody></table></div>'; }
+  function qhSearch(inp, render) { if (!inp) return; var t; inp.oninput = function () { var v = inp.value; clearTimeout(t); t = setTimeout(function () { render(v.trim().toLowerCase()); var n = document.querySelector('.qh-q'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 250); }; }
+
+  /* ---------- Senarai generik (Urus.gs) ---------- */
+  var QHC = {}; // keadaan setiap senarai: data, carian, tahun
+  var QH_LIST = { lvHol: 'holiday', lvTypes: 'leaveType', lvPhg: 'phg' };
+  function uCrud(tab) {
+    var r = QH_LIST[tab] || tab, C = QHC[r] = QHC[r] || { q: '', yr: String(today().getFullYear()) };
+    urusBody('<div class="card">' + SKEL + '</div>');
+    call('urList', { r: r }).then(function (d) { C.d = d; if (S.urus === tab) crudRender(r); }).catch(urusErr);
+  }
+  function crudVal(f, o, d) {
+    var v = o[f.k];
+    if (f.t === 'date' || f.as === 'date') return h(qhDate(v));
+    if (f.t === 'staff') { var n = v ? String(d.nama[v] || v).split('|')[0] : ''; return h(n) + (v ? '<small>' + h(v) + '</small>' : ''); }
+    if (f.t === 'select') { var m = (f.o || []).filter(function (x) { return String(x[0]) === String(v); })[0]; return h(m ? m[1] : v); }
+    return h(v === undefined || v === null ? '' : v);
+  }
+  function crudActions(r, o) { return '<span class="qh-acts">' + qhBtn('blue', 'edit', 'Edit', 'urEdit', 'data-r="' + r + '" data-id="' + o._ + '" data-h="' + o._h + '"') + qhBtn('red', 'del', 'Delete', 'urDelAsk', 'data-r="' + r + '" data-id="' + o._ + '" data-h="' + o._h + '"') + '</span>'; }
+  function crudRender(r) {
+    var C = QHC[r], d = C.d, rows = d.rows.slice(), heads, cells;
+    var years = [];
+    if (d.yr) { rows.forEach(function (o) { var y = String(o[d.yr] || '').slice(0, 4); if (y && years.indexOf(y) < 0) years.push(y); }); if (years.indexOf(C.yr) < 0) years.push(C.yr); years.sort(); rows = rows.filter(function (o) { return String(o[d.yr] || '').slice(0, 4) === C.yr; }); }
+    if (C.q) rows = rows.filter(function (o) { return (Object.keys(o).map(function (k) { return k.charAt(0) === '_' ? '' : o[k]; }).join(' ') + ' ' + (d.nama[o.s] || '')).toLowerCase().indexOf(C.q) >= 0; });
+    if (r === 'holiday') {
+      var DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      rows.sort(function (a, b) { return a.d < b.d ? -1 : 1; });
+      heads = ['#', 'Name', 'Date', 'Day', 'Coverage', 'Company paid', 'Action'];
+      cells = rows.map(function (o, i) { return [i + 1, h(o.n) + (o.j === 'Penutupan syarikat' ? '<small>Company closure</small>' : ''), h(qhDate(o.d)), o.d ? DAY[new Date(o.d + 'T00:00:00').getDay()] : '', h(o.a === 'Nasional' ? 'National' : o.a === 'Syarikat' ? 'Company' : o.a), o.cs === 'Ya' ? '<span class="chip green">Yes' + (o.op === 'Close' ? ' · closed' : '') + '</span>' : 'No', crudActions(r, o)]; });
+    } else if (r === 'leaveType') {
+      heads = ['S.No', 'Leave Code', 'Leave Type', 'Paid', 'Active', 'Action'];
+      cells = rows.map(function (o, i) { return [i + 1, h(o.c), h(o.en || o.n) + '<small>' + h(o.n) + '</small>', o.p === 'Tidak' ? 'Unpaid' : o.p ? 'Paid' : '<span class="chip orange">Not set</span>',
+        '<button class="qh-sw' + (o.on === 'Tidak' ? '' : ' on') + '" data-act="urToggle" data-r="' + r + '" data-id="' + o._ + '" role="switch" aria-checked="' + (o.on !== 'Tidak') + '" aria-label="Active: ' + h(o.en || o.n) + '"><i></i></button>', crudActions(r, o)]; });
+    } else if (r === 'phg') {
+      var now = d.hari;
+      heads = ['Emp ID', 'Emp Name', 'Event Name', 'Event Date', 'Days', 'Used', 'Left', 'Status', 'Expiry Date', 'Action'];
+      cells = rows.map(function (o) { var st = o.l <= 0 ? ['Used', ''] : o.e && o.e < now ? ['Expired', 'red'] : ['Available', 'green']; return [h(o.s), h(String(d.nama[o.s] || '').split('|')[0]), h(o.n), h(qhDate(o.d)), h(o.q), h(o.u), h(o.l), '<span class="chip ' + st[1] + '">' + st[0] + '</span>', h(qhDate(o.e)), crudActions(r, o)]; });
+    } else {
+      var F = d.f.filter(function (f) { return !f.x && !f.add && f.t !== 'file'; });
+      heads = ['#'].concat(F.map(function (f) { return h(f.l); }), ['Action']);
+      cells = rows.map(function (o, i) { return [i + 1].concat(F.map(function (f) { return crudVal(f, o, d); }), [crudActions(r, o)]); });
+    }
+    urusBody('<section class="qh-panel"><div class="qh-bar"><button class="qh-b dark" data-act="urNew" data-r="' + r + '">' + svg(QHI.plus) + 'Add New ' + h(qhCap(d.l)) + '</button>' +
+      '<div class="qh-tools">' + (d.yr ? '<select class="qh-yr" aria-label="Year">' + years.map(function (y) { return '<option' + (y === C.yr ? ' selected' : '') + '>' + y + '</option>'; }).join('') + '</select>' : '') +
+      '<input class="qh-q" type="search" placeholder="Search" aria-label="Search" value="' + h(C.q) + '"></div></div>' + qhTable(heads, cells) + '</section>');
+    var y = document.querySelector('.qh-yr'); if (y) y.onchange = function () { C.yr = y.value; crudRender(r); };
+    qhSearch(document.querySelector('.qh-q'), function (v) { C.q = v; crudRender(r); });
+  }
+  function crudFind(el) { var C = QHC[el.dataset.r]; return C && C.d.rows.filter(function (o) { return String(o._) === el.dataset.id && (!el.dataset.h || o._h === el.dataset.h); })[0]; }
+  function crudInput(f, o, isNew, staff) {
+    var v = o ? o[f.k] : (f.d === undefined ? '' : f.d), a = ' name="' + f.k + '"' + (f.r ? ' required' : '') + (f.lock && !isNew ? ' disabled' : ''), c;
+    if (v === undefined || v === null) v = '';
+    var opts = function (L, cur) { return L.map(function (x) { return '<option value="' + h(x[0]) + '"' + (String(x[0]) === String(cur) ? ' selected' : '') + '>' + h(x[1]) + '</option>'; }).join(''); };
+    if (f.t === 'textarea') c = '<textarea rows="3"' + a + '>' + h(v) + '</textarea>';
+    else if (f.t === 'select') c = '<select' + a + '>' + (f.d === undefined && !f.r ? '<option value="">-- Select --</option>' : '') + opts(f.o || [], v) + (v !== '' && !(f.o || []).some(function (x) { return String(x[0]) === String(v); }) ? opts([[v, v]], v) : '') + '</select>';
+    else if (f.t === 'yesno') c = '<select' + a + '>' + (f.d === undefined || v === '' ? '<option value="">-- Select --</option>' : '') + opts([['Ya', 'Yes'], ['Tidak', 'No']], v) + '</select>';
+    else if (f.t === 'staff') {
+      if (f.many && isNew) {
+        return '<div class="qh-f wide"><span>' + h(f.l) + ' <i>*</i></span><input type="search" class="qh-pq" placeholder="Search staff or branch" aria-label="Search staff"><div class="qh-pick" data-many="' + f.k + '">' + staff.map(function (s) {
+          return '<label><input type="checkbox" value="' + h(s.id.toUpperCase()) + '"><b>' + h(titleCase(s.nama)) + '</b><small>' + h(s.cawangan) + ' · ' + h(s.id) + '</small></label>'; }).join('') + '</div></div>';
+      }
+      c = '<select' + a + '><option value="">-- Select --</option>' + opts(staff.map(function (s) { return [s.id.toUpperCase(), titleCase(s.nama) + ' · ' + s.cawangan]; }), v) + '</select>';
+    } else if (f.t === 'file') c = '<input type="file" name="' + f.k + '" accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx">' + (v ? '<small>A file is attached. Choose a new one to replace it.</small>' : '');
+    else if (f.t === 'date') c = '<input type="date" value="' + h(v) + '"' + a + '>';
+    else if (f.t === 'time') c = '<input type="time" value="' + h(v) + '"' + a + '>';
+    else if (f.t === 'number' || f.t === 'money') c = '<input type="number" inputmode="decimal" step="' + (f.t === 'money' ? '0.01' : (f.step || 'any')) + '" min="' + (f.min === undefined ? 0 : f.min) + '" value="' + h(v) + '"' + a + '>';
+    else c = '<input type="text" value="' + h(v) + '"' + a + (f.m ? ' maxlength="' + f.m + '"' : '') + (f.list ? ' list="qhl-' + f.k + '"' : '') + '>' + (f.list ? '<datalist id="qhl-' + f.k + '">' + f.list.map(function (x) { return '<option value="' + h(x) + '">'; }).join('') + '</datalist>' : '');
+    return '<label class="qh-f' + (f.w || f.t === 'textarea' ? ' wide' : '') + '"><span>' + h(f.l) + (f.r ? ' <i>*</i>' : '') + '</span>' + c + (f.h ? '<small>' + h(f.h) + '</small>' : '') + '</label>';
+  }
+  function crudForm(r, o) {
+    var d = QHC[r].d, F = d.f.filter(function (f) { return f.t !== 'ro' && !(o && f.add); });
+    var go = function (staff) {
+      modal((o ? 'Edit ' : 'Add New ') + qhCap(d.l), '<form data-form="urForm" data-r="' + r + '" data-id="' + (o ? o._ : '') + '" data-h="' + (o ? o._h : '') + '" class="qh-form">' + F.map(function (f) { return crudInput(f, o, !o, staff); }).join('') +
+        '<div class="qh-fbtn"><button type="button" class="qh-b" data-act="closeModal">Cancel</button><button type="submit" class="qh-b dark">Save</button></div></form>', 'qh-modal');
+      var pq = document.querySelector('.qh-pq'); if (pq) pq.oninput = function () { var q = pq.value.trim().toLowerCase(); [].forEach.call(document.querySelectorAll('.qh-pick label'), function (l) { l.hidden = !!q && l.textContent.toLowerCase().indexOf(q) < 0; }); };
+    };
+    if (F.some(function (f) { return f.t === 'staff'; })) call('staffPicker').then(go).catch(fail); else go([]);
+  }
+  ACT.urNew = function (el) { crudForm(el.dataset.r, null); };
+  ACT.urEdit = function (el) { var o = crudFind(el); if (o) crudForm(el.dataset.r, o); };
+  ACT.urDelAsk = function (el) {
+    var o = crudFind(el); if (!o) return;
+    modal('Delete', '<p>Delete <b>' + h(o.en || o.n || o.k || 'this item') + '</b>?</p><div class="qh-fbtn"><button class="qh-b" data-act="closeModal">Cancel</button><button class="qh-b red" data-act="urDelYes" data-r="' + el.dataset.r + '" data-id="' + o._ + '" data-h="' + o._h + '">Delete</button></div>', 'qh-modal');
+  };
+  function crudDone(r, d) { QHC[r].d = d; closeModal(); toast(d.mesej || 'Saved.'); delete S.lvJenis; if (QH_TAB[S.urus]) crudRender(r); }
+  ACT.urDelYes = function (el) { busy(el, true); call('urDel', { r: el.dataset.r, id: Number(el.dataset.id), h: el.dataset.h }).then(function (d) { crudDone(el.dataset.r, d); }).catch(function (e) { busy(el, false); fail(e); }); };
+  ACT.urToggle = function (el) {
+    var r = el.dataset.r, o = crudFind(el); if (!o) return;
+    var v = {}; Object.keys(o).forEach(function (k) { if (k.charAt(0) !== '_') v[k] = o[k]; }); v.on = o.on === 'Tidak' ? 'Ya' : 'Tidak';
+    el.disabled = true; call('urSave', { r: r, id: o._, h: o._h, v: v }).then(function (d) { QHC[r].d = d; toast(v.on === 'Ya' ? 'Switched on.' : 'Switched off.'); delete S.lvJenis; crudRender(r); }).catch(function (e) { el.disabled = false; fail(e); });
+  };
+  FORMS.urForm = function (f, btn) {
+    var r = f.dataset.r, d = QHC[r].d, id = f.dataset.id, o = id === '' ? null : d.rows.filter(function (x) { return String(x._) === id && x._h === f.dataset.h; })[0];
+    var v = {}, waits = [];
+    d.f.forEach(function (x) {
+      var pick = f.querySelector('[data-many="' + x.k + '"]'); if (pick) { v[x.k] = [].map.call(pick.querySelectorAll('input:checked'), function (z) { return z.value; }); return; }
+      var el = f.elements[x.k]; if (!el) return;
+      if (x.t === 'file') {
+        v[x.k] = o ? o[x.k] : '';
+        var file = el.files && el.files[0];
+        if (file) waits.push((/^image\//.test(file.type) ? shrinkImage(file, 1600, 0.8) : readFile(file)).then(function (url) { v[x.k] = { b: url, n: file.name }; }));
+      } else v[x.k] = el.value;
+    });
+    busy(btn, true);
+    Promise.all(waits).then(function () { return call('urSave', { r: r, id: o ? o._ : 0, h: o ? o._h : '', v: v }); }).then(function (res) { crudDone(r, res); }).catch(function (e) { busy(btn, false); fail(e); });
+  };
+
+  /* ---------- Leave › Manage ---------- */
+  var LV_SHORT = { 'Cuti Tahunan': 'Annual', 'Cuti Sakit': 'Medical', 'Cuti Ganti Cuti Umum': 'PH Replacement', 'Cuti Isteri Bersalin': 'Paternity', 'Cuti Bersalin': 'Maternity', 'Cuti Hospital': 'Hospitalisation', 'Cuti Ehsan': 'Compassionate', 'Cuti Kahwin': 'Marriage', 'Cuti Umrah': 'Umrah' };
+  function lvShort(j) { return LV_SHORT[j] || (LV_EN[j] || tr(j)).replace(/ leave$/i, ''); }
+  function uLvManage() {
+    var M = S.lvM = S.lvM || { yr: today().getFullYear(), id: '' };
+    urusBody('<div class="card">' + SKEL + '</div>');
+    call('lvManage', { tahun: M.yr }).then(function (d) { M.d = d; if (S.urus === 'lvManage') mgRender(); }).catch(urusErr);
+  }
+  function mgRender() {
+    var M = S.lvM, d = M.d, y = today().getFullYear();
+    var staf = d.staf.filter(function (s) { return !M.id || s.id === M.id; });
+    var heads = ['Employee ID', 'Employee'].concat(d.jenis.map(function (j) { return h(lvShort(j)); }));
+    var rows = staf.map(function (s) {
+      return ['<b class="qh-id">' + h(s.id) + '</b>', h(s.n) + '<small>' + h(s.c) + '</small>'].concat(d.jenis.map(function (j) {
+        var b = s.b[j]; return b ? '<button class="qh-num' + (b.baki < 0 ? ' bad' : '') + '" data-act="mgOpen" data-id="' + h(s.id) + '" data-j="' + h(j) + '" title="Balance ' + b.baki + ' of ' + b.had + '">' + b.baki + '</button>' : '<span class="muted">-</span>';
+      }));
+    });
+    urusBody('<section class="qh-panel qh-filter"><label>Year<select id="mg-y">' + [y - 1, y, y + 1].map(function (v) { return '<option' + (v === M.yr ? ' selected' : '') + '>' + v + '</option>'; }).join('') + '</select></label>' +
+      '<label>Employee<select id="mg-e"><option value="">-- Select --</option>' + d.staf.map(function (s) { return '<option value="' + h(s.id) + '"' + (s.id === M.id ? ' selected' : '') + '>' + h(s.n) + ' · ' + h(s.id) + '</option>'; }).join('') + '</select></label></section>' +
+      (d.belum ? '<p class="qh-note bad">' + d.belum + ' active staff have no ' + d.tahun + ' leave record yet. Create them in Employee › Next year.</p>' : '') +
+      '<section class="qh-panel"><p class="qh-note">* Balance left. Click a number to view or change it.</p>' + qhTable(heads, rows) + '</section>');
+    $('mg-y').onchange = function () { M.yr = Number($('mg-y').value); uLvManage(); };
+    $('mg-e').onchange = function () { M.id = $('mg-e').value; mgRender(); };
+  }
+  ACT.mgOpen = function (el) {
+    var s = S.lvM.d.staf.filter(function (x) { return x.id === el.dataset.id; })[0], j = el.dataset.j, b = s && s.b[j]; if (!b) return;
+    var f = function (k, l, v, hint) { return '<label class="qh-f"><span>' + l + '</span><input type="number" step="0.5" min="0" max="366" name="' + k + '" value="' + h(v) + '">' + (hint ? '<small>' + hint + '</small>' : '') + '</label>'; };
+    modal(s.n + ' · ' + lvShort(j) + ' ' + S.lvM.d.tahun, '<div class="qh-stats">' + [['Entitlement', b.had], ['Taken', b.lulus], ['Pending', b.tunggu], ['Rejected', b.tolak], ['Balance', b.baki]].map(function (x) { return '<div><small>' + x[0] + '</small><b>' + x[1] + '</b></div>'; }).join('') + '</div>' +
+      '<form data-form="mgForm" data-row="' + b.row + '" data-id="' + h(s.id) + '" data-j="' + h(j) + '" class="qh-form">' + f('set', 'Total entitlement', b.set, 'Empty = follows the leave policy') + f('bawa', 'Carry forward', b.bawa) + f('dulu', 'Taken before NARA HR', b.dulu) + f('duluT', 'Pending before NARA HR', b.duluT) +
+      '<div class="qh-fbtn"><button type="button" class="qh-b" data-act="closeModal">Cancel</button><button type="submit" class="qh-b dark">Save</button></div></form>', 'qh-modal');
+  };
+  FORMS.mgForm = function (f, btn) {
+    var e = f.elements; busy(btn, true);
+    call('lvManageSave', { row: Number(f.dataset.row), id: f.dataset.id, jenis: f.dataset.j, tahun: S.lvM.yr, set: e.set.value, bawa: e.bawa.value, dulu: e.dulu.value, duluT: e.duluT.value })
+      .then(function (d) { S.lvM.d = d; closeModal(); toast('Saved.'); if (S.urus === 'lvManage') mgRender(); }).catch(function (x) { busy(btn, false); fail(x); });
+  };
+
+  /* ---------- Status: edit / batal permohonan (HR) ---------- */
+  function stAct(kind, x) {
+    if (!isHR() || (kind === 'lv' ? /^Dibatal/.test(x.status) : x.status === 'Dibayar' || x.status === 'Dibatal')) return '';
+    var a = 'data-kind="' + kind + '" data-row="' + x.row + '"';
+    return '<span class="qh-acts">' + qhBtn('blue', 'edit', 'Edit', 'stEdit', a) + qhBtn('red', 'del', 'Cancel request', 'stCancel', a) + '</span>';
+  }
+  function stRow(el) { return S.stData && S.stData.senarai.filter(function (x) { return String(x.row) === el.dataset.row; })[0]; }
+  function stAgain(kind) { closeModal(); toast('Saved.'); S.stData = null; stLoad(kind); }
+  ACT.stEdit = function (el) {
+    var x = stRow(el), kind = el.dataset.kind; if (!x) return;
+    var lv = kind === 'lv';
+    var go = function (types) {
+      if (types.indexOf(x.jenis) < 0) types = [x.jenis].concat(types);
+      var sel = '<label class="qh-f wide"><span>' + (lv ? 'Leave type' : 'Claim type') + '</span><select name="jenis">' + types.map(function (j) { return '<option value="' + h(j) + '"' + (j === x.jenis ? ' selected' : '') + '>' + h(lv ? (LV_EN[j] || tr(j)) : j) + '</option>'; }).join('') + '</select></label>';
+      modal((lv ? 'Edit leave · ' : 'Edit claim · ') + x.nama, '<form data-form="stForm" data-kind="' + kind + '" data-row="' + x.row + '" data-id="' + h(x.id) + '" class="qh-form">' + sel +
+        (lv ? '<label class="qh-f"><span>From date</span><input type="date" name="mula" required value="' + x.mula + '"></label><label class="qh-f"><span>To date</span><input type="date" name="tamat" required value="' + x.tamat + '"></label>' +
+              '<label class="qh-f wide"><span>Sessions</span><select name="tempoh">' + [x.tempoh || 'Penuh', 'Penuh', 'Separuh (Pagi)', 'Separuh (Petang)'].filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (v) { return '<option value="' + h(v) + '">' + h(tr(v)) + '</option>'; }).join('') + '</select></label>' +
+              '<label class="qh-f wide"><span>Remarks</span><textarea name="sebab" rows="3">' + h(x.sebab) + '</textarea></label>'
+            : '<label class="qh-f"><span>Receipt date</span><input type="date" name="tarikh" required value="' + x.tarikh + '"></label><label class="qh-f"><span>Amount (RM)</span><input type="number" step="0.01" min="0" name="amaun" required value="' + x.amaun + '"></label><label class="qh-f wide"><span>Remarks</span><textarea name="ket" rows="3">' + h(x.ket) + '</textarea></label>') +
+        '<div class="qh-fbtn"><button type="button" class="qh-b" data-act="closeModal">Cancel</button><button type="submit" class="qh-b dark">Save</button></div></form>', 'qh-modal');
+    };
+    var key = lv ? 'lvJenis' : 'clJenis';
+    if (S[key]) go(S[key]);
+    else call(lv ? 'leaveTypes' : 'urList', lv ? {} : { r: 'claimType' }).then(function (d) { S[key] = lv ? d.jenis.map(function (t) { return t.jenis; }) : d.rows.filter(function (o) { return o.on !== 'Tidak'; }).map(function (o) { return o.n; }); go(S[key]); }).catch(fail);
+  };
+  FORMS.stForm = function (f, btn) {
+    var kind = f.dataset.kind, d = formData(f); d.row = Number(f.dataset.row); d.id = f.dataset.id; busy(btn, true);
+    call(kind === 'lv' ? 'leaveEdit' : 'claimEdit', d).then(function () { stAgain(kind); }).catch(function (e) { busy(btn, false); fail(e); });
+  };
+  ACT.stCancel = function (el) {
+    var x = stRow(el), kind = el.dataset.kind; if (!x) return;
+    modal('Cancel ' + (kind === 'lv' ? 'leave' : 'claim') + ' · ' + x.nama, '<form data-form="stCancelForm" data-kind="' + kind + '" data-row="' + x.row + '" data-id="' + h(x.id) + '" class="qh-form"><label class="qh-f wide"><span>Reason <i>*</i></span><input name="sebab" required maxlength="160"></label>' +
+      '<div class="qh-fbtn"><button type="button" class="qh-b" data-act="closeModal">Keep it</button><button type="submit" class="qh-b red">Cancel request</button></div></form>', 'qh-modal');
+  };
+  FORMS.stCancelForm = function (f, btn) {
+    var kind = f.dataset.kind; busy(btn, true);
+    call(kind === 'lv' ? 'leaveEdit' : 'claimEdit', { row: Number(f.dataset.row), id: f.dataset.id, padam: 1, sebab: f.elements.sebab.value }).then(function () { stAgain(kind); }).catch(function (e) { busy(btn, false); fail(e); });
+  };
 
   /* ---------- Calendar (modul penuh) ---------- */
   function uKalendar() { urusBody('<div id="hr-cal" class="hc-wrap"></div>'); hcMount(); }
