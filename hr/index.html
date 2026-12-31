@@ -2917,6 +2917,21 @@ button.kpi:hover{transform:translateY(-2px);border-color:#CDBFFF;box-shadow:0 14
 .pg-net b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--slate)}
 .pg-add{width:30px;height:30px;border-radius:6px;border:0;background:#F4B400;color:#fff;font-size:22px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(244,180,0,.35)}
 .pg-add:hover{background:#E0A500}
+.pg-wrap{overflow:auto;max-height:calc(100vh - 190px);border:1px solid #E1E3EA;border-radius:4px;background:#fff}
+.pg-t{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;font-variant-numeric:tabular-nums}
+.pg-t th{position:sticky;top:0;z-index:2;background:#F4F5F8;color:#4A4F69;font-size:11px;font-weight:600;text-align:right;padding:8px 8px;border-bottom:1px solid #DDE0E8;white-space:nowrap}.pg-t th.s{text-align:left;left:0;z-index:3}
+.pg-t td{padding:3px 8px;border-bottom:1px solid #EFF1F5;white-space:nowrap;height:38px}.pg-t td.n{text-align:right}.pg-t td.z,.pg-link.z{color:#A3A8B8!important;font-weight:400!important}
+.pg-t td.s{position:sticky;left:0;background:#fff;z-index:1;max-width:230px}.pg-t tr.op td{background:#F7F5FF}.pg-ln:hover td,.pg-ln:hover td.s{background:#FAFAFD}.pg-ln.ed td.s{box-shadow:inset 3px 0 0 #7A3EFF}.pg-ln.busy{opacity:.5;pointer-events:none}.pg-ln.flash td{background:#EDE6FF!important}
+.pg-nm{border:0;background:none;padding:0;text-align:left;cursor:pointer;display:block;width:100%;font:inherit;color:inherit;min-height:0}.pg-nm b{display:block;font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;line-height:1.25}.pg-nm small{display:block;overflow:hidden;text-overflow:ellipsis;color:#6B7080;font-size:10.5px;line-height:1.25}
+.pg-t td.net,.pg-t th.net{font-weight:700;color:#1B1F4B}.pg-t td.net{font-size:13.5px}.pg-t td.t small{color:#8A8FA3;margin-left:3px}
+.modwin.qh .modwin-body .pg-ln input.pg-in{width:84px;height:28px;min-height:28px;padding:2px 6px;font-size:12.5px;border-color:#DDE0E8;display:inline-block}.modwin.qh .modwin-body .pg-t td.t input.pg-in{width:58px}
+.pg-t .pg-link{font-size:12.5px;min-height:0}.pg-t td.a{text-align:right}.pg-t td.a>*{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:4px;width:26px;height:26px;border-radius:4px;min-height:0;padding:0}
+.pg-wn{border:0;background:#FFE9C7;color:#8A4B00;font-size:12px;font-weight:700;cursor:pointer}.pg-ok{color:#12A594}.pg-ok svg,.pg-sl svg{width:15px;height:15px}.pg-sl{border:1px solid #D3D7D8;background:#fff;color:#383838;cursor:pointer}.pg-t td.a .pg-add{font-size:18px;box-shadow:none}
+.pg-t tfoot td{position:sticky;bottom:0;background:#F4F5F8;font-weight:600;border-top:1px solid #DDE0E8;border-bottom:0;z-index:2}.pg-t tfoot td.s{z-index:3;background:#F4F5F8}
+.pg-op>td{padding:8px!important;background:#F7F5FF;white-space:normal}.pg-op .pg-row{margin:0;border-radius:4px}
+#pay-body .tiles{grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:8px}#pay-body .tile{padding:8px 11px;gap:1px;min-height:0}#pay-body .tile b{font-size:15.5px!important}#pay-body .tile .muted,#pay-body .tile .eyebrow{font-size:11px;line-height:1.3}
+.pg-ch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.pg-ch button{border:1px solid #D3D7D8;background:#fff;border-radius:4px;padding:5px 11px;font:inherit;font-size:12.5px;min-height:32px;cursor:pointer;color:#383838}.pg-ch button b{margin-left:3px}.pg-ch button[aria-pressed=true]{background:#383838;color:#fff;border-color:#383838}.pg-ch .sub{border-style:dashed}.pg-ch .sub[aria-pressed=true]{border-style:solid;background:#FFE9C7;color:#6B3A00;border-color:#F0C98C}
+@media (max-width:860px){.modwin.qh .pg-tools .pg-sd{flex-wrap:wrap}.modwin.qh .pg-tools .pg-sd input{flex:1 1 120px;min-width:0}.pg-wrap{max-height:none;overflow:visible;border:0}.pg-t thead,.pg-t tfoot{display:none}.pg-t,.pg-t tbody{display:block}.pg-ln{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;border-bottom:1px solid #E6E8EF}.pg-t .pg-ln td{display:none;border:0;height:auto;padding:7px 4px}.pg-t .pg-ln td.s,.pg-t .pg-ln td.net,.pg-t .pg-ln td.a{display:block;position:static;max-width:none}.pg-t .pg-ln td.a .pg-sl{display:none}.pg-op,.pg-op>td{display:block;height:auto!important}}
 .pg-slip{width:100%;height:72vh;border:1px solid var(--line);border-radius:12px;background:#fff}
 .pg-warns{margin:0;padding-left:18px}.pg-warns li{margin:4px 0}
 @media (max-width:860px){
@@ -3228,13 +3243,17 @@ button.dz-kp{cursor:pointer;border-color:#D3D7D8;background:#fff}button.dz-kp.on
 .lv-miss{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:4px solid #E8853D}
 .modwin.qh .modwin-body .btn{border-radius:4px;font-family:inherit;font-size:13px;font-weight:500;min-height:40px;box-shadow:none}.modwin.qh .modwin-body .btn:not(.ghost):not(.green):not(.danger):not(.red){background:#383838;background-image:none;color:#fff}.modwin.qh .modwin-body .btn.ghost{border:1px solid #D3D7D8;background:#fff}.modwin.qh .modwin-body .btn.small{min-height:36px}.modwin.qh .modwin-body .au-top .btn:not(.ghost){background:#fff;color:#1B1F4B}
 .modwin.qh .modwin-body .au-top .btn.ghost{color:#1B1F4B}
+.modwin.qh .modwin-body select,.modwin.qh .modwin-body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),.modwin.qh .modwin-body textarea{border:1px solid #D3D7D8;border-radius:4px;background-color:#fff;font-size:13.5px}.modwin.qh .lc-ring{background:conic-gradient(var(--c) calc(var(--p) * 1%),#DDD 0)}.modwin.qh .lc-ring>div,.modwin.qh .lc-hero .tile{background:#fff}.modwin.qh .modwin-body .tile{border-radius:4px}.modwin.qh .seg:not(.mini){background:#fff}
 @media (max-width:759px){.modwin.qh .rp-top{flex-wrap:wrap}.modwin.qh .rp-wk,.modwin.qh .rp-tools{flex:1 1 100%}.modwin.qh .rp-wk{justify-content:space-between}.modwin.qh .rp-tools .seg{flex:1}.modwin.qh .rp-tools .seg button{flex:1}}
 /* ===== Handbook + Chat with Us (1.17.0) ===== */
 .gd{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;align-items:start}.gd details{border:1px solid #DDE0E3;border-radius:4px;background:#fff}.gd summary{padding:12px 14px;font-weight:600;font-size:13px;cursor:pointer}.gd ol{margin:0;padding:0 16px 14px 32px;line-height:1.6;font-size:13px}
 .hb-l{display:flex;flex-direction:column;margin-bottom:12px}.hb-l button{display:flex;align-items:center;gap:12px;border:0;background:none;padding:11px 0;border-bottom:1px solid var(--line);text-align:left;font:inherit;color:inherit;cursor:pointer}.hb-l svg{width:24px;height:24px;flex:0 0 auto;color:var(--ember)}.hb-l span{flex:1;min-width:0}.hb-l b{display:block;font-size:14px;font-weight:600}.hb-l small{color:var(--haze);font-size:12px}.hb-l .ok{color:#1E8E5A;font-style:normal;font-weight:700}
 .hb-pdf{width:100%;height:min(68vh,720px);border:1px solid #DDD;border-radius:6px;background:#fff}.hb-f{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px}
 .cw-t{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.cw-t button{display:flex;align-items:center;gap:10px;padding:14px;border:0;border-radius:4px;background:var(--q);color:#fff;font:600 13px/1.3 inherit;font-family:inherit;cursor:pointer;text-align:left}.cw-t svg{width:26px;height:26px;flex:0 0 auto}
-.cw{max-width:820px}.cw .qh-bar{flex-wrap:nowrap}.cw .qh-bar .chip{flex:0 0 auto}.cw-l{display:flex;flex-direction:column;gap:9px;align-items:flex-start}.cw-b{max-width:86%;padding:10px 14px;border-radius:12px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.cw-b.dev{background:#F1F1F4;border-bottom-left-radius:3px}.cw-b.team{background:#383838;color:#fff;align-self:flex-end;border-bottom-right-radius:3px}.cw-b small{display:block;font-size:11px;opacity:.75;margin-bottom:2px}.cw-qa small{margin-top:8px}.cw-qa small:first-child{margin-top:0}.cw-qa span{display:block}
+.cw-new textarea{min-height:112px;line-height:1.5}.cw-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.cw-row label:not(.cw-a){display:flex;flex-direction:column;gap:4px;font-size:12px;color:#5B6270;flex:0 1 150px;margin:0}.cw-row select{appearance:auto;-webkit-appearance:menulist;min-height:40px;border:1px solid #D3D7D8;border-radius:4px;background:#fff;font:inherit;font-size:14px;padding:0 10px;width:100%}.cw-row .cw-a{min-height:40px;display:inline-flex;align-items:center;margin:0}.cw-row .dark{min-height:40px;margin-left:auto;min-width:96px}.cw-w{background:#FFF3E3;color:#8A4B00;padding:10px 14px;border-radius:4px}
+.cw-list{display:flex;flex-direction:column}.cw-i{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 4px;border:0;border-top:1px solid #ECEEF0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;flex-wrap:wrap}.cw-i:first-child{border-top:0}.cw-i:hover{background:#FAFAFC}.cw-i>span:first-child{flex:1 1 240px;min-width:0}.cw-i b{display:block;font-size:14px;overflow-wrap:anywhere}.cw-i small{display:block;color:#6B7280;font-size:12px;margin-top:2px}.cw-s{display:flex;gap:4px}.cw-s i{font-style:normal;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:14px;background:#EFF0F3;color:#8B919C}.cw-s i.on{background:#E4F5EA;color:#1B7A3D}
+.lnk{border:0;background:none;padding:0;color:#2F6FC4;font:inherit;text-decoration:underline;cursor:pointer;min-height:0}
+.cw{max-width:820px}.cw .qh-bar{flex-wrap:nowrap;flex-direction:row;align-items:center}.cw .qh-bar .chip{flex:0 0 auto}.cw-l{display:flex;flex-direction:column;gap:9px;align-items:flex-start}.cw-b{max-width:86%;padding:10px 14px;border-radius:12px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.cw-b.dev{background:#F1F1F4;border-bottom-left-radius:3px}.cw-b.team{background:#383838;color:#fff;align-self:flex-end;border-bottom-right-radius:3px}.cw-b small{display:block;font-size:11px;opacity:.75;margin-bottom:2px}.cw-qa small{margin-top:8px}.cw-qa small:first-child{margin-top:0}.cw-qa span{display:block}
 .cw-e{border:0;background:none;color:inherit;opacity:.7;cursor:pointer;padding:0 0 0 6px;vertical-align:-3px}.cw-e svg{width:15px;height:15px}.cw-o{display:flex;flex-wrap:wrap;gap:8px}.cw-o button{min-height:40px;padding:8px 15px;border:1px solid #7A3EFF;border-radius:20px;background:#fff;color:#5B2BD0;font:600 13px/1.2 inherit;font-family:inherit;cursor:pointer}.cw-f{width:100%;display:flex;flex-direction:column;gap:8px;align-items:stretch}.cw-f textarea,.cw-f input{width:100%;border-radius:4px;border:1px solid #D3D7D8;font:inherit;font-size:14px;padding:10px 12px}.cw-a{position:relative;overflow:hidden}.cw-a input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0;padding:0}
 .ot-ev{margin:0;padding:0 0 0 16px;font-size:12.5px;line-height:1.5}.ot-ev.wide{grid-column:1/-1;background:#FFF4DC;border-radius:4px;padding:10px 12px 10px 28px}.mon-nav{display:flex;align-items:center;gap:8px}.qh-b[disabled]{opacity:.45;cursor:default}.qh-form .ot-p{margin-bottom:8px}.wf-r.wide{grid-column:1/-1}
 @media (max-width:759px){.ot-ev{text-align:left}}
@@ -3336,11 +3355,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function isHR() { return S.me && (S.me.role === 'HR' || S.me.role === 'Admin'); }
 
   var AUTH_ACTIONS = { loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, pushRegister: 1, pushTest: 1, pkLogin: 1, pkRegister: 1 };
-  var WRITE_ACTIONS = { dashTaskAdd: 1, dashTaskSet: 1, pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1, applyLeaveFor: 1, submitClaimFor: 1, bdWish: 1, infoRequest: 1, infoCancel: 1, empDecide: 1, empEdit: 1, empNextYearCreate: 1, payAdjAdd: 1, payAdjDelete: 1, payUpload: 1, payDecide: 1, payUnlock: 1, claimRunGenerate: 1, claimRunPaid: 1, empProfileSave: 1, empSalaryChange: 1, empSalaryCancel: 1, payRow: 1, paySlipDate: 1, urSave: 1, urDel: 1, wfSave: 1, wfDel: 1, disSave: 1, disFile: 1, disCancel: 1, impStaff: 1, impFamily: 1, impLeave: 1, otrAmt: 1, otrSet: 1, otrPay: 1, hbRead: 1, cwNew: 1, cwMsg: 1, cwSet: 1, empNew: 1, empStop: 1, empBack: 1, impClaim: 1, impLeaveSum: 1, impFile: 1, lvManageSave: 1, leaveEdit: 1, claimEdit: 1, delRecord: 1, payAdjEdit: 1 };
+  var WRITE_ACTIONS = { impPay: 1, impClaimSync: 1, impDoc: 1, impDocLink: 1, dashTaskAdd: 1, dashTaskSet: 1, pkLogin: 1, pkRegister: 1, pkRemove: 1, deleteAccount: 1, loginEmail: 1, emailCode: 1, verifyCode: 1, setPassword: 1, clock: 1, pushRegister: 1, pushTest: 1, applyLeave: 1, submitClaim: 1, saveWeek: 1, saveTasks: 1, saveRecord: 1, decideLeave: 1, decideClaim: 1, payrollRun: 1, payrollFiles: 1, payrollPaid: 1, payrollConfirm: 1, payrollReopen: 1, payrollSetup: 1, addAttendance: 1, resetPin: 1, changePin: 1, addNotice: 1, exportPayroll: 1, staffingRefresh: 1, approveOT: 1, fixAttendance: 1, cancelLeave: 1, setRole: 1, acceptPrivacy: 1, lcPropose: 1, lcDecide: 1, lcApproveSeeds: 1, lcScan: 1, lcMonitor: 1, lcReview: 1, lcAddUpdate: 1, lcAmendStatus: 1, lcSaveCheck: 1, cbAck: 1, cbSave: 1, ratingSave: 1, joinSubmit: 1, joinSet: 1, holidayAnnounce: 1, saveHolidays: 1, resetSignin: 1, ackNotice: 1, locDecide: 1, pulse: 1, swapOffer: 1, swapTake: 1, swapCancel: 1, swapDecide: 1, availSet: 1, logAdd: 1, logDone: 1, autoDraft: 1, autoApprove: 1, kudosGive: 1, kudosHide: 1, roleClaim: 1, roleSet: 1, applyLeaveFor: 1, submitClaimFor: 1, bdWish: 1, infoRequest: 1, infoCancel: 1, empDecide: 1, empEdit: 1, empNextYearCreate: 1, payAdjAdd: 1, payAdjDelete: 1, payUpload: 1, payDecide: 1, payUnlock: 1, claimRunGenerate: 1, claimRunPaid: 1, empProfileSave: 1, empSalaryChange: 1, empSalaryCancel: 1, payRow: 1, paySlipDate: 1, urSave: 1, urDel: 1, wfSave: 1, wfDel: 1, disSave: 1, disFile: 1, disCancel: 1, impStaff: 1, impFamily: 1, impLeave: 1, otrAmt: 1, otrSet: 1, otrPay: 1, hbRead: 1, cwNew: 1, cwMsg: 1, cwSet: 1, empNew: 1, empStop: 1, empBack: 1, impClaim: 1, impLeaveSum: 1, impFile: 1, lvManageSave: 1, leaveEdit: 1, claimEdit: 1, delRecord: 1, payAdjEdit: 1 };
   // Tindakan payroll boleh ambil beberapa minit (slip PDF setiap staf): had masa klien dipanjangkan
   // Log masuk: had 20 s (bukan 45 s), rangkaian tergantung (cth. tukar Wi-Fi → 4G) dicuba semula sekali secara automatik
   var SHORT_ACTIONS = { loginEmail: 20000, logout: 15000, ping: 15000, pkLogin: 20000, pkLoginOptions: 15000 };
-  var LONG_ACTIONS = { impStaff: 240000, impFamily: 120000, impLeave: 240000, impLeaveSum: 120000, impClaim: 240000, empStop: 120000, empStopFile: 90000, hbOpen: 90000, otr: 90000, otrAmt: 90000, otrSet: 90000, otrPay: 120000, cwNew: 120000, cwMsg: 120000, cwFile: 90000, impFile: 120000, disFile: 120000, disOpen: 90000, urFile: 90000, urSave: 120000, payrollRun: 300000, payrollFiles: 330000, exportPayroll: 120000, payrollSetup: 120000, staffing: 120000, staffingRefresh: 180000, lcMonitor: 300000, lcScan: 120000, lcDashboard: 90000, lcApproveSeeds: 120000, lcDecide: 90000, autoDraft: 240000, autoApprove: 240000, autoBoard: 90000, claimRunGenerate: 120000, claimCimb: 90000, payUpload: 120000, payRuns: 60000, report: 180000, payRow: 120000, timesheet: 60000, payrollPayslip: 90000 };
+  var LONG_ACTIONS = { docOpen: 90000, impPay: 240000, impClaimSync: 300000, impDoc: 180000, impDocLink: 240000, impStaff: 240000, impFamily: 120000, impLeave: 240000, impLeaveSum: 120000, impClaim: 240000, empStop: 120000, empStopFile: 90000, hbOpen: 90000, otr: 90000, otrAmt: 90000, otrSet: 90000, otrPay: 120000, cwNew: 120000, cwMsg: 120000, cwFile: 90000, impFile: 120000, disFile: 120000, disOpen: 90000, urFile: 90000, urSave: 120000, payrollRun: 300000, payrollFiles: 330000, exportPayroll: 120000, payrollSetup: 120000, staffing: 120000, staffingRefresh: 180000, lcMonitor: 300000, lcScan: 120000, lcDashboard: 90000, lcApproveSeeds: 120000, lcDecide: 90000, autoDraft: 240000, autoApprove: 240000, autoBoard: 90000, claimRunGenerate: 120000, claimCimb: 90000, payUpload: 120000, payRuns: 60000, report: 180000, payRow: 120000, timesheet: 60000, payrollPayslip: 90000 };
 
   /** Mod PWA (nara.sofwah.my/hr): panggil API JSON Apps Script terus dengan fetch, tanpa iframe. */
   var PWA = !!window.NARA_API;
@@ -4937,7 +4956,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var f = document.querySelector('form[data-form=leave]'); if (!f) return;
     var ph = {}; (d.cutiUmum || []).forEach(function (x) { ph[x] = 1; });
     var tm = ymd(addDays(today(), 1));
-    S.rng = { a: tm, b: tm, work: String(d.hariKerja || '123456'), ph: ph, back: d.belakang || { 'Cuti Sakit': 7, 'Cuti Hospital': 14, 'Cuti Kecemasan': 3 },
+    S.rng = { a: tm, b: tm, work: String(d.hariKerja || '123456'), jad: d.jadual || null, ph: ph, back: d.belakang || { 'Cuti Sakit': 7, 'Cuti Hospital': 14, 'Cuti Kecemasan': 3 },
       max: d.maksHari || 100, fromAL: d.dariTahunan || ['Cuti Tahunan', 'Cuti Kecemasan'], baki: d.baki || [],
       jenis: f.querySelector('[name=jenis]').value, tempoh: (f.querySelector('[name=tempoh]') || {}).value || 'Penuh' };
     f.querySelector('[name=jenis]').addEventListener('change', function (e) {
@@ -4952,16 +4971,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function rngMin() { var R = S.rng; return ymd(addDays(today(), -(R.back[R.jenis] || 0))); }
   function rngHalf() { return S.rng.tempoh && S.rng.tempoh !== 'Penuh'; }
   function rngWd(s) { var d = parseYmdL(s); return String((d.getDay() + 6) % 7 + 1); }
+  /** Hari off: HQ ikut hari pejabat, cawangan ikut jadual staf. */
+  function rngOff(s) { var R = S.rng; return R.work.indexOf(rngWd(s)) < 0 || !!(R.jad && R.jad[s] === 1); }
   /** {cal: hari kalendar, leave: hari cuti ditolak}, sama seperti leaveDays_ di pelayan */
   function rngCount(a, b) {
     var R = S.rng; b = b || a;
     if (!a) return { cal: 0, leave: 0, off: 0 };
-    var cal = Math.round((parseYmdL(b) - parseYmdL(a)) / 864e5) + 1, n = 0;
+    var cal = Math.round((parseYmdL(b) - parseYmdL(a)) / 864e5) + 1, n = 0, tj = 0;
+    if (R.jenis === 'Cuti Bersalin') return { cal: cal, leave: cal, off: 0 };
     for (var d = parseYmdL(a), i = 0; i < cal; i++, d = addDays(d, 1)) {
       var s = ymd(d);
-      if (R.work.indexOf(rngWd(s)) < 0 || R.ph[s]) continue;
-      n++;
+      if (rngOff(s) || R.ph[s]) continue;
+      n++; if (R.jad && !R.jad[s]) tj++;
     }
+    n -= Math.floor(tj / 7);
     if (rngHalf() && n > 0) n = 0.5;
     return { cal: cal, leave: n, off: cal - (rngHalf() ? (n ? 1 : 0) : n) };
   }
@@ -5002,7 +5025,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var lo = W.a, up = W.pick === 'b' ? null : W.b, cells = '';
     for (var i = 0; i < lead; i++) cells += '<span class="cd blank"></span>';
     for (var dd = 1; dd <= nd; dd++) {
-      var s = ymd(new Date(y, mo, dd)), cls = ['cd'], off = R.work.indexOf(rngWd(s)) < 0, ph = !!R.ph[s];
+      var s = ymd(new Date(y, mo, dd)), cls = ['cd'], off = rngOff(s), ph = !!R.ph[s];
       if (off) cls.push('off'); if (ph) cls.push('ph'); if (s === tday) cls.push('now');
       if (lo && s === lo) cls.push('s');
       if (up && s === up) cls.push('e');
@@ -5354,10 +5377,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function urusMods() { return URUS.filter(function (u) { return !u.hr || isHR(); }); }
   var URUS_QUICK = ['cuti', 'tuntutan', 'timesheet', 'liputan'];
   var URUS_GRP = [
-    { l: 'HR', k: ['kalendar', 'pekerja', 'cuti', 'tuntutan', 'timesheet', 'payroll', 'laporan', 'rekod', 'panduan', 'bantuan'] },
+    { l: 'HR', k: ['kalendar', 'pekerja', 'cuti', 'tuntutan', 'timesheet', 'payroll', 'laporan', 'rekod'] },
     { l: 'Daily operations', k: ['liputan', 'logbook'] },
     { l: 'People', k: ['kudos', 'pulse', 'rating', 'cb'] },
-    { l: 'Settings', k: ['syarikat', 'workflow', 'akses', 'qrclock', 'qr', 'notis', 'cutiumum', 'pematuhan'] }
+    { l: 'Settings', k: ['syarikat', 'workflow', 'akses', 'qrclock', 'qr', 'notis', 'cutiumum', 'pematuhan', 'panduan', 'bantuan'] }
   ];
   // Tab dalaman → modul kumpulan; pautan lama (Approvals) dihala ke Leave › Pending approval
   var SUB_GRP = {}; URUS.forEach(function (u) { (u.grp || []).forEach(function (t) { SUB_GRP[t[0]] = u.k; }); });
@@ -5384,6 +5407,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /** Muka depan HR / Team: semua modul sebagai jubin berlambang; modul dibuka sebagai tetingkap kaca. */
   function loadUrus() {
+    var ul = SUB_GRP[S.urus] || S.urus; if (ul && ul !== 'bantuan') S.urusLast = ul;
     cvHalt(); // A4 + A9: modul ditutup / ditukar: Play, enjin lantai dan jam langsung dihentikan
     if (!S.branch) S.branch = S.me.scope.indexOf(S.me.cawangan) >= 0 && S.me.cawangan !== 'HQ' ? S.me.cawangan : (S.me.scope.filter(function (b) { return b !== 'HQ'; })[0] || S.me.scope[0]);
     var dash = swrGet({ a: 'dashboard', mem: true });
@@ -5405,7 +5429,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var sel = needBranch && brs.length > 1 ? '<label class="mod-branch">Branch<select data-act="branch">' + brs.map(function (b) {
         return '<option' + (b === S.branch ? ' selected' : '') + '>' + h(b) + '</option>';
       }).join('') + '</select></label>' : '';
-      var qh = !!(mod.tiles || mod.tabs || mod.qh);
+      var qh = true; // 1.18.0: semua modul guna susun atur QuickHR
       win = '<div class="modwin' + (qh ? ' qh' : '') + (S.urusAnim ? ' in' : '') + '" id="modwin"><div class="modwin-panel c-' + mod.c + '" role="dialog" aria-modal="true" aria-label="' + mod.l + '">' +
         (qh ? qhHead(mod) :
         '<header class="modwin-head"><button class="mod-back" data-act="urusClose" aria-label="Back to all modules">' + svg('M15 6l-6 6 6 6') + '<span>Back</span></button>' +
@@ -7047,7 +7071,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           '<span class="chip ' + (t1 ? 'orange' : 'violet') + '">' + h(wfStep(c)) + '</span></div>' +
           (c.sebab ? '<div>' + h(c.sebab) + '</div>' : '') + (c.semakan ? '<div class="err">' + h(c.semakan) + '</div>' : '') +
           (c.sokong ? '<div class="lv-ok">' + svg('M5 12.5l4.5 4.5L19 7.5') + '<span>Endorsed by ' + h(c.sokong) + '</span></div>' : '') +
-          '<div class="muted">Requested ' + h(c.dimohon || '-') + ' · ' + h(c.sumber || '') + (safeUrl(c.dokumen) ? ' · <a href="' + h(safeUrl(c.dokumen)) + '" target="_blank" rel="noopener">Document</a>' : '') + '</div>' +
+          '<div class="muted">Requested ' + h(c.dimohon || '-') + ' · ' + h(c.sumber || '') + docLink('cuti', c, ' · ', 'Document') + '</div>' +
           (act ? '<div class="row"><button class="btn dark small grow" data-act="decide" data-kind="cuti" data-row="' + c.row + '" data-v="Lulus">' + (wait ? 'Approve now (Super Admin)' : t1 ? 'Endorse' : 'Approve') + '</button>' +
             '<button class="btn ghost small grow" data-act="decide" data-kind="cuti" data-row="' + c.row + '" data-v="Ditolak">Reject</button></div>' : '<div class="hint">Waiting for ' + h(c.tunggu) + '.</div>') + '</div>';
       };
@@ -7057,7 +7081,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var paid = c.status === 'Lulus';
         return '<div class="card"><div class="between"><div><div style="font-weight:700">' + h(c.nama) + ' · ' + h(c.cawangan) + '</div><div class="muted">' + h(c.jenis) + ' · ' + h(c.tarikh) + '</div></div><b>' + rm(c.amaun) + '</b></div>' + (c.level ? '<span class="chip ' + (c.tahap < c.level ? 'orange' : 'violet') + '" style="align-self:flex-start">' + h(wfStep(c)) + '</span>' : '') +
           (c.keterangan ? '<div>' + h(c.keterangan) + '</div>' : '') + (c.semakan ? '<div class="err">' + h(c.semakan) + '</div>' : '') +
-          (safeUrl(c.dokumen) ? '<a href="' + h(safeUrl(c.dokumen)) + '" target="_blank" rel="noopener">View receipt</a>' : '') +
+          docLink('tuntutan', c, '', 'View receipt') +
           (paid ? '<div class="row"><span class="chip green">Approve</span><button class="btn green small grow" data-act="decide" data-kind="tuntutan" data-row="' + c.row + '" data-v="Dibayar">Mark paid</button></div>'
             : wait && !c.boleh ? '<div class="hint">Waiting for ' + h(c.tunggu) + '.</div></div>' : '<div class="row"><button class="btn dark small grow" data-act="decide" data-kind="tuntutan" data-row="' + c.row + '" data-v="Lulus">' + (wait ? 'Approve now (Super Admin)' : c.tahap < c.level ? 'Endorse' : 'Approve') + '</button><button class="btn ghost small grow" data-act="decide" data-kind="tuntutan" data-row="' + c.row + '" data-v="Ditolak">Reject</button></div>') + '</div>';
       };
@@ -7828,7 +7852,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   /* ---------- Pematuhan Undang-undang (HR / Admin) ---------- */
-  var LC_TABS = [['ringkasan', 'Summary'], ['kemaskini', 'Updates'], ['peraturan', 'Rules'], ['akta', 'Acts & amendments'], ['semakan', 'Checks']];
+  var LC_TABS = [['ringkasan', 'Summary'], ['kemaskini', 'Gazettes'], ['peraturan', 'Rules'], ['akta', 'Acts & amendments'], ['semakan', 'Checks']];
   function lcTone(k) { return k === 'Patuh' ? 'green' : k === 'Tidak patuh' ? 'red' : k === 'Action needed' ? 'orange' : ''; }
   function lcDate(s) { return s ? String(s).split('-').reverse().join('/') : '-'; }
   function lcSeg() {
@@ -7843,6 +7867,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function lcBody(html) { var b = $('lc-body'); if (b) b.innerHTML = html; }
   function lcErr(e) { lcBody(errBox(e)); }
 
+  var LC_MD = { Rekrut: 'Recruitment', Dokumen: 'Documents', Latihan: 'Training', Disiplin: 'Discipline', Cuti: 'Leave', Kehadiran: 'Attendance', Pematuhan: 'Compliance', 'Pengurusan pekerja': 'Staff management' };
   function lcRingkasan() {
     call('lcDashboard').then(function (d) {
       S.data.lc = d;
@@ -7854,14 +7879,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ['Active rules', d.aktif, d.menungguLulus ? d.menungguLulus + ' pending approval' : 'all approved'],
         ['Open issues', issues.length, issues.filter(function (c) { return c.keputusan === 'Tidak patuh'; }).length + ' non-compliant'],
         ['Legal updates', d.kemasKiniTerbuka, 'awaiting review'],
-        ['Sources monitored', d.sumber.jumlah, d.sumber.gagal ? d.sumber.gagal + ' failed' : (d.sumber.terakhir ? 'semakan ' + d.sumber.terakhir : 'not checked yet')]
+        ['Sources monitored', d.sumber.jumlah, d.sumber.gagal ? d.sumber.gagal + ' failed' : (d.sumber.terakhir ? 'checked ' + d.sumber.terakhir : 'not checked yet')]
       ].map(function (x) { return '<div class="tile"><span class="eyebrow">' + h(x[0]) + '</span><b>' + h(x[1]) + '</b><span class="muted">' + h(x[2]) + '</span></div>'; }).join('');
-      var seeds = d.benih ? '<section class="card dark"><span class="eyebrow">First step</span><div style="font-weight:600">' + d.benih + '  statutory rules (KWSP, PERKESO, SIP, PCB, minimum wage, Employment Act) are loaded and await your approval.</div>' +
-        '<div class="muted" style="color:#C9C3E8">Review them in the Rules tab. Once approved, payroll, leave policy and attendance checks follow these values automatically by effective date.</div>' +
-        '<div class="row"><button class="btn small" data-act="lcSeeds">Luluskan ' + d.benih + ' peraturan</button><button class="btn ghost small" data-act="lcTab" data-v="peraturan" style="color:#fff;border-color:#fff4">Review first</button></div></section>' : '';
+      var seeds = d.benih ? '<section class="card"><span class="eyebrow">First step</span><div style="font-weight:600">' + d.benih + '  statutory rules (KWSP, PERKESO, SIP, PCB, minimum wage, Employment Act) are loaded and await your approval.</div>' +
+        '<div class="muted">Review them in the Rules tab. Once approved, payroll, leave policy and attendance checks follow these values automatically by effective date.</div>' +
+        '<div class="row"><button class="btn small" data-act="lcSeeds">Approve ' + d.benih + ' rules</button><button class="btn ghost small" data-act="lcTab" data-v="peraturan">Review first</button></div></section>' : '';
       var mods = d.modul.map(function (m) {
         var t = m.patuh + m.isu + m.belum;
-        return '<div class="lc-mod"><span>' + h(m.modul) + '</span><div class="lc-bar"><i class="ok" style="width:' + Math.round(m.patuh / Math.max(t, 1) * 100) + '%"></i><i class="bad" style="width:' + Math.round(m.isu / Math.max(t, 1) * 100) + '%"></i></div><b>' + m.patuh + '/' + t + '</b></div>';
+        return '<div class="lc-mod"><span>' + h(LC_MD[m.modul] || m.modul) + '</span><div class="lc-bar"><i class="ok" style="width:' + Math.round(m.patuh / Math.max(t, 1) * 100) + '%"></i><i class="bad" style="width:' + Math.round(m.isu / Math.max(t, 1) * 100) + '%"></i></div><b>' + m.patuh + '/' + t + '</b></div>';
       }).join('');
       var tl = d.upcoming.length ? d.upcoming.map(function (r) {
         var days = Math.round((new Date(r.dari) - today()) / 86400000);
@@ -7872,7 +7897,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return '<div class="li"><div><div style="font-weight:600">' + h(c.perkara) + '</div><div class="muted">' + h(c.modul) + ' · ' + h(c.rujukan) + '</div><div class="hint">' + h(c.butiran) + '</div></div><span class="chip ' + lcTone(c.keputusan) + '">' + h(tr(c.keputusan)) + '</span></div>';
       }).join('') : '<div class="empty">No issues. 👏</div>';
       lcBody('<div class="lc-hero">' + ring + '<div class="tiles">' + tiles + '</div></div>' + seeds +
-        '<div class="row"><button class="btn ghost small" data-act="lcScan">Re-check now</button><button class="btn ghost small" data-act="lcMonitor">Scan official sources now</button>' +
+        '<div class="row wrap"><button class="btn ghost small" data-act="lcScan">Re-check now</button><button class="btn ghost small" data-act="lcMonitor">Check official sites now</button>' +
         '<span class="hint">Automatic daily at 07:15' + (d.ai ? ' · AI analysis on' : '') + '</span></div>' +
         '<div class="grid2"><section class="card"><span class="eyebrow">Legal change timeline</span>' + tl + '</section>' +
         '<section class="card"><span class="eyebrow">Compliance by module</span>' + mods + '</section></div>' +
@@ -7884,18 +7909,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function lcKemasKini() {
     call('lcUpdates').then(function (d) {
       S.data.lcUpd = d;
+      var perlu = function (u) { return ['Baharu', 'Dalam semakan', 'Menunggu warta'].indexOf(u.status) >= 0; }, nP = d.kemasKini.filter(perlu).length, F = S.lcUF || 'semua';
       var list = d.kemasKini.map(function (u, i) {
-        return '<section class="card lc-upd"><div class="between"><span class="eyebrow">' + h(u.id) + ' · ' + h(u.dikesan) + ' · ' + h(u.sumber) + '</span><span class="chip ' + chipFor(u.status === 'Baharu' ? 'Menunggu' : u.status === 'Actioned' ? 'Selesai' : u.status) + '">' + h(tr(u.status)) + '</span></div>' +
-          '<div style="font-weight:600">' + h(u.perubahan) + '</div>' +
-          '<div class="muted">' + (u.akta ? 'Akta ' + h(u.akta) + ' · ' : '') + (u.modul ? 'Modul ' + h(u.modul) + ' · ' : '') + 'Kuat kuasa ' + h(u.kuatKuasa || 'unknown') + '</div>' +
-          (u.analisis ? '<div class="hint">' + h(u.analisis) + '</div>' : '') +
-          '<div class="muted">Reviewed: ' + h(u.semak || '-') + ' · Approved: ' + h(u.lulus || '-') + ' · In use from: ' + h(u.mula || '-') + '</div>' +
-          '<div class="row">' + (safeUrl(u.url) ? '<a class="btn ghost small" href="' + h(safeUrl(u.url)) + '" target="_blank" rel="noopener">Source</a>' : '') + '<button class="btn small" data-act="lcUpdOpen" data-i="' + i + '">Review</button></div></section>';
-      }).join('') || '<div class="card"><div class="empty">No updates yet.</div></div>';
-      var src = '<section class="card"><span class="eyebrow">Sources monitored</span><div class="table-box"><table><thead><tr><th>Agency</th><th>Page</th><th>Type</th><th>Checks</th><th>Status</th></tr></thead><tbody>' +
-        d.sumber.map(function (s) { return '<tr><td class="name">' + h(s.agensi) + '</td><td><a href="' + h(s.url) + '" target="_blank" rel="noopener">' + h(s.halaman) + '</a></td><td>' + h(s.jenis) + '</td><td class="muted">' + h(s.terakhir || '-') + '</td><td><span class="chip ' + (/^Gagal/.test(s.status) ? 'red' : /^OK|Asas/.test(s.status) ? 'green' : '') + '">' + h(tr(s.status)) + '</span></td></tr>'; }).join('') +
-        '</tbody></table></div><div class="hint">There’s no official API from JTKSM / KWSP / PERKESO / LHDN: the system monitors pages and news feeds daily, detects new documents, and HR verifies against the Gazette before anything changes.</div></section>';
-      lcBody('<div class="row"><button class="btn small" data-act="lcAddUpd">+ Manual update</button><button class="btn ghost small" data-act="lcMonitor">Scan now</button><span class="hint">e.g. agency subscription email, circular, legal advice</span></div>' + list + src);
+        if (F === 'perlu' && !perlu(u)) return '';
+        var no = (/P\.U\.\s?\([AB]\)\s?\d+\/\d+|Akta A?\d+/.exec(u.sumber) || [''])[0].replace(/^Akta/, 'Act'), ag = String(u.sumber).split(' · ').slice(1).join(' · ');
+        return '<section class="card lc-upd"><div class="between"><span class="chip ' + (no ? 'blue' : 'orange') + '">' + h(no ? 'Gazette ' + no : 'Official document') + '</span><span class="chip ' + (perlu(u) ? 'orange' : 'green') + '">' + h({ 'Baharu': 'New', 'Dalam semakan': 'HR to check', 'Menunggu warta': 'Not gazetted yet', 'Tindakan diambil': 'In use in NARA', 'Tiada kesan': 'No effect on Sofwah', 'Ditolak': 'Rejected' }[u.status] || u.status) + '</span></div>' +
+          '<div style="font-weight:600">' + h(u.perubahan) + '</div>' + (u.analisis ? '<div>' + h(u.analisis) + '</div>' : '') +
+          '<div class="muted">' + (ag ? h(ag) + ' · ' : '') + (no ? 'Gazetted ' : 'Dated ') + h(u.dikesan) + (u.kuatKuasa ? ' · In force from ' + h(u.kuatKuasa) : '') + '</div>' +
+          '<div class="row">' + (safeUrl(u.url) ? '<a class="btn ghost small" href="' + h(safeUrl(u.url)) + '" target="_blank" rel="noopener">' + (/\.pdf/i.test(u.url) ? 'Open official PDF' : 'Open official page') + '</a>' : '') + '<button class="btn small" data-act="lcUpdOpen" data-i="' + i + '">Update status</button></div></section>';
+      }).join('') || '<div class="card"><div class="empty">Nothing here.</div></div>';
+      var src = '<details class="card"><summary style="cursor:pointer;font-weight:600">Official sites checked every day (' + d.sumber.length + ')</summary><div class="table-box"><table><thead><tr><th>Agency</th><th>Page</th><th>Last check</th><th>Result</th></tr></thead><tbody>' +
+        d.sumber.map(function (s) { return '<tr><td class="name">' + h(s.agensi) + '</td><td><a href="' + h(s.url) + '" target="_blank" rel="noopener">' + h(s.halaman) + '</a></td><td class="muted">' + h(s.terakhir || '-') + '</td><td><span class="chip ' + (/^(Gagal|Disekat|HTTP)/.test(s.status) ? 'orange' : /^OK|Asas/.test(s.status) ? 'green' : '') + '">' + h(/^(Gagal|Disekat|HTTP)/.test(s.status) ? 'Site blocks automatic checks' : /^OK|Asas/.test(s.status) ? 'Checked' : 'Not checked yet') + '</span></td></tr>'; }).join('') +
+        '</tbody></table></div></details>';
+      lcBody('<div class="row"><button class="btn small" data-act="lcAddUpd">+ Add gazette</button><button class="btn ghost small" data-act="lcMonitor">Check official sites</button></div>' +
+        '<div class="hint">Malaysian government sites only (.gov.my). News is never accepted. Nothing changes in payroll until you approve it.</div>' +
+        '<div class="row"><button class="btn small' + (F === 'semua' ? '' : ' ghost') + '" data-act="lcUF" data-v="semua">All ' + d.kemasKini.length + '</button><button class="btn small' + (F === 'perlu' ? '' : ' ghost') + '" data-act="lcUF" data-v="perlu">HR to check ' + nP + '</button></div>' + list + src);
     }).catch(lcErr);
   }
 
@@ -7964,7 +7992,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       S.data.lc = d;
       var byMod = {};
       d.checks.forEach(function (c, i) { (byMod[c.modul] = byMod[c.modul] || []).push([c, i]); });
-      lcBody('<div class="row"><button class="btn ghost small" data-act="lcScan">Re-check now</button><span class="hint">Automatic checks run daily; Manual ones are filled by HR with evidence.</span></div>' +
+      lcBody('<div class="row wrap"><button class="btn ghost small" data-act="lcScan">Re-check now</button><span class="hint">Automatic checks run daily; Manual ones are filled by HR with evidence.</span></div>' +
         Object.keys(byMod).map(function (m) {
           return '<section class="card"><span class="eyebrow">' + h(m) + '</span><div class="list">' + byMod[m].map(function (x) {
             var c = x[0];
@@ -8026,14 +8054,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var body = rows.map(function (r) {
         return '<tr><td class="name">' + h(r.nama) + '<div class="muted" style="font-weight:400">' + h(r.id) + '</div></td><td>' + h(r.cawangan) + '</td>' +
           '<td><select data-act="role" data-id="' + h(r.id) + '" style="min-width:110px">' + roles.map(function (x) { return '<option' + (x === r.role ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></td>' +
-          '<td><input data-skop="' + h(r.id) + '" value="' + h(r.skop) + '" placeholder="sendiri" style="min-width:120px;min-height:38px"></td>' +
+          '<td><input data-skop="' + h(r.id) + '" value="' + h(r.skop) + '" placeholder="Own branch" style="min-width:120px;min-height:38px"></td>' +
           '<td><span class="chip ' + (r.adaPin ? chipFor(r.status) : 'orange') + '">' + h(r.adaPin ? tr(r.status) : 'No PIN') + '</span>' + (r.privasi ? '<div class="hint">PDPA ✓</div>' : '') + '</td>' +
           '<td class="muted">' + h(r.terakhir || '-') + '</td>' +
           '<td><button class="btn small ghost" data-act="resetSignin" data-id="' + h(r.id) + '" data-nama="' + h(r.nama) + '">Reset sign-in</button></td></tr>';
       }).join('');
       var noPin = rows.filter(function (r) { return !r.adaPin; }).length;
       urusBody('<div class="hint">' + noPin + '  staff have no PIN. A PIN is shown once only; send it directly to the staff member. Manager scope: blank = own branch, "Semua" (all), or a comma-separated list.</div>' +
-        '<div class="row wrap"><label style="max-width:280px">Search<input data-act="filterAkses" placeholder="nama / ID / cawangan"></label>' +
+        '<div class="row wrap"><label style="max-width:280px">Search<input data-act="filterAkses" placeholder="Name, ID or branch"></label>' +
         '<button class="btn ghost small" style="margin-top:20px" data-act="refreshData">Reload data (new staff)</button></div>' +
         '<div class="table-box"><table id="akses-table"><thead><tr><th>Staff</th><th>Branch</th><th>Role</th><th>Scope</th><th>Status</th><th>Sign in</th><th></th></tr></thead><tbody>' + body + '</tbody></table></div>');
     }).catch(urusErr);
@@ -8107,14 +8135,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (d.stale) notes.push('Allowances or deductions changed after this was generated. Generate again so they are included.');
     if (d.keputusan && d.status === 'Ditolak') notes.push('Rejected by ' + d.keputusan.oleh + ': ' + d.keputusan.catatan + '. Fix it, then Generate again.');
     var br = {}; d.rows.forEach(function (r) { br[r.cawangan] = 1; });
-    S.pgF = S.pgF || { q: '', b: '' };
+    S.pgF = S.pgF || { q: '', b: '', w: '' };
     var tools = '<div class="pg-tools">' + (d.boleh ? '<label class="pg-sd">Payslip date for all<input type="date" id="pg-sd" value="' + h(dmyToYmd(d.tarikhSlip)) + '"><button class="btn ghost small" data-act="pgSlipDate">Apply</button></label>' : '<span class="muted">Payslip date ' + h(d.tarikhSlip || '-') + '</span>') +
       '<input class="pg-q" id="pg-q" type="search" placeholder="Find staff" value="' + h(S.pgF.q) + '" aria-label="Find staff"><select id="pg-b" aria-label="Branch"><option value="">All branches</option>' + Object.keys(br).sort().map(function (b) { return '<option' + (S.pgF.b === b ? ' selected' : '') + '>' + h(b) + '</option>'; }).join('') + '</select></div>';
     $('pay-body').innerHTML = '<section class="card"><div class="between wrap"><div><h2 style="font-size:17px">' + h(d.label) + '</h2><div class="muted">' + h(PST[d.status] || d.status) + (d.dijana ? ' · generated ' + h(d.dijana) + ' by ' + h(d.oleh) : '') + (d.keputusan && d.status !== 'Ditolak' ? ' · ' + h({ 'Diluluskan oleh': 'approved by', 'Dibuka semula oleh': 'unlocked by' }[d.keputusan.tajuk] || d.keputusan.tajuk) + ' ' + h(d.keputusan.oleh) : '') + (d.tarikhBayar ? ' · paid ' + h(d.tarikhBayar) : '') + '</div></div><div class="row wrap">' + act + '</div></div>' +
       (notes.length ? '<div class="err">' + notes.map(h).join('<br>') + '</div>' : '') +
       '<div class="tiles">' + tiles + '</div><div id="pay-files"></div></section>' +
-      '<section class="card pg-card">' + tools + '<div id="pg-list">' + pgRows(d) + '</div>' +
-      '<p class="hint">' + (d.boleh ? 'Type a new basic pay, days or hours, or a payslip date, and the row is worked out again straight away for this month only. Use + to add an allowance, bonus or deduction for one staff. Claims are paid on the 15th, not in the payslip.' : 'This month is ' + h((PST[d.status] || d.status).toLowerCase()) + '. Unlock it to make changes.') + '</p></section>';
+      '<section class="card pg-card">' + tools + '<div id="pg-chips">' + pgChips(d) + '</div><div id="pg-list">' + pgRows(d) + '</div>' +
+      '<p class="hint">' + (d.boleh ? 'Change basic pay, days or hours in the row and it is worked out again for this month only. + adds an allowance or deduction. Tap a name for the full details and payslip date.' : 'This month is ' + h((PST[d.status] || d.status).toLowerCase()) + '. Unlock it to make changes.') + '</p></section>';
     pgBind();
   }
   function dmyToYmd(v) { var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(v || '')); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; }
@@ -8140,15 +8168,41 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       cell('EPF', num(q.epf), 'pg-sm') + cell('SOCSO', num(q.socso), 'pg-sm') + cell('EIS', num(q.eis), 'pg-sm') + cell('Zakat', num(q.zakat), 'pg-sm') +
       '</div></div></article>';
   }
-  function pgRows(d) {
-    var F = S.pgF || {}, q = String(F.q || '').toLowerCase();
-    var list = d.rows.filter(function (r) { return (!F.b || r.cawangan === F.b) && (!q || (r.nama + ' ' + r.id).toLowerCase().indexOf(q) >= 0); });
-    return list.length ? list.map(function (r) { return pgRow(r, d); }).join('') : '<div class="empty">' + (d.rows.length ? 'No staff match.' : 'No staff processed.') + '</div>';
+  /* 1.18.0: satu baris nipis setiap staf; ketik nama untuk butiran penuh gaya QuickHR (pgRow). */
+  var PG_W = [[/^Umur tidak/, 'Age not known (no IC or birth date)'], [/^Tiada No\. KWSP/, 'No EPF number'], [/^Gaji pokok kosong/, 'No basic pay'], [/^Kadar harian kosong/, 'No daily rate'], [/^Kadar sejam kosong/, 'No hourly rate'], [/^Gaji pokok di bawah/, 'Basic pay below minimum wage'], [/^Bukan pemastautin/, 'Non-resident: flat rate PCB'], [/^PCB RM/, 'PCB but no tax number'], [/^Gaji bersih negatif/, 'Net pay is negative'], [/^Tiada no\. akaun/, 'No bank account']];
+  function pgWs(r) { return r.amaran ? r.amaran.split('; ').map(function (w) { var m = PG_W.filter(function (x) { return x[0].test(w); })[0]; return m ? m[1] : w; }) : []; }
+  function pgN(v) { return Number(v || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function pgLine(r, d, X) {
+    var q = r.q, ed = d.boleh, jam = q.jenis === 'Jam', hari = q.jenis === 'Harian', w = pgWs(r), op = S.pgO === r.id, id = h(r.id);
+    var inp = function (f, v, step) { return '<input class="pg-in" data-f="' + f + '" data-id="' + id + '" type="number" min="0" step="' + step + '" inputmode="decimal" value="' + h(v) + '"' + (ed ? '' : ' disabled') + ' aria-label="' + h(f) + ' for ' + h(r.nama) + '">'; };
+    var n = function (v, c) { return '<td class="n' + (Number(v) ? '' : ' z') + (c ? ' ' + c : '') + '">' + pgN(v) + '</td>'; };
+    return '<tr class="pg-ln' + (op ? ' op' : '') + (q.diubah ? ' ed' : '') + '" data-id="' + id + '"><td class="s"><button class="pg-nm" data-act="pgOpen" data-id="' + id + '" aria-expanded="' + op + '"><b>' + h(titleCase(r.nama)) + '</b><small>' + id + (S.pgF.b ? '' : ' · ' + h(r.cawangan)) + (jam ? ' · Hourly' : hari ? ' · Daily' : '') + (q.diubah ? ' · edited' : '') + '</small></button></td>' +
+      '<td class="n">' + (!jam && !hari ? inp('pokok', q.pokok.toFixed(2), '0.01') : pgN(q.pokok)) + '</td><td class="n t">' + (jam ? inp('jam', q.jam === '' ? 0 : q.jam, '0.25') : hari ? inp('hari', q.hari, '0.5') : h(q.hari || 0)) + '<small>' + (jam ? 'h' : 'd') + '</small></td>' +
+      '<td class="n"><button class="pg-link' + (Number(q.ot) ? '' : ' z') + '" data-act="pgOt" data-id="' + id + '">' + pgN(q.ot) + '</button></td>' + n(q.elaun) + n(q.potongan) + (X.c ? n(q.tuntutan) : '') + n(q.epf) + n(q.socso) + n(q.eis) + n(q.pcb) + (X.z ? n(q.zakat) : '') + n(q.jumlah, 'g') + n(q.bersih, 'net') +
+      '<td class="a">' + (w.length ? '<button class="pg-wn" data-act="pgWarn" data-id="' + id + '" title="' + h(w.join(', ')) + '" aria-label="' + w.length + ' warnings">' + w.length + '</button>' : '<i class="pg-ok" aria-label="No warnings">' + svg('M5 12.5l4.5 4.5L19 7.5') + '</i>') +
+      (ed ? '<button class="pg-add" data-act="pgAdd" data-id="' + id + '" aria-label="Add allowance or deduction for ' + h(r.nama) + '">+</button>' : '') + '<button class="pg-sl" data-act="pgSlip" data-id="' + id + '" aria-label="Payslip for ' + h(r.nama) + '">' + svg('M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6') + '</button></td></tr>' +
+      (op ? '<tr class="pg-op"><td colspan="' + (13 + (X.c ? 1 : 0) + (X.z ? 1 : 0)) + '">' + pgRow(r, d) + '</td></tr>' : '');
   }
+  function pgRows(d) {
+    var F = S.pgF || {}, q = String(F.q || '').toLowerCase(), X = { c: d.rows.some(function (r) { return Number(r.q.tuntutan); }), z: d.rows.some(function (r) { return Number(r.q.zakat); }) };
+    var list = d.rows.filter(function (r) { return (!F.b || r.cawangan === F.b) && (!q || (r.nama + ' ' + r.id).toLowerCase().indexOf(q) >= 0) && (!F.w || (F.w === '*' ? !!r.amaran : F.w === 'e' ? r.q.diubah : pgWs(r).indexOf(F.w) >= 0)); });
+    if (!list.length) return '<div class="empty">' + (d.rows.length ? F.w ? 'Nothing to fix here.' : 'No staff match.' : 'No staff processed.') + '</div>';
+    var sum = function (k) { return list.reduce(function (a, r) { return a + Number(r.q[k] || 0); }, 0); }, th = function (l, c) { return '<th' + (c ? ' class="' + c + '"' : '') + '>' + l + '</th>'; }, tf = function (k, c) { return '<td class="n' + (c ? ' ' + c : '') + '">' + pgN(sum(k)) + '</td>'; };
+    return '<div class="pg-wrap"><table class="pg-t"><thead><tr>' + th('Staff', 's') + th('Basic') + th('Days / hrs') + th('OT') + th('Allowance') + th('Deduction') + (X.c ? th('Claim') : '') + th('EPF') + th('SOCSO') + th('EIS') + th('PCB') + (X.z ? th('Zakat') : '') + th('Total') + th('Net pay', 'net') + th('', 'a') + '</tr></thead><tbody>' +
+      list.map(function (r) { return pgLine(r, d, X); }).join('') + '</tbody><tfoot><tr><td class="s">' + list.length + ' staff</td>' + tf('pokok') + '<td></td>' + tf('ot') + tf('elaun') + tf('potongan') + (X.c ? tf('tuntutan') : '') + tf('epf') + tf('socso') + tf('eis') + tf('pcb') + (X.z ? tf('zakat') : '') + tf('jumlah') + tf('bersih', 'net') + '<td></td></tr></tfoot></table></div>';
+  }
+  function pgChips(d) {
+    var F = S.pgF, W = {}, nw = 0, ne = 0; d.rows.forEach(function (r) { var w = pgWs(r); if (w.length) nw++; if (r.q.diubah) ne++; w.forEach(function (x) { W[x] = (W[x] || 0) + 1; }); });
+    var L = [['', 'All', d.rows.length]]; if (nw) L.push(['*', 'Need attention', nw]); if (ne) L.push(['e', 'Edited', ne]);
+    if (!L.some(function (x) { return x[0] === F.w; }) && !W[F.w]) F.w = '';
+    return '<div class="pg-ch" role="group" aria-label="Show">' + L.map(function (x) { return '<button data-act="pgShow" data-v="' + x[0] + '" aria-pressed="' + ((F.w || '') === x[0]) + '">' + x[1] + ' <b>' + x[2] + '</b></button>'; }).join('') +
+      (nw && F.w && F.w !== 'e' ? Object.keys(W).sort(function (a, b) { return W[b] - W[a]; }).map(function (k) { return '<button class="sub" data-act="pgShow" data-v="' + h(k) + '" aria-pressed="' + (F.w === k) + '">' + h(k) + ' <b>' + W[k] + '</b></button>'; }).join('') : '') + '</div>';
+  }
+  function pgDraw() { var b = $('pg-list'), c = $('pg-chips'); if (!b) return; if (c) c.innerHTML = pgChips(S.data.pay); b.innerHTML = pgRows(S.data.pay); pgBind2(); }
   function pgBind() {
     var q = $('pg-q'), b = $('pg-b');
-    if (q) q.addEventListener('input', function () { S.pgF.q = q.value; $('pg-list').innerHTML = pgRows(S.data.pay); pgBind2(); });
-    if (b) b.addEventListener('change', function () { S.pgF.b = b.value; $('pg-list').innerHTML = pgRows(S.data.pay); pgBind2(); });
+    if (q) q.addEventListener('input', function () { S.pgF.q = q.value; pgDraw(); });
+    if (b) b.addEventListener('change', function () { S.pgF.b = b.value; pgDraw(); });
     pgBind2();
   }
   function pgBind2() {
@@ -8159,12 +8213,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
   }
   function pgSave(id, ch, el) {
-    var d = S.data.pay, art = document.querySelector('.pg-row[data-id="' + id + '"]');
+    var d = S.data.pay, art = document.querySelector('.pg-ln[data-id="' + id + '"]');
     if (art) art.classList.add('busy');
     return call('payRow', Object.assign({ bulan: d.bulan, id: id }, ch)).then(function (r) {
       var x = r.view.rows.filter(function (y) { return y.id === id; })[0];
       if ($('pay-body')) renderPayMonth(r.view); else S.data.pay = r.view;
-      var n = document.querySelector('.pg-row[data-id="' + id + '"]'); if (n) { n.classList.add('flash'); setTimeout(function () { n.classList.remove('flash'); }, 1200); }
+      var n = document.querySelector('.pg-ln[data-id="' + id + '"]'); if (n) { n.classList.add('flash'); setTimeout(function () { n.classList.remove('flash'); }, 1200); }
       toast(titleCase(x ? x.nama : id) + ': net pay ' + rm(x ? x.q.bersih : 0));
       return r;
     }).catch(function (e) { if (art) art.classList.remove('busy'); fail(e); if (el) loadPayMonth(d.bulan); });
@@ -8227,9 +8281,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       busy(el, true, 'Menyemak');
       call('lcScan').then(function () { toast('Compliance checks updated.'); uPematuhan(); }).catch(function (e) { busy(el, false); fail(e); });
     },
+    lcUF: function (el) { S.lcUF = el.dataset.v; lcKemasKini(); },
     lcMonitor: function (el) {
       busy(el, true, 'Memantau');
-      call('lcMonitor').then(function (r) { toast(r.baharu.length ? r.baharu.length + '  new updates detected.' : 'No new changes.'); S.lcTab = 'kemaskini'; uPematuhan(); }).catch(function (e) { busy(el, false); fail(e); });
+      call('lcMonitor').then(function (r) { toast(r.baharu.length ? r.baharu.length + ' new official documents found.' : 'No new gazettes.'); S.lcTab = 'kemaskini'; uPematuhan(); }).catch(function (e) { busy(el, false); fail(e); });
     },
     lcSeeds: function (el) {
       modal('Approve statutory rules', '<p>You are approving the statutory values loaded by the system (KWSP, PERKESO, SIP, PCB, minimum wage RM1,700, Employment Act 1955). Payroll will then use these values by effective date, and leave policy is raised to the legal minimum where lower.</p><p class="muted">The Budget 2027 drafts (minimum wage RM2,000, tax relief RM12,000) are NOT included: they await gazette.</p><button class="btn block" data-act="lcSeedsGo">I’ve reviewed · Approve</button>');
@@ -8260,9 +8315,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<button class="btn block" type="submit">Save</button></form>');
     },
     lcAddUpd: function () {
-      modal('Manual update', '<form data-form="lcAddUpd"><label>Source<input name="sumber" placeholder="E-mel KWSP / Pekeliling JTKSM / Peguam"></label>' +
-        '<label>Change<textarea name="perubahan" required placeholder="Apa yang berubah, nilai lama → baharu"></textarea></label>' +
-        '<label>Document link<input name="url" type="url" placeholder="https://"></label><label>Effective date<input name="kuatKuasa" type="date"></label>' +
+      modal('Add gazette', '<form data-form="lcAddUpd"><label>Gazette number and agency<input name="sumber" required placeholder="P.U.(A) 376/2024 · KESUMA"></label>' +
+        '<label>Title and what changes<textarea name="perubahan" required placeholder="Perintah Gaji Minimum 2024: RM1,700 sebulan"></textarea></label>' +
+        '<label>Official link<input name="url" type="url" required placeholder="https://lom.agc.gov.my/..."></label><p class="hint">Only Malaysian government sites (.gov.my).</p><label>Gazetted on<input name="tarikh" type="date"></label><label>In force from<input name="kuatKuasa" type="date"></label>' +
         '<button class="btn block" type="submit">Record</button></form>');
     },
     lcAmendOpen: function (el) {
@@ -8872,7 +8927,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       call('lcReview', d).then(function () { closeModal(); toast('Check saved.'); uPematuhan(); }).catch(function (e) { busy(btn, false); fail(e); });
     },
     lcAddUpd: function (f, btn) {
-      call('lcAddUpdate', formData(f)).then(function (r) { closeModal(); toast(r.id + ' direkod.'); S.lcTab = 'kemaskini'; uPematuhan(); }).catch(function (e) { busy(btn, false); fail(e); });
+      call('lcAddUpdate', formData(f)).then(function (r) { closeModal(); toast('Gazette added.'); S.lcTab = 'kemaskini'; uPematuhan(); }).catch(function (e) { busy(btn, false); fail(e); });
     },
     lcAmend: function (f, btn) {
       var d = formData(f); d.id = f.dataset.id;
@@ -10390,7 +10445,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     var rows = list.map(function (x) {
       var stage = x.status === 'Menunggu' && x.aliran ? '<small>' + h(wfStep(x.aliran)) + '</small>' : '';
-      var doc = safeUrl(x.dokumen) ? ' <a href="' + h(safeUrl(x.dokumen)) + '" target="_blank" rel="noopener" class="st-doc">' + (lv ? 'Doc' : 'Receipt') + '</a>' : '';
+      var doc = docLink(lv ? 'cuti' : 'tuntutan', x, ' ', lv ? 'Doc' : 'Receipt');
       return lv ? '<tr><td><b>' + h(x.nama) + '</b><small>' + h(x.id) + '</small></td><td class="c-br">' + h(x.cawangan) + '</td><td>' + h(LV_EN[x.jenis] || tr(x.jenis)) + doc + '</td>' +
         '<td>' + sdate(x.mula) + (x.tamat !== x.mula ? ' to ' + sdate(x.tamat) : '') + (x.tempoh && x.tempoh !== 'Penuh' ? '<small>' + h(tr(x.tempoh)) + '</small>' : '') + '</td><td class="num">' + h(x.hari) + '</td>' +
         '<td><span class="chip ' + (ST_CH[x.status] || '') + '">' + h(ST_EN[x.status] || x.status) + '</span>' + stage + '</td><td class="c-by">' + h(x.oleh || x.sokong || '') + (/^HR:/.test(x.sumber) ? '<small>' + h(x.sumber) + '</small>' : '') + '</td><td class="c-ap">' + sdate(x.dimohon) + '</td><td>' + stAct('lv', x) + '</td></tr>'
@@ -10398,7 +10453,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<td>' + sdate(x.tarikh) + '</td><td class="num"><b>' + rm(x.amaun) + '</b></td><td><span class="chip ' + (ST_CH[x.status] || '') + '">' + h(ST_EN[x.status] || x.status) + '</span></td><td class="c-by">' + h(x.oleh || '') + '</td><td class="c-ap">' + sdate(x.hantar) + '</td><td>' + stAct('cl', x) + '</td></tr>';
     }).join('');
     var cards = list.map(function (x) {
-      var doc = safeUrl(x.dokumen) ? '<a href="' + h(safeUrl(x.dokumen)) + '" target="_blank" rel="noopener">' + (lv ? 'Document' : 'Receipt') + '</a>' : '';
+      var doc = docLink(lv ? 'cuti' : 'tuntutan', x, '', lv ? 'Document' : 'Receipt');
       var stage = x.status === 'Menunggu' && x.aliran ? ' · ' + h(wfStep(x.aliran)) : '';
       return '<div class="st-c"><div class="between"><b>' + h(x.nama) + '</b><span class="chip ' + (ST_CH[x.status] || '') + '">' + h(ST_EN[x.status] || x.status) + '</span></div>' +
         (lv ? '<span>' + h(LV_EN[x.jenis] || tr(x.jenis)) + ' · ' + sdate(x.mula) + (x.tamat !== x.mula ? ' to ' + sdate(x.tamat) : '') + ' · ' + h(x.hari) + ' day' + (Number(x.hari) === 1 ? '' : 's') + '</span>'
@@ -11159,6 +11214,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   };
   ACT.hbRead = function (el) { busy(el, true); call('hbRead', { k: el.dataset.k }).then(function (d) { swrPut({ a: 'hb' }, d); closeModal(); toast('Thank you. Recorded.'); var c = $('hb-card'); if (c) c.outerHTML = hbCard(); }).catch(function (e) { busy(el, false); fail(e); }); };
   /** Papar gambar atau PDF di dalam tetingkap. */
+  /** Pautan MC / resit: dibuka dalam NARA, tanpa akses Drive. */
+  function docLink(k, x, pre, l) { var n = String(x.dokumen || '').split('\n').filter(function (u) { return /^https?:/.test(u); }).length; return n ? pre + '<button type="button" class="lnk" data-act="docOpen" data-k="' + k + '" data-r="' + h(x.row) + '" data-id="' + h(x.id) + '" data-i="0">' + h(l) + (n > 1 ? ' (' + n + ')' : '') + '</button>' : ''; }
+  ACT.docOpen = function (el) {
+    var i = Number(el.dataset.i) || 0, D = el.dataset; busy(el, true);
+    call('docOpen', { k: D.k, row: Number(D.r), id: D.id, i: i }).then(function (r) { busy(el, false); modal(D.k === 'cuti' ? 'Leave document' : 'Receipt', '', 'wide'); docView(r, '', r.jumlah > 1 ? '<button class="btn" data-act="docOpen" data-k="' + h(D.k) + '" data-r="' + h(D.r) + '" data-id="' + h(D.id) + '" data-i="' + ((i + 1) % r.jumlah) + '">File ' + (i + 1) + ' of ' + r.jumlah + ' · next</button>' : ''); }).catch(function (e) { busy(el, false); fail(e); });
+  };
   function docView(r, top, foot) {
     var bin = atob(r.b64), u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
     if (S.docUrl) URL.revokeObjectURL(S.docUrl); S.docUrl = URL.createObjectURL(new Blob([u8], { type: r.mime })); S.fv = r;
@@ -11174,51 +11235,41 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   };
 
   /* ======================= Chat with Us (1.17.0): soalan berpandu, supaya konteks lengkap ======================= */
-  var CWQ = {
-    mod: ['Clock In', 'Leave', 'Claim', 'Timesheet', 'Employee', 'Payroll', 'Reports', 'Dashboard', 'Staff records', 'Other'], pr: ['Today', 'This week', 'Later'],
-    'Fix a problem': [['m', 'Which part of NARA is it?'], ['t', 'What were you trying to do?', 'For example: approve Aina’s leave for 5 January'], ['t', 'What happened instead?', 'Write the error message if there is one'], ['t', 'What should have happened?'], ['o', 'Who is affected?', ['Only me', 'One staff member', 'One branch', 'Everyone']], ['p', 'When do you need it?'], ['f', 'Do you have a screenshot?']],
-    'Add something new': [['m', 'Which part of NARA should have it?'], ['t', 'What do you want NARA to do?'], ['t', 'Give one real example from your work.', 'Use a real situation, without IC or bank numbers'], ['t', 'How do you do it now?', 'Paper, Excel, WhatsApp or QuickHR'], ['o', 'Who will use it?', ['HR and Admin', 'Branch managers', 'All staff']], ['t', 'Any rule NARA must follow?', 'For example: only HR can approve. Write None if there is no rule'], ['p', 'When do you need it?'], ['f', 'Do you have a form, file or picture to follow?']],
-    'Change something': [['m', 'Which part of NARA should change?'], ['t', 'What is there now?'], ['t', 'What should it be?'], ['t', 'Why does it need to change?'], ['o', 'Who uses it?', ['HR and Admin', 'Branch managers', 'All staff']], ['p', 'When do you need it?'], ['f', 'Do you have a picture to follow?']],
-    'Ask a question': [['m', 'Which part of NARA is it about?'], ['t', 'What do you want to know?'], ['p', 'When do you need the answer?'], ['f', 'Do you have a screenshot?']]
-  };
   var CW = {}, CW_ST = { 'Baharu': ['New', 'violet'], 'Perlu jawapan': ['Needs your answer', 'orange'], 'Sedang dibuat': ['In progress', 'blue'], 'Selesai': ['Done', 'green'], 'Ditutup': ['Closed', ''] };
   function uCw() { urusBody('<div class="card">' + SKEL + '</div>'); call('cw').then(function (d) { CW.d = d; if (S.urus === 'bantuan') cwList(); }).catch(urusErr); }
   function cwChip(s) { var x = CW_ST[s] || [s, '']; return '<span class="chip ' + x[1] + '">' + h(x[0]) + '</span>'; }
+  /** Halaman terakhir dibuka: diisi sendiri supaya pengguna tidak perlu menerangkannya. */
+  var CW_PG = ['Clock In', 'Leave', 'Claim', 'Timesheet', 'Employee', 'Payroll', 'Reports', 'Dashboard', 'Staff records', 'Settings', 'Other'];
+  function cwPage() { var k = S.urusLast || '', u = URUS.filter(function (x) { return x.k === k; })[0]; if (!u) return ''; if (CW_PG.indexOf(u.l) >= 0) return u.l; return URUS_GRP[URUS_GRP.length - 1].k.indexOf(k) >= 0 ? 'Settings' : 'Other'; }
+  function cwKind(t) { return /\?|macam ?mana|bagaimana|how (do|can|to)|kenapa|why/i.test(t) && !/tak boleh|tidak boleh|error|ralat/i.test(t) ? 'Ask a question' : /tak boleh|tidak boleh|tak keluar|tak jalan|error|ralat|rosak|salah|bug|hilang|problem|masalah|not work|wrong|fail/i.test(t) ? 'Fix a problem' : /tambah|add|buatkan|sediakan|new|baru/i.test(t) ? 'Add something new' : 'Change something'; }
   function cwList() {
-    var L = CW.d.senarai;
-    urusBody('<section class="qh-panel cw-hi"><div><b class="wf-h">What do you need?</b><p class="qh-note">Answer a few short questions so the NARA team gets it right the first time. Replies come back here.</p></div><div class="cw-t">' + ['Fix a problem', 'Add something new', 'Change something', 'Ask a question'].map(function (t, i) { return '<button data-act="cwStart" data-v="' + t + '" style="--q:' + ['#c0504d', '#4a9e57', '#2f80c4', '#e8853d'][i] + '">' + svg([QHI.no, QHI.plus, QHI.edit, 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5M12 16.5h.01'][i]) + '<b>' + t + '</b></button>'; }).join('') + '</div></section>' +
-      '<section class="qh-panel"><b class="wf-h">Your requests</b>' + qhTable(['Reference', 'Request', 'Part', 'From', 'Status', 'Action'], L.map(function (x) { return ['<span class="qh-id">' + h(x.r) + '</span><small>' + h(ago(x.t)) + '</small>', '<b>' + h(x.x) + '</b>' + (x.baru ? '<small class="iq-w">New reply</small>' : '<small>' + h(x.j) + '</small>'), h(x.m || '-'), h(x.n), cwChip(x.s), '<button class="qh-b" data-act="cwOpen" data-r="' + h(x.r) + '">Open</button>']; })) + '</section>');
+    S.dirty = false; var L = CW.d.senarai, pg = cwPage(), wait = L.filter(function (x) { return x.s === 'Perlu jawapan'; }).length;
+    urusBody('<section class="qh-panel cw cw-new"><b class="wf-h">What do you need?</b><form data-form="cwSend" class="cw-f"><textarea name="a" rows="4" maxlength="1500" required placeholder="Write it like a WhatsApp message. Malay or English.&#10;Example: Butang Approve tak keluar bila saya buka Leave.">' + h(CW.draf || '') + '</textarea>' +
+      '<div class="cw-row"><label>Page<select name="m"><option value="">Not sure</option>' + CW_PG.map(function (p) { return '<option' + (p === pg ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select></label><label>Needed<select name="p"><option>Today</option><option selected>This week</option><option>Later</option></select></label><label class="qh-b cw-a"><span data-fn>Add photo or file</span><input type="file" name="f" accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx"></label><button type="submit" class="qh-b dark">Send</button></div></form></section>' +
+      (wait ? '<div class="qh-note cw-w">' + wait + ' request' + (wait > 1 ? 's need' : ' needs') + ' your answer.</div>' : '') +
+      '<section class="qh-panel"><b class="wf-h">Your requests</b>' + (L.length ? '<div class="cw-list">' + L.map(function (x) { return '<button class="cw-i" data-act="cwOpen" data-r="' + h(x.r) + '"><span><b>' + h(x.x) + '</b><small>' + h([x.r, x.m, x.n, ago(x.t)].filter(String).join(' · ')) + '</small>' + (x.baru ? '<small class="iq-w">New reply</small>' : '') + '</span>' + cwSteps(x.s) + '</button>'; }).join('') + '</div>' : '<p class="qh-note">Nothing sent yet.</p>') + '</section>');
   }
-  ACT.cwStart = function (el) { CW.n = { j: el.dataset.v, i: 0, a: [], m: '', p: '', f: null }; cwAsk(); };
-  function cwAsk() {
-    var N = CW.n, Q = CWQ[N.j], q = Q[N.i], end = N.i >= Q.length, bub = function (c, t) { return '<div class="cw-b ' + c + '">' + t + '</div>'; };
-    var past = bub('dev', 'Hi ' + h(titleCase(S.me.panggilan || S.me.nama)) + '. ' + h({ 'Fix a problem': 'Sorry about that. Let us find it together.', 'Add something new': 'Good idea. Tell me about it.', 'Change something': 'Sure. Tell me what to change.', 'Ask a question': 'Sure, ask away.' }[N.j])) + Q.slice(0, N.i).map(function (x, i) { return bub('dev', h(x[1])) + bub('team', h(N.a[i] || '-') + ' <button class="cw-e" data-act="cwBack" data-i="' + i + '" aria-label="Change this answer">' + svg(QHI.edit) + '</button>'); }).join('');
-    var ask = '';
-    if (end) ask = '<form data-form="cwSend" class="cw-f">' + bub('dev', 'Thank you. Give it a short title, then send.') + '<input name="x" maxlength="140" required placeholder="Short title" value="' + h(cwTitle()) + '"><div class="qh-fbtn"><button type="button" class="qh-b" data-act="cwQuit">Cancel</button><button type="submit" class="qh-b dark">Send</button></div></form>';
-    else {
-      var opt = q[0] === 'm' ? CWQ.mod : q[0] === 'p' ? CWQ.pr : q[0] === 'o' ? q[2] : null;
-      ask = bub('dev', h(q[1])) + (opt ? '<div class="cw-o">' + opt.map(function (o) { return '<button data-act="cwPick" data-v="' + h(o) + '">' + h(o) + '</button>'; }).join('') + '</div>' : q[0] === 'f' ? '<form data-form="cwFile" class="cw-f"><input type="file" name="f" accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx"><div class="qh-fbtn"><button type="submit" class="qh-b dark">Continue</button></div></form>'
-        : '<form data-form="cwText" class="cw-f"><textarea name="a" rows="3" maxlength="1500" required placeholder="' + h(q[2] || 'Type your answer') + '"></textarea><div class="qh-fbtn"><button type="submit" class="qh-b dark">Next</button></div></form>');
-    }
-    urusBody('<section class="qh-panel cw"><div class="qh-bar"><button class="qh-b" data-act="cwQuit">' + svg('M15 6l-6 6 6 6') + 'Back</button><b class="em-c">' + h(N.j) + ' · ' + (end ? 'ready to send' : 'question ' + (N.i + 1) + ' of ' + Q.length) + '</b></div><div class="cw-l">' + past + ask + '</div></section>');
-    var b = document.querySelector('.modwin-body'); if (b) b.scrollTop = b.scrollHeight; var t = document.querySelector('.cw-f textarea,.cw-f input[name=x]'); if (t) { t.focus(); if (N.ed) { t.value = N.ed; N.ed = ''; } }
+  /** Received → In progress → Done, dengan "Needs your answer" bila perlu. */
+  function cwSteps(s) {
+    if (s === 'Perlu jawapan' || s === 'Ditutup') return cwChip(s); var n = s === 'Selesai' ? 3 : s === 'Sedang dibuat' ? 2 : 1;
+    return '<span class="cw-s" aria-label="' + ['', 'Received', 'In progress', 'Done'][n] + '">' + ['Received', 'In progress', 'Done'].map(function (l, i) { return '<i class="' + (i < n ? 'on' : '') + '">' + l + '</i>'; }).join('') + '</span>';
   }
-  function cwTitle() { var N = CW.n, i = 0; CWQ[N.j].some(function (q, k) { if (q[0] === 't') { i = k; return true; } return false; }); return String(N.a[i] || '').split(/[\n.]/)[0].slice(0, 90); }
-  function cwNext(v) { var N = CW.n, q = CWQ[N.j][N.i]; N.a[N.i] = v; if (q[0] === 'm') N.m = v; if (q[0] === 'p') N.p = v; N.i = N.ret || N.i + 1; N.ret = 0; cwAsk(); }
-  ACT.cwPick = function (el) { cwNext(el.dataset.v); };
-  ACT.cwBack = function (el) { var N = CW.n; N.ret = N.i; N.i = Number(el.dataset.i); N.ed = CWQ[N.j][N.i][0] === 't' ? N.a[N.i] : ''; var keep = N.a.slice(); cwAsk(); N.a = keep; };
-  ACT.cwQuit = function () { CW.n = null; if (CW.d) cwList(); else uCw(); };
-  FORMS.cwText = function (f, btn) { var v = f.elements.a.value.trim(); if (/\b\d{6}-?\d{2}-?\d{4}\b/.test(v)) { toast('Remove the IC number first.', true); busy(btn, false); return; } cwNext(v); };
-  FORMS.cwFile = function (f, btn) { var x = f.elements.f.files && f.elements.f.files[0]; if (!x) { cwNext('No file'); return; } busy(btn, true); (/^image\//.test(x.type) ? shrinkImage(x, 1600, 0.8) : readFile(x)).then(function (u) { CW.n.f = { b: u, n: x.name }; cwNext(x.name); }).catch(function (e) { busy(btn, false); fail(e); }); };
+  document.addEventListener('change', function (e) { var t = e.target; if (t && t.type === 'file' && t.closest && t.closest('.cw-a')) { var n = t.closest('.cw-a').querySelector('[data-fn]'); if (n) n.textContent = t.files && t.files[0] ? t.files[0].name.slice(0, 26) : 'Add photo or file'; } });
+  document.addEventListener('paste', function (e) { var t = e.target; if (!t || !t.form || !/^cw(Send|Msg)$/.test(t.form.dataset.form || '')) return; var L = (e.clipboardData && e.clipboardData.files) || []; if (L.length && t.form.elements.f) { try { t.form.elements.f.files = L; t.form.elements.f.dispatchEvent(new Event('change', { bubbles: true })); } catch (x) { /* pilihan */ } } });
+  ACT.cwQuit = function () { if (CW.d) cwList(); else uCw(); };
   FORMS.cwSend = function (f, btn) {
-    var N = CW.n; busy(btn, true);
-    call('cwNew', { j: N.j, m: N.m, p: N.p, x: f.elements.x.value, fail: N.f, b: CWQ[N.j].map(function (q, i) { return { q: q[1], a: N.a[i] }; }) }).then(function (d) { CW.d = d; CW.n = null; toast(d.mesej); cwOpen(d.r); }).catch(function (e) { busy(btn, false); fail(e); });
+    var a = f.elements.a.value.trim(), m = f.elements.m.value, x = f.elements.f.files && f.elements.f.files[0]; if (!a) return;
+    if (/\b\d{6}-?\d{2}-?\d{4}\b/.test(a)) { toast('Remove the IC number first.', true); return; } CW.draf = a; busy(btn, true);
+    (x ? (/^image\//.test(x.type) ? shrinkImage(x, 1600, 0.8) : readFile(x)).then(function (u) { return { b: u, n: x.name }; }) : Promise.resolve(null)).then(function (fl) {
+      return call('cwNew', { j: cwKind(a), m: m || 'Not sure', p: f.elements.p.value, x: a.split(/\n/)[0].slice(0, 110), fail: fl, b: [{ q: 'Request', a: a }] });
+    }).then(function (d) { CW.d = d; CW.draf = ''; toast('Sent. Reference ' + d.r + '.'); cwList(); }).catch(function (e) { busy(btn, false); fail(e); });
   };
   function cwOpen(r) {
+    S.dirty = false;
     var x = CW.d.senarai.filter(function (q) { return q.r === r; })[0]; if (!x) { cwList(); return; } CW.o = r;
-    urusBody('<section class="qh-panel cw"><div class="qh-bar"><button class="qh-b" data-act="cwQuit">' + svg('M15 6l-6 6 6 6') + 'Back</button>' + cwChip(x.s) + '</div><div><b class="wf-h">' + h(x.x) + '</b><p class="qh-note">' + h(x.r + ' · ' + x.j + ' · ' + x.m + ' · ' + x.n + (x.p ? ' · needed: ' + x.p.toLowerCase() : '')) + '</p></div><div class="cw-l"><div class="cw-b team cw-qa">' + x.b.split('\n\n').map(function (b) { var k = b.indexOf('\n'); return '<small>' + h(b.slice(0, k)) + '</small><span>' + h(b.slice(k + 1)) + '</span>'; }).join('') + '</div>' +
+    urusBody('<section class="qh-panel cw"><div class="qh-bar"><button class="qh-b" data-act="cwQuit">' + svg('M15 6l-6 6 6 6') + 'Back</button>' + cwSteps(x.s) + '</div><div><b class="wf-h">' + h(x.x) + '</b><p class="qh-note">' + h(x.r + ' · ' + x.m + ' · ' + x.n + (x.p ? ' · needed: ' + x.p.toLowerCase() : '')) + '</p></div><div class="cw-l"><div class="cw-b team cw-qa">' + (/^Request\n/.test(x.b) ? '<span>' + h(x.b.slice(8)) + '</span>' : x.b.split('\n\n').map(function (b) { var k = b.indexOf('\n'); return '<small>' + h(b.slice(0, k)) + '</small><span>' + h(b.slice(k + 1)) + '</span>'; }).join('')) + '</div>' +
       (x.f ? '<button class="qh-b em-v" data-act="cwFileV" data-r="' + h(x.r) + '" data-i="0">View file' + (x.f > 1 ? 's (' + x.f + ')' : '') + '</button>' : '') + x.c.map(function (m) { return '<div class="cw-b ' + (m.o === 'dev' ? 'dev' : 'team') + '"><small>' + h(m.o === 'dev' ? 'NARA team' : m.n) + ' · ' + h(ago(m.t)) + '</small><span>' + h(m.m) + '</span></div>'; }).join('') + (x.c.length ? '' : '<p class="qh-note">Waiting for the NARA team. The reply will appear here.</p>') + '</div>' +
-      '<form data-form="cwMsg" class="cw-f" data-r="' + h(x.r) + '"><textarea name="m" rows="2" maxlength="1500" placeholder="Write a message"></textarea><div class="qh-fbtn">' + (x.s === 'Ditutup' ? '' : '<button type="button" class="qh-b" data-act="cwEnd" data-r="' + h(x.r) + '">Close request</button>') + '<label class="qh-b cw-a">Attach<input type="file" name="f" accept="image/*,application/pdf"></label><button type="submit" class="qh-b dark">Send</button></div></form></section>');
+      '<form data-form="cwMsg" class="cw-f" data-r="' + h(x.r) + '"><textarea name="m" rows="2" maxlength="1500" placeholder="Write a message"></textarea><div class="qh-fbtn">' + (x.s === 'Ditutup' ? '' : '<button type="button" class="qh-b" data-act="cwEnd" data-r="' + h(x.r) + '">Close request</button>') + '<label class="qh-b cw-a"><span data-fn>Add photo or file</span><input type="file" name="f" accept="image/*,application/pdf"></label><button type="submit" class="qh-b dark">Send</button></div></form></section>');
     if (x.baru) call('cwSet', { r: r }).then(function (d) { CW.d = d; }).catch(function () { /* pilihan */ });
   }
   ACT.cwOpen = function (el) { cwOpen(el.dataset.r); };
@@ -11858,7 +11909,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       busy(el, true);
       call('paySlipDate', { bulan: d.bulan, tarikh: v }).then(function (r) { renderPayMonth(r); toast('Payslip date set for ' + monTitle(d.bulan) + '.'); }).catch(function (e) { busy(el, false); fail(e); });
     },
-    pgWarn: function (el) { var r = pgFind(el.dataset.id); if (!r) return; modal(titleCase(r.nama) + ' · warnings', '<ul class="pg-warns">' + r.amaran.split('; ').map(function (w) { return '<li>' + h(w) + '</li>'; }).join('') + '</ul><p class="hint">Fix the staff data in Employee › Directory or NARA Payroll, then Generate again.</p>'); },
+    pgOpen: function (el) { S.pgO = S.pgO === el.dataset.id ? '' : el.dataset.id; pgDraw(); }, pgShow: function (el) { S.pgF.w = el.dataset.v; S.pgO = ''; pgDraw(); },
+    pgWarn: function (el) { var r = pgFind(el.dataset.id); if (!r) return; modal(titleCase(r.nama) + ' · warnings', '<ul class="pg-warns">' + pgWs(r).map(function (w) { return '<li>' + h(w) + '</li>'; }).join('') + '</ul><p class="hint">Fix the staff data in Employee › Directory or NARA Payroll, then Generate again.</p>'); },
     pgOt: function (el) {
       var r = pgFind(el.dataset.id); if (!r) return;
       modal(titleCase(r.nama) + ' · overtime', '<div class="pq-nums"><span><small>OT hours</small><b>' + h(r.q.otJam) + '</b></span><span><small>Overtime pay</small><b>' + rm(r.otRm) + '</b></span><span><small>Rest day & public holiday pay</small><b>' + rm(r.rehatPh) + '</b></span><span><small>Total</small><b>' + rm(r.q.ot) + '</b></span></div>' +
