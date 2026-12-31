@@ -11333,6 +11333,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         .then(function () { if (!IQ.staf && !IQ.henti && !IQ.fam && !IQ.cuti && !IQ.tun) throw new Error('No QuickHR staff data was found in this file.'); return iqCheck(); }).catch(function (e) { $('iq-b').innerHTML = errBox(e).replace(/<button[\s\S]*<\/button>/, ''); });
     };
   }
+  /* 1.18.1: terima data terus dari tab QuickHR di komputer yang sama. Hanya dari my.quickhr.co, hanya pada skrin ini, dan selepas HR / Admin tekan Allow. */
+  var IQL = { ok: null, n: 0 }, IQL_A = { impLeave: 1, impLeaveSum: 1, impPay: 1, impClaimSync: 1, impDoc: 1, impDocLink: 1 };
+  window.addEventListener('message', function (e) {
+    var m = e.data; if (e.origin !== 'https://my.quickhr.co' || !m || m.nara !== 1 || S.urus !== 'empImp' || !isHR()) return;
+    var bal = function (o) { o.nara = 1; o.id = m.id; e.source.postMessage(o, 'https://my.quickhr.co'); };
+    if (IQL.ok !== e.source) { if (IQL.minta !== e.source) { IQL.minta = e.source; $('iq-b').innerHTML = '<section class="qh-panel"><b class="wf-h">QuickHR on this computer wants to send records to NARA</b><p class="qh-note">Leave, claims, payroll history and their attachments. Allow only if you started this.</p><button class="qh-b dark" data-act="iqAllow">Allow</button></section>'; } return bal({ tunggu: 1 }); }
+    if (!IQL_A[m.a]) return bal({ ok: false, ralat: 'Not allowed' }); if (m.t) iqBusy(m.t, m.x || 0, m.y || 0);
+    call(m.a, m.p || {}).then(function (d) { IQL.n++; bal({ ok: true, d: d }); }, function (x) { bal({ ok: false, ralat: x.message }); });
+  });
+  ACT.iqAllow = function () { IQL.ok = IQL.minta; iqBusy('Connected. Waiting for QuickHR'); };
   function readBuf(f) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = function () { no(new Error('Couldn’t read the file.')); }; r.readAsArrayBuffer(f); }); }
   function iqBusy(t, a, b) { var x = $('iq-b'); if (x) x.innerHTML = '<section class="qh-panel iq-p"><span>' + h(t) + (b ? ' · ' + a + ' of ' + b : '') + '</span><i><b style="width:' + (b ? Math.round(a / b * 100) : 8) + '%"></b></i></section>'; }
   /** Hantar baris kakitangan 15 sekali, berturut-turut. */
