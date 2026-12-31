@@ -1,9 +1,9 @@
-/* NARA HR PWA aadc7aeb32
+/* NARA HR PWA 3143c5606b
  * Cache: kerangka app (HTML, ikon, fon) sahaja, stale-while-revalidate → buka serta-merta.
  * TIDAK cache data: semua panggilan API (POST ke Apps Script) terus ke rangkaian.
  * Push: papar notifikasi FCM (Web Push) dan buka app bila ditekan. */
-var V = 'nara-hr-aadc7aeb32';
-var SHELL = ['/hr/', '/hr/app-aadc7aeb32.js', '/hr/manifest.webmanifest'];
+var V = 'nara-hr-3143c5606b';
+var SHELL = ['/hr/', '/hr/app-3143c5606b.js', '/hr/manifest.webmanifest'];
 var EXTRA = ['/hr/icons/icon-192.png', '/hr/icons/icon-512.png', '/hr/icons/icon-180.png', '/hr/icons/favicon.svg'];
 self.addEventListener('install', function (e) {
   // Kerangka wajib; ikon pilihan (satu ikon hilang tidak menggagalkan pemasangan)
@@ -16,9 +16,10 @@ self.addEventListener('activate', function (e) {
     return Promise.all(k.filter(function (x) { return x !== V && x.indexOf('nara-hr') === 0; }).map(function (x) { return caches.delete(x); }));
   }).then(function () { return self.clients.claim(); }));
 });
-function swr(req, key) {
+function swr(req, key, kekal) {
   return caches.open(V).then(function (c) {
     return c.match(key || req).then(function (hit) {
+      if (hit && kekal) return hit; // fail bertanda versi tidak pernah berubah: tiada muat turun semula setiap kali app dibuka
       var net = fetch(req).then(function (res) { if (res && (res.ok || res.type === 'opaque')) c.put(key || req, res.clone()); return res; });
       return hit ? (net.catch(function () {}), hit) : net;
     });
@@ -30,10 +31,10 @@ self.addEventListener('fetch', function (e) {
   var u = new URL(r.url);
   if (u.origin === location.origin && u.pathname.indexOf('/hr/') === 0) {
     if (r.mode === 'navigate') { if (u.pathname === '/hr/' || u.pathname === '/hr/index.html') e.respondWith(swr(r, '/hr/')); return; } // halaman lain (privacy, support) terus ke rangkaian
-    if (u.pathname !== '/hr/sw.js') e.respondWith(swr(r));
+    if (u.pathname !== '/hr/sw.js') e.respondWith(swr(r, null, /\/app-[0-9a-f]{10}\.js$/.test(u.pathname)));
     return;
   }
-  if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') e.respondWith(swr(r));
+  if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') e.respondWith(swr(r, null, u.hostname === 'fonts.gstatic.com'));
 });
 self.addEventListener('push', function (e) {
   var d = {};
