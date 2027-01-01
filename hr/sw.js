@@ -1,9 +1,9 @@
-/* NARA HR PWA eb00df1489
+/* NARA HR PWA 9e21941e55
  * Cache: kerangka app (HTML, ikon, fon) sahaja, stale-while-revalidate → buka serta-merta.
  * TIDAK cache data: semua panggilan API (POST ke Apps Script) terus ke rangkaian.
  * Push: papar notifikasi FCM (Web Push) dan buka app bila ditekan. */
-var V = 'nara-hr-eb00df1489';
-var SHELL = ['/hr/', '/hr/app-eb00df1489.js', '/hr/manifest.webmanifest'];
+var V = 'nara-hr-9e21941e55';
+var SHELL = ['/hr/', '/hr/app-9e21941e55.js', '/hr/manifest.webmanifest'];
 var EXTRA = ['/hr/icons/icon-192.png', '/hr/icons/icon-512.png', '/hr/icons/icon-180.png', '/hr/icons/favicon.svg'];
 self.addEventListener('install', function (e) {
   // Kerangka wajib; ikon pilihan (satu ikon hilang tidak menggagalkan pemasangan)
