@@ -1,15 +1,15 @@
-/* NARA HR PWA 5066f56ea2
+/* NARA HR PWA 452f9313a2
  * Cache: kerangka app (HTML dan kod satu versi, ikon, fon) sahaja → buka serta-merta. Versi baharu datang bersama service worker baharu, jadi HTML dan kod sentiasa sepadan.
  * TIDAK cache data: semua panggilan API (POST ke Apps Script) terus ke rangkaian.
  * Push: papar notifikasi FCM (Web Push) dan buka app bila ditekan. */
-var V = 'nara-hr-5066f56ea2';
-var SHELL = ['/hr/', '/hr/app-5066f56ea2.js', '/hr/manifest.webmanifest'];
+var V = 'nara-hr-452f9313a2';
+var SHELL = ['/hr/', '/hr/app-452f9313a2.js', '/hr/manifest.webmanifest'];
 var EXTRA = ['/hr/icons/icon-192.png', '/hr/icons/icon-512.png', '/hr/icons/icon-180.png', '/hr/icons/favicon.svg'];
 self.addEventListener('install', function (e) {
   // Kerangka wajib; ikon pilihan (satu ikon hilang tidak menggagalkan pemasangan)
   e.waitUntil(caches.open(V).then(function (c) {
     return c.addAll(SHELL.map(function (u) { return new Request(u, { cache: 'reload' }); })).then(function () { return c.match('/hr/'); }).then(function (r) { return r.text(); }).then(function (t) {
-      if (t.indexOf('/hr/app-5066f56ea2.js') < 0) throw new Error('HTML versi lain'); // CDN masih memberi HTML lama: pemasangan dibatalkan, versi sedia ada kekal dan dicuba semula. HTML disimpan tetap, jadi HTML lama di sini akan kekal selama-lamanya
+      if (t.indexOf('/hr/app-452f9313a2.js') < 0) throw new Error('HTML versi lain'); // CDN masih memberi HTML lama: pemasangan dibatalkan, versi sedia ada kekal dan dicuba semula. HTML disimpan tetap, jadi HTML lama di sini akan kekal selama-lamanya
       return Promise.all(EXTRA.map(function (u) { return c.add(u).catch(function () {}); })); });
   }).then(function () { return self.skipWaiting(); }));
 });
@@ -38,7 +38,7 @@ self.addEventListener('fetch', function (e) {
   }
   if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') e.respondWith(swr(r, null, u.hostname === 'fonts.gstatic.com'));
 });
-self.addEventListener('message', function (e) { if (e.data && e.data.t === 'versi' && e.ports[0]) e.ports[0].postMessage({ v: '5066f56ea2' }); }); // app bertanya versi mana yang sedia
+self.addEventListener('message', function (e) { if (e.data && e.data.t === 'versi' && e.ports[0]) e.ports[0].postMessage({ v: '452f9313a2' }); }); // app bertanya versi mana yang sedia
 self.addEventListener('push', function (e) {
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { notification: { body: e.data && e.data.text() } }; }
